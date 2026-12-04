@@ -3023,7 +3023,7 @@ cal-modal-box { color-scheme: light; }
 .orb-lost .kerstbal { display: none; }
 
 /* Groet boven de kop: een glazen pil met een sneeuwvlok. */
-.seizoen-kerst .kerst-groet { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 clamp(14px, 2.6vh, 26px); padding: 8px 16px 8px 12px; border-radius: 999px;
+:is(.seizoen-kerst, .seizoen-pasen, .seizoen-koningsdag) .kerst-groet { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 clamp(14px, 2.6vh, 26px); padding: 8px 16px 8px 12px; border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px -16px rgba(0, 0, 0, 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   color: var(--ink); font-size: clamp(13.5px, 0.98vw, 16px); font-weight: 600; letter-spacing: -0.005em; }
@@ -3047,7 +3047,7 @@ cal-modal-box { color-scheme: light; }
   .kb-lint { display: none; }
   .kb-lint-kort { display: inline; }
   .seizoen-kerst .kerst-lichtjes { height: 60px; }
-  .seizoen-kerst .hero-inner { padding-top: calc(var(--bar-h) + 52px); }
+  :is(.seizoen-kerst, .seizoen-pasen, .seizoen-koningsdag) .hero-inner { padding-top: calc(var(--bar-h) + 52px); }
   .slee { width: 170px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3056,8 +3056,192 @@ cal-modal-box { color-scheme: light; }
   .seizoen-kerst .slee-laag { display: none; }
 }
 
-.seizoen-kerst .seizoen-groet { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; color: var(--soft); }
+:is(.seizoen-kerst, .seizoen-pasen, .seizoen-koningsdag) .seizoen-groet { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; color: var(--soft); }
 /* Vanaf 1 januari (seizoen.js zet html.seizoen-nieuwjaar): nieuwjaarsgroet in plaats van fijne feestdagen. */
 .kg-nieuwjaar, .sg-nieuwjaar, .seizoen-nieuwjaar .kg-kerst, .seizoen-nieuwjaar .sg-kerst { display: none; }
 .seizoen-nieuwjaar .kg-nieuwjaar, .seizoen-nieuwjaar .sg-nieuwjaar { display: inline; }
 .sg-ster { color: var(--amber); font-size: 0.85em; }
+
+/* ---------------------------------------- herziening 77: Pasen (seizoen.js zet html.seizoen-pasen van Palmzondag t/m tweede paasdag) --- */
+/* Orbit zit in een beschilderd paasei dat af en toe wiebelt, onder de balk hangt een eierslinger, er dwarrelt bloesem,
+   de paashaas met zijn mand huppelt over de horizon en de R heeft hazenoren. Buiten Pasen is alles hieronder onzichtbaar. */
+.paasei, .paas-slinger, .haas-laag, .logo-oren, .kg-ei, .kg-pasen, .sg-pasen { display: none; }
+.paasei, .haas, .logo-oren { stroke: none; } /* de algemene icoonstijl geeft anders een rand */
+
+/* Hazenoren achter de R (de R blijft ervoor staan). */
+.seizoen-pasen .mark-wrap { isolation: isolate; }
+.seizoen-pasen .logo-oren { display: block; position: absolute; z-index: -1; left: -4%; top: -46%; width: 52%; height: auto; max-width: none; overflow: visible;
+  pointer-events: none; transform: rotate(-12deg); transform-origin: 45% 100%; animation: oor-wip 6s cubic-bezier(0.23, 1, 0.32, 1) 1.5s infinite both; }
+/* Af en toe wippen de oren even (herziening 78). */
+@keyframes oor-wip { 0%, 86%, 100% { rotate: 0deg; } 89% { rotate: 9deg; } 92% { rotate: -4deg; } 95% { rotate: 5deg; } }
+
+/* Het paasei: de binnenkant staat achter de bol, de voorkant ervoor (tekening in index.html, in procenten van het orb-vak).
+   Ei en bol wiebelen samen om de onderkant van het ei, alsof er iets uit wil. */
+.seizoen-pasen .paasei { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.seizoen-pasen .orb-canvas, .seizoen-pasen .paasei { transform-origin: 50.6% 73%; animation: ei-wiebel 7s cubic-bezier(0.45, 0, 0.25, 1) infinite both; }
+@keyframes ei-wiebel {
+  0%, 78%, 100% { rotate: 0deg; }
+  81% { rotate: -2.6deg; }
+  84% { rotate: 2.2deg; }
+  87% { rotate: -1.5deg; }
+  90% { rotate: 0.8deg; }
+  93% { rotate: -0.3deg; }
+}
+.orb-lost .paasei { display: none; }
+
+/* Herziening 78: het ei komt uit. seizoen.js zet html.ei-uitkomen bij het laden (niet bij minder beweging).
+   0,6 s: het dichte ei wiebelt en krijgt een sterretjesbarst. 1,9 s: harder wiebelen, de naad barst rondom.
+   2,7 s: het dak springt eraf en tolt de ruimte in, met een lichtflits, scherven en confetti; Orbit groeit uit het ei.
+   Zonder die klasse (en daarna) staat alleen het eierdopje er: dak, barsten, flits en confetti zijn dan weg. */
+.ps-dak, .ps-naad, .ps-scherven, .ps-flits, .ps-confetti { display: none; }
+.ei-uitkomen :is(.ps-dak, .ps-naad, .ps-scherven, .ps-flits, .ps-confetti) { display: inline; }
+.ps-barsten path, .ps-naad { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ei-uitkomen.seizoen-pasen .paasei { animation: ei-schud 2.7s cubic-bezier(0.45, 0, 0.25, 1) both; }
+.ei-uitkomen.seizoen-pasen .orb-canvas { animation: ei-schud 2.7s cubic-bezier(0.45, 0, 0.25, 1) both, orb-uit 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2.8s both; }
+@keyframes ei-schud {
+  0%, 22%, 42%, 70%, 100% { rotate: 0deg; }
+  26% { rotate: -3deg; } 30% { rotate: 3deg; } 34% { rotate: -2deg; } 38% { rotate: 1deg; }
+  73% { rotate: -5deg; } 76% { rotate: 5deg; } 79% { rotate: -4.5deg; } 82% { rotate: 4deg; } 85% { rotate: -3deg; } 88% { rotate: 2deg; } 92% { rotate: -1deg; }
+}
+@keyframes orb-uit { from { opacity: 0; scale: 0.45; } to { opacity: 1; scale: 1; } }
+.ei-uitkomen .ps-barsten path { animation: ei-barst 0.32s cubic-bezier(0.23, 1, 0.32, 1) 0.8s both; }
+.ei-uitkomen .ps-barsten path:nth-child(2) { animation-delay: 0.86s; }
+.ei-uitkomen .ps-barsten path:nth-child(3) { animation-delay: 0.92s; }
+.ei-uitkomen .ps-barsten path:nth-child(4) { animation-delay: 0.98s; }
+.ei-uitkomen .ps-naad { animation: ei-barst 0.5s cubic-bezier(0.4, 0, 0.2, 1) 2s both, ei-weg 0.15s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+@keyframes ei-barst { to { stroke-dashoffset: 0; } }
+@keyframes ei-weg { to { opacity: 0; } }
+.ei-uitkomen .ps-rand { animation: ei-terug 0.2s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+@keyframes ei-terug { from { opacity: 0; } to { opacity: 1; } }
+.ei-uitkomen .ps-dak { transform-box: fill-box; transform-origin: 50% 100%; animation: ei-dak 1.6s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+@keyframes ei-dak {
+  0% { transform: none; opacity: 1; }
+  10% { transform: translate(0, -3px) rotate(-8deg); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translate(30px, -80px) rotate(200deg) scale(0.45); opacity: 0; }
+}
+.ei-uitkomen .ps-flits { transform-box: fill-box; transform-origin: center; animation: ei-flits 0.9s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+@keyframes ei-flits { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+.ei-uitkomen .ps-scherven path { transform-box: fill-box; transform-origin: center; animation: ei-scherf 1.1s cubic-bezier(0.23, 1, 0.32, 1) 2.7s both; }
+@keyframes ei-scherf { 0% { transform: none; opacity: 0; } 4%, 70% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+.ei-uitkomen .ps-confetti > * { transform-box: fill-box; transform-origin: center; animation: ei-confetti 1.9s cubic-bezier(0.23, 1, 0.32, 1) calc(2.72s + var(--v, 0s)) both; }
+@keyframes ei-confetti {
+  0% { transform: translate(0, 0) scale(0.2); opacity: 0; }
+  8% { opacity: 1; }
+  62% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), calc(var(--y) + 10px)) rotate(var(--r)) scale(0.9); opacity: 0; }
+}
+
+/* Groet: een ei in plaats van de sneeuwvlok. */
+.seizoen-pasen .kg-vlok, .seizoen-pasen .kg-kerst, .seizoen-pasen .kg-nieuwjaar, .seizoen-pasen .sg-kerst, .seizoen-pasen .sg-nieuwjaar { display: none; }
+.seizoen-pasen .kg-ei { display: block; stroke: none; }
+.seizoen-pasen .kg-pasen, .seizoen-pasen .sg-pasen { display: inline; }
+
+/* Eierslinger: seizoen.js tekent het touwtje, de eieren en de bloemetjes; elk ei zwaait in zijn eigen tempo. */
+.seizoen-pasen .paas-slinger { display: block; position: absolute; left: 0; right: 0; top: var(--bar-h); height: 90px; z-index: 3; pointer-events: none; }
+.paas-slinger svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; stroke: none; }
+.pe-zwaai { transform-origin: 0 0; animation: pe-zwaai var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+@keyframes pe-zwaai { from { rotate: -5deg; } to { rotate: 5deg; } }
+
+/* De paashaas: seizoen.js laat hem over de horizon huppelen. */
+.seizoen-pasen .haas-laag { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.haas { position: absolute; left: 0; top: 0; width: clamp(84px, 7.6vw, 124px); height: auto; max-width: none; overflow: visible; opacity: 0;
+  transform-origin: 50% 95%; will-change: transform, opacity; filter: drop-shadow(0 0 10px rgba(255, 236, 200, 0.18)); }
+
+@media (max-width: 760px) {
+  .seizoen-pasen .paas-slinger { height: 60px; }
+  .haas { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seizoen-pasen .orb-canvas, .seizoen-pasen .paasei, .pe-zwaai, .seizoen-pasen .logo-oren { animation: none; }
+  .seizoen-pasen .haas-laag { display: none; }
+}
+
+/* ---------------------------------------- herziening 79: Koningsdag (seizoen.js zet html.seizoen-koningsdag van een week ervoor t/m Koningsdag) --- */
+/* Bij het laden valt er een gouden kroon tollend uit de ruimte op Orbit: hij landt, veert in, en er komt een gouden ring,
+   fonkelingen en oranje confetti vanaf. Daarna blijft de kroon zitten, glanst af en toe en tikt eens scheef.
+   Onder de balk hangen oranje en rood-wit-blauwe vlaggetjes, er dwarrelt confetti, een trosje oranje ballonnen stijgt
+   af en toe op achter de horizon en de R draagt een kroontje. Buiten Koningsdag is alles hieronder onzichtbaar. */
+.kroon, .vlaggenlijn, .ballon-laag, .logo-kroon, .kg-kroon, .kg-koningsdag, .sg-koningsdag { display: none; }
+.kroon, .ballon, .logo-kroon, .kg-kroon { stroke: none; } /* de algemene icoonstijl geeft anders een rand */
+
+/* Kroontje op het hoekje links-boven van de R, iets scheef. */
+.seizoen-koningsdag .logo-kroon { display: block; position: absolute; left: -13%; top: -30%; width: 56%; height: auto; max-width: none; overflow: visible; pointer-events: none;
+  transform: rotate(-18deg); transform-origin: 50% 100%; filter: drop-shadow(0 1px 1.5px rgba(3, 9, 18, 0.6)); }
+
+/* De kroon in de bol: achterkant achter de canvas, voorkant ervoor (tekening in index.html, in procenten van het orb-vak). */
+.seizoen-koningsdag .kroon { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.seizoen-koningsdag :is(.orb-canvas, .kroon) { transform-origin: 50.6% 49.3%; }
+.orb-lost .kroon { display: none; }
+.kr-val, .kr-draai, .kr-tik, .kr-glans { transform-box: view-box; transform-origin: 0 0; }
+/* Af en toe tikt de kroon even scheef en valt terug, alsof Orbit hem rechtzet. */
+.kr-tik { animation: kr-tik 8s cubic-bezier(0.23, 1, 0.32, 1) 0.5s infinite both; }
+@keyframes kr-tik {
+  0%, 86%, 100% { transform: translate(0, 0) rotate(0deg); }
+  89% { transform: translate(0, -1.8px) rotate(-7deg); }
+  93% { transform: translate(0, 0.15px) rotate(2.5deg); }
+  96% { transform: translate(0, 0) rotate(-1deg); }
+}
+/* Een glansstreep over het goud, eerst vlak na de landing en daarna om de acht seconden. */
+.kr-glans { animation: kr-glans 8s cubic-bezier(0.45, 0, 0.25, 1) 1.9s infinite both; }
+@keyframes kr-glans { 0% { transform: translate(-19px, 0); } 13%, 100% { transform: translate(19px, 0); } }
+
+/* De kroning: seizoen.js zet html.kroning bij het laden (niet bij minder beweging) en haalt hem na 4,8 s weg.
+   0,5 s: de kroon verschijnt hoog boven Orbit en valt, tollend en steeds sneller. 1,43 s: landing, inveren, Orbit zakt even mee;
+   gouden ring, flits, fonkelingen en confetti. 1,9 s: glans over het goud. */
+.kr-ring, .kr-flits, .kr-fonkels, .kr-confetti { display: none; }
+.kroning :is(.kr-ring, .kr-flits, .kr-fonkels, .kr-confetti) { display: inline; }
+.kroning .kr-val { animation: kr-val 1.5s 0.5s both, kr-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.5s both; }
+@keyframes kr-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kr-val {
+  0% { transform: translate(0, -88px) rotate(-28deg) scale(1, 1); animation-timing-function: cubic-bezier(0.4, 0, 0.85, 0.6); }
+  62% { transform: translate(0, 0.72px) rotate(3deg) scale(1.13, 0.82); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  77% { transform: translate(0, -2.5px) rotate(-2.5deg) scale(0.95, 1.07); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  89% { transform: translate(0, 0.15px) rotate(0.8deg) scale(1.03, 0.97); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+}
+.kroning .kr-draai { animation: kr-draai 0.95s linear 0.5s both; }
+@keyframes kr-draai { 0.0% { transform: scale(1.00, 1); } 3.2% { transform: scale(0.71, 1); } 6.5% { transform: scale(-0.06, 1); } 9.9% { transform: scale(-0.71, 1); } 13.4% { transform: scale(-1.00, 1); } 17.1% { transform: scale(-0.71, 1); } 20.9% { transform: scale(-0.06, 1); } 25.0% { transform: scale(0.71, 1); } 29.3% { transform: scale(1.00, 1); } 33.9% { transform: scale(0.71, 1); } 38.8% { transform: scale(-0.06, 1); } 44.1% { transform: scale(-0.71, 1); } 50.0% { transform: scale(-1.00, 1); } 56.7% { transform: scale(-0.71, 1); } 64.6% { transform: scale(-0.06, 1); } 75.0% { transform: scale(0.71, 1); } 100.0% { transform: scale(1.00, 1); } }
+.kroning.seizoen-koningsdag :is(.orb-canvas, .kroon) { animation: kr-dip 0.8s cubic-bezier(0.23, 1, 0.32, 1) 1.4s both; }
+@keyframes kr-dip { 0%, 100% { translate: 0 0; scale: 1; } 20% { translate: 0 1.4%; scale: 0.965; } }
+.kroning .kr-schaduw { animation: kr-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) 1.3s both; }
+.kroning .kr-ring { transform-box: fill-box; transform-origin: center; animation: kr-ring 1.1s cubic-bezier(0.23, 1, 0.32, 1) 1.42s both; }
+@keyframes kr-ring { 0% { opacity: 0; transform: scale(0.94); } 12% { opacity: 0.95; } 100% { opacity: 0; transform: scale(1.5); } }
+.kroning .kr-flits { transform-box: fill-box; transform-origin: center; animation: kr-flits 0.9s cubic-bezier(0.23, 1, 0.32, 1) 1.42s both; }
+@keyframes kr-flits { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+.kroning .kr-fonkels path { transform-box: fill-box; transform-origin: center; animation: kr-fonkel 1s cubic-bezier(0.23, 1, 0.32, 1) calc(1.48s + var(--v, 0s)) both; }
+@keyframes kr-fonkel { 0% { opacity: 0; transform: scale(0) rotate(0deg); } 30% { opacity: 1; transform: scale(1.15) rotate(25deg); } 100% { opacity: 0; transform: scale(0.2) rotate(60deg); } }
+.kroning .kr-confetti > * { transform-box: fill-box; transform-origin: center; animation: kr-confetti 2.3s cubic-bezier(0.23, 1, 0.32, 1) calc(1.44s + var(--v, 0s)) both; }
+@keyframes kr-confetti {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.3); opacity: 0; }
+  6% { opacity: 1; }
+  40% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); opacity: 1; }
+  100% { transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 26px)) rotate(calc(var(--r) * 2.2)) scale(0.9); opacity: 0; }
+}
+
+/* Groet: een kroontje in plaats van de sneeuwvlok. */
+.seizoen-koningsdag :is(.kg-vlok, .kg-kerst, .kg-nieuwjaar, .sg-kerst, .sg-nieuwjaar) { display: none; }
+.seizoen-koningsdag .kerst-groet .kg-kroon { display: block; width: 21px; height: 19px; }
+.seizoen-koningsdag :is(.kg-koningsdag, .sg-koningsdag) { display: inline; }
+
+/* Vlaggenlijn: seizoen.js tekent het touw, de vlaggetjes en de rozetten; elk vlaggetje wappert in zijn eigen tempo. */
+.seizoen-koningsdag .vlaggenlijn { display: block; position: absolute; left: 0; right: 0; top: var(--bar-h); height: 90px; z-index: 3; pointer-events: none; }
+.vlaggenlijn svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; stroke: none; }
+.vl-wapper { transform-origin: 0 0; animation: vl-wapper var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+@keyframes vl-wapper { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+/* Ballonnen: seizoen.js laat het trosje opstijgen; elke ballon wiegt zelf nog een beetje om zijn knoopje. */
+.seizoen-koningsdag .ballon-laag { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.ballon { position: absolute; left: 0; top: 0; width: clamp(62px, 5.4vw, 92px); height: auto; max-width: none; overflow: visible; opacity: 0;
+  transform-origin: 50% 92%; will-change: transform, opacity; filter: drop-shadow(0 0 12px rgba(255, 150, 60, 0.18)); }
+.bl-wieg { transform-origin: 0 20.4px; animation: bl-wieg var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+@keyframes bl-wieg { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+@media (max-width: 760px) {
+  .seizoen-koningsdag .vlaggenlijn { height: 60px; }
+  .ballon { width: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-tik, .kr-glans, .vl-wapper, .bl-wieg { animation: none; }
+  .seizoen-koningsdag .ballon-laag { display: none; }
+}

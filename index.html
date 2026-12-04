@@ -108,6 +108,93 @@
         <use href="#i-rendier" x="198" y="-18" width="50" height="44"/>
       </symbol>
       <symbol id="i-vlok" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m8-6-4-4 4-4M4 8l4 4-4 4m12-12-4 4-4-4M8 20l4-4 4 4" /></symbol>
+      <!-- Pasen (seizoen.js): kleuren voor het paasei om Orbit, de paashaas met mand, hazenoren voor de R en een ei (Lucide, ISC). -->
+      <radialGradient id="ps-vol" gradientUnits="userSpaceOnUse" cx="43" cy="37" r="42" fx="41" fy="34"><stop offset="0" stop-color="#fffbea"/><stop offset="0.3" stop-color="#ffeaa8"/><stop offset="0.66" stop-color="#ffd36a"/><stop offset="1" stop-color="#d4943a"/></radialGradient>
+      <radialGradient id="ps-rand" gradientUnits="userSpaceOnUse" cx="47" cy="45" r="30"><stop offset="0.62" stop-color="#5a3200" stop-opacity="0"/><stop offset="1" stop-color="#5a3200" stop-opacity="0.3"/></radialGradient>
+      <linearGradient id="ps-onderlicht" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="74"><stop offset="0.45" stop-color="#7cc8f5" stop-opacity="0"/><stop offset="1" stop-color="#7cc8f5" stop-opacity="0.45"/></linearGradient>
+      <linearGradient id="ps-binnen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5c40"/><stop offset="0.6" stop-color="#c9b38a"/><stop offset="1" stop-color="#f6ecd6"/></linearGradient>
+      <radialGradient id="ps-glans" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ps-flits" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fffdf3"/><stop offset="0.35" stop-color="#ffe7a8" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <clipPath id="ps-knip-onder"><path d="M32.6 51C32.6 63.5 40 73.6 50.6 73.6C61.2 73.6 68.6 63.5 68.6 51L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25Z"/></clipPath>
+      <clipPath id="ps-knip-boven"><path d="M32.6 51.25C32.6 36.5 40.4 25.4 50.6 25.4C60.8 25.4 68.6 36.5 68.6 51.25L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25Z"/></clipPath>
+      <defs>
+        <!-- De beschildering van het paasei: banden die meebuigen met de bolling, stippen die naar de rand smaller worden. -->
+        <g id="ps-versiering" fill="none">
+          <path d="M36.15 33.4 36.27 33.57 36.64 33.74 37.25 33.9 38.08 34.05 39.13 34.19 40.38 34.32 41.8 34.43 43.37 34.53 45.07 34.6 46.86 34.66 48.71 34.69 50.6 34.7 52.49 34.69 54.34 34.66 56.13 34.6 57.83 34.53 59.4 34.43 60.82 34.32 62.07 34.19 63.12 34.05 63.95 33.9 64.56 33.74 64.93 33.57 65.05 33.4" stroke="#ff9fba" stroke-width="2.6"/>
+          <ellipse cx="40.65" cy="34.21" rx="0.47" ry="0.68" fill="#ffffff"/><ellipse cx="45.08" cy="34.57" rx="0.68" ry="0.73" fill="#ffffff"/><ellipse cx="50.6" cy="34.7" rx="0.75" ry="0.75" fill="#ffffff"/><ellipse cx="56.12" cy="34.57" rx="0.68" ry="0.73" fill="#ffffff"/><ellipse cx="60.55" cy="34.21" rx="0.47" ry="0.68" fill="#ffffff"/>
+          <path d="M32.59 40.5L32.6 40.58L32.64 40.69L32.71 40.81L32.81 40.92L32.93 41.01L33.08 41.06L33.26 41.07L33.47 41.03L33.7 40.96L33.96 40.88L34.24 40.82L34.55 40.82L34.88 40.88L35.24 41.02L35.62 41.23L36.03 41.5L36.45 41.79L36.9 42.06L37.37 42.28L37.86 42.41L38.37 42.43L38.9 42.33L39.45 42.14L40.01 41.88L40.59 41.6L41.19 41.35L41.8 41.18L42.42 41.12L43.06 41.2L43.71 41.42L44.37 41.74L45.03 42.12L45.71 42.5L46.39 42.84L47.09 43.07L47.78 43.17L48.48 43.11L49.19 42.9L49.89 42.58L50.6 42.2L51.31 41.82L52.01 41.49L52.72 41.27L53.42 41.19L54.11 41.26L54.81 41.47L55.49 41.77L56.17 42.12L56.83 42.45L57.49 42.72L58.14 42.88L58.78 42.91L59.4 42.79L60.01 42.55L60.61 42.23L61.19 41.88L61.75 41.53L62.3 41.26L62.83 41.07L63.34 40.99L63.83 41.03L64.3 41.14L64.75 41.32L65.17 41.5L65.58 41.66L65.96 41.76L66.32 41.78L66.65 41.73L66.96 41.6L67.24 41.42L67.5 41.22L67.73 41.03L67.94 40.86L68.12 40.73L68.27 40.65L68.39 40.61L68.49 40.59L68.56 40.58L68.6 40.55L68.61 40.5" stroke="#b9a2ff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="35.2" cy="46.43" rx="0.33" ry="0.68" fill="#ffffff"/><ellipse cx="37.81" cy="46.91" rx="0.52" ry="0.73" fill="#ffffff"/><ellipse cx="41.45" cy="47.28" rx="0.67" ry="0.77" fill="#ffffff"/><ellipse cx="45.83" cy="47.52" rx="0.77" ry="0.79" fill="#ffffff"/><ellipse cx="50.6" cy="47.6" rx="0.8" ry="0.8" fill="#ffffff"/><ellipse cx="55.37" cy="47.52" rx="0.77" ry="0.79" fill="#ffffff"/><ellipse cx="59.75" cy="47.28" rx="0.67" ry="0.77" fill="#ffffff"/><ellipse cx="63.39" cy="46.91" rx="0.52" ry="0.73" fill="#ffffff"/><ellipse cx="66" cy="46.43" rx="0.33" ry="0.68" fill="#ffffff"/>
+          <path d="M32.08 57.4 32.23 57.69 32.71 57.97 33.49 58.24 34.56 58.5 35.9 58.74 37.5 58.96 39.32 59.15 41.34 59.31 43.51 59.43 45.81 59.53 48.18 59.58 50.6 59.6 53.02 59.58 55.39 59.53 57.69 59.43 59.86 59.31 61.88 59.15 63.7 58.96 65.3 58.74 66.64 58.5 67.71 58.24 68.49 57.97 68.97 57.69 69.12 57.4" stroke="#ff9fba" stroke-width="4.2"/>
+          <path d="M31.78 56.96L32.06 58.36L32.91 57.44L34.3 59.34L36.18 57.85L38.5 60.15L41.19 58.16L44.16 60.67L47.33 58.33L50.6 60.85L53.87 58.33L57.04 60.67L60.01 58.16L62.7 60.15L65.02 57.85L66.9 59.34L68.29 57.44L69.14 58.36L69.42 56.96" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>
+          <path d="M34.26 63.6 34.4 63.94 34.82 64.27 35.51 64.59 36.45 64.9 37.64 65.18 39.05 65.44 40.65 65.66 42.43 65.85 44.35 66 46.37 66.11 48.47 66.18 50.6 66.2 52.73 66.18 54.83 66.11 56.85 66 58.77 65.85 60.55 65.66 62.15 65.44 63.56 65.18 64.75 64.9 65.69 64.59 66.38 64.27 66.8 63.94 66.94 63.6" stroke="#7fdcb5" stroke-width="1"/>
+          <ellipse cx="40.68" cy="69.6" rx="0.47" ry="0.83" fill="#ff8fb0"/><ellipse cx="43.24" cy="70.34" rx="0.73" ry="0.89" fill="#ff8fb0"/><ellipse cx="46.68" cy="70.83" rx="0.89" ry="0.94" fill="#ff8fb0"/><ellipse cx="50.6" cy="71" rx="0.95" ry="0.95" fill="#ff8fb0"/><ellipse cx="54.52" cy="70.83" rx="0.89" ry="0.94" fill="#ff8fb0"/><ellipse cx="57.96" cy="70.34" rx="0.73" ry="0.89" fill="#ff8fb0"/><ellipse cx="60.52" cy="69.6" rx="0.48" ry="0.83" fill="#ff8fb0"/>
+        </g>
+      </defs>
+      <filter id="hs-pluis" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+      <radialGradient id="hs-vacht" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f3ece2"/><stop offset="1" stop-color="#cfc2b1"/></radialGradient>
+      <linearGradient id="hs-mand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58a4a"/><stop offset="1" stop-color="#7a4a1f"/></linearGradient>
+      <symbol id="i-oren" viewBox="0 0 60 70">
+        <path d="M14 66C10 48 10 22 18 8 21 3 27 4 28 10 30 24 26 48 24 66Z" fill="url(#hs-vacht)"/>
+        <path d="M17 60C15 45 15 25 20 14 22 11 25 12 25 16 26 28 23 46 21.5 60Z" fill="#f2a5b8"/>
+        <path d="M30 66C31 50 36 28 46 16 50 11 56 13 55 19 53 30 44 50 38 66Z" fill="url(#hs-vacht)"/>
+        <path d="M33 60C35 47 39 31 46 21 48 18.5 51 19.5 50.5 23 48.5 33 42 49 37 60Z" fill="#f2a5b8"/>
+      </symbol>
+      <linearGradient id="ps-pil" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ffd1de"/><stop offset="0.55" stop-color="#ff9fba"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient>
+      <symbol id="i-ei-kleur" viewBox="0 0 24 24">
+        <path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z" fill="url(#ps-pil)"/>
+        <path d="M4.7 12.4 6.6 11 8.5 12.6 10.4 11.1 12.3 12.7 14.2 11.1 16.1 12.6 18 11 19.4 12.3" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+        <ellipse cx="9" cy="6.6" rx="1.3" ry="2.3" fill="#fff" fill-opacity="0.7" transform="rotate(-24 9 6.6)"/>
+      </symbol>
+      <!-- Koningsdag (seizoen.js): een gouden kroon voor Orbit, de R en de groet, en de kleuren van de oranje ballonnen.
+           De kroon staat in eigen maat: het midden van de band op 0,0, tien breed. De achterkant (binnenkant en achterste punten)
+           staat in de hero achter de bol, de voorkant ervoor; zo zit de kroon echt op Orbit. -->
+      <linearGradient id="kr-goud" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset="0.3" stop-color="#ffd760"/><stop offset="0.7" stop-color="#f0a623"/><stop offset="1" stop-color="#c7780f"/></linearGradient>
+      <linearGradient id="kr-band" gradientUnits="userSpaceOnUse" x1="0" y1="-1.8" x2="0" y2="4.2"><stop offset="0" stop-color="#ffe9a0"/><stop offset="0.35" stop-color="#ffc844"/><stop offset="0.75" stop-color="#e08d18"/><stop offset="1" stop-color="#9c5508"/></linearGradient>
+      <linearGradient id="kr-rond" gradientUnits="userSpaceOnUse" x1="-10" y1="0" x2="10" y2="0"><stop offset="0" stop-color="#5a2a00" stop-opacity="0.55"/><stop offset="0.22" stop-color="#5a2a00" stop-opacity="0"/><stop offset="0.38" stop-color="#fff8dc" stop-opacity="0.34"/><stop offset="0.54" stop-color="#fff8dc" stop-opacity="0"/><stop offset="0.8" stop-color="#5a2a00" stop-opacity="0"/><stop offset="1" stop-color="#5a2a00" stop-opacity="0.6"/></linearGradient>
+      <linearGradient id="kr-binnen" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="-3"><stop offset="0" stop-color="#e9ac3c"/><stop offset="1" stop-color="#6e3a04"/></linearGradient>
+      <radialGradient id="kr-parel" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#fbf1dc"/><stop offset="1" stop-color="#c2aa80"/></radialGradient>
+      <radialGradient id="kr-oranje" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#ffe2b4"/><stop offset="0.35" stop-color="#ff9a2e"/><stop offset="1" stop-color="#b84400"/></radialGradient>
+      <radialGradient id="kr-rood" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#ffc6c6"/><stop offset="0.4" stop-color="#e8404a"/><stop offset="1" stop-color="#8a0f1e"/></radialGradient>
+      <radialGradient id="kr-blauw" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#cfe2ff"/><stop offset="0.4" stop-color="#3b7be8"/><stop offset="1" stop-color="#13307a"/></radialGradient>
+      <linearGradient id="kr-glansband" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="kr-schaduwkleur" cx="0.5" cy="0.4" r="0.5"><stop offset="0" stop-color="#03060c" stop-opacity="0.5"/><stop offset="1" stop-color="#03060c" stop-opacity="0"/></radialGradient>
+      <radialGradient id="kr-flitskleur" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.35" stop-color="#ffd88a" stop-opacity="0.8"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+      <clipPath id="kr-knip"><path d="M-10 -1.8L-10 -5.4Q-8.9 -6.6-7.8 -10.3Q-6.4 -6.8-3.9 -5Q-1.6 -6.8 0 -12.6Q1.6 -6.8 3.9 -5Q6.4 -6.8 7.8 -10.3Q8.9 -6.6 10 -5.4L10 -1.8A10 2.2 0 0 1-10 -1.8Z"/><path d="M-10 -1.8A10 2.2 0 0 0 10 -1.8L10 1.8A10 2.2 0 0 1-10 1.8Z"/></clipPath>
+      <clipPath id="kr-bol"><circle cx="0" cy="10.09" r="14.17"/></clipPath>
+      <defs>
+        <g id="kr-achterkant">
+          <path d="M-10 -1.8L-9.75 -9.2Q-8.4 -7.4-7 -6.9Q-5.6 -8.6-4.34 -11.3Q-2.4 -8.2 0 -7.6Q2.4 -8.2 4.34 -11.3Q5.6 -8.6 7 -6.9Q8.4 -7.4 9.75 -9.2L10 -1.8Z" fill="url(#kr-binnen)"/>
+          <path d="M-10 -1.8A10 2.2 0 0 1 10 -1.8" fill="none" stroke="#5c3003" stroke-width="0.5" stroke-opacity="0.6"/>
+          <circle cx="-9.75" cy="-9.95" r="0.85" fill="url(#kr-parel)"/><circle cx="9.75" cy="-9.95" r="0.85" fill="url(#kr-parel)"/>
+          <circle cx="-4.34" cy="-12.15" r="0.95" fill="url(#kr-parel)"/><circle cx="4.34" cy="-12.15" r="0.95" fill="url(#kr-parel)"/>
+          <g fill="#7a4306" fill-opacity="0.14"><circle cx="-9.75" cy="-9.95" r="0.85"/><circle cx="9.75" cy="-9.95" r="0.85"/><circle cx="-4.34" cy="-12.15" r="0.95"/><circle cx="4.34" cy="-12.15" r="0.95"/></g>
+        </g>
+        <g id="kr-voorkant">
+          <path d="M-10 -1.8L-10 -5.4Q-8.9 -6.6-7.8 -10.3Q-6.4 -6.8-3.9 -5Q-1.6 -6.8 0 -12.6Q1.6 -6.8 3.9 -5Q6.4 -6.8 7.8 -10.3Q8.9 -6.6 10 -5.4L10 -1.8A10 2.2 0 0 1-10 -1.8Z" fill="url(#kr-goud)"/>
+          <path d="M-10 -1.8L-10 -5.4Q-8.9 -6.6-7.8 -10.3Q-6.4 -6.8-3.9 -5Q-1.6 -6.8 0 -12.6Q1.6 -6.8 3.9 -5Q6.4 -6.8 7.8 -10.3Q8.9 -6.6 10 -5.4L10 -1.8A10 2.2 0 0 1-10 -1.8Z" fill="url(#kr-rond)"/>
+          <path d="M-10 -1.8L-10 -5.4Q-8.9 -6.6-7.8 -10.3Q-6.4 -6.8-3.9 -5Q-1.6 -6.8 0 -12.6Q1.6 -6.8 3.9 -5Q6.4 -6.8 7.8 -10.3Q8.9 -6.6 10 -5.4L10 -1.8A10 2.2 0 0 1-10 -1.8Z" fill="none" stroke="#8a4a05" stroke-width="0.28" stroke-opacity="0.55" stroke-linejoin="round"/>
+          <path d="M-10 -5.4Q-8.9 -6.6-7.8 -10.3Q-6.4 -6.8-3.9 -5Q-1.6 -6.8 0 -12.6Q1.6 -6.8 3.9 -5Q6.4 -6.8 7.8 -10.3Q8.9 -6.6 10 -5.4" fill="none" stroke="#fff3c6" stroke-width="0.32" stroke-opacity="0.85" stroke-linejoin="round"/>
+          <path d="M0 -8.6 0.9 -6.9 0 -5.2-0.9 -6.9Z" fill="url(#kr-oranje)"/><path d="M0 -8.6 0.9 -6.9 0 -6.9Z" fill="#fff" fill-opacity="0.45"/>
+          <circle cx="-7.6" cy="-6.2" r="0.6" fill="url(#kr-parel)"/><circle cx="7.6" cy="-6.2" r="0.6" fill="url(#kr-parel)"/>
+          <path d="M-10 -1.8A10 2.2 0 0 0 10 -1.8L10 1.8A10 2.2 0 0 1-10 1.8Z" fill="url(#kr-band)"/>
+          <path d="M-10 -1.8A10 2.2 0 0 0 10 -1.8L10 1.8A10 2.2 0 0 1-10 1.8Z" fill="url(#kr-rond)"/>
+          <path d="M-10 -1.8A10 2.2 0 0 0 10 -1.8L10 1.8A10 2.2 0 0 1-10 1.8Z" fill="none" stroke="#7a4006" stroke-width="0.28" stroke-opacity="0.6"/>
+          <path d="M-10 -1.8A10 2.2 0 0 0 10 -1.8" fill="none" stroke="#fff2c0" stroke-width="0.36" stroke-opacity="0.9"/>
+          <path d="M-10 1.8A10 2.2 0 0 0 10 1.8" fill="none" stroke="#6e3a04" stroke-width="0.3" stroke-opacity="0.75"/>
+          <g fill="url(#kr-parel)"><circle cx="-2.7" cy="2.12" r="0.42"/><circle cx="2.7" cy="2.12" r="0.42"/><circle cx="-7.5" cy="1.46" r="0.4"/><circle cx="7.5" cy="1.46" r="0.4"/><circle cx="-9.4" cy="0.75" r="0.32"/><circle cx="9.4" cy="0.75" r="0.32"/></g>
+          <ellipse cx="-5" cy="1.9" rx="1.25" ry="1.32" fill="#9a560a"/><ellipse cx="-5" cy="1.9" rx="0.95" ry="1.05" fill="url(#kr-rood)"/>
+          <ellipse cx="5" cy="1.9" rx="1.25" ry="1.32" fill="#9a560a"/><ellipse cx="5" cy="1.9" rx="0.95" ry="1.05" fill="url(#kr-blauw)"/>
+          <ellipse cx="0" cy="2.2" rx="2.2" ry="1.75" fill="#9a560a"/><ellipse cx="0" cy="2.2" rx="1.8" ry="1.38" fill="url(#kr-oranje)"/>
+          <ellipse cx="-0.6" cy="1.72" rx="0.55" ry="0.3" fill="#fff" fill-opacity="0.85" transform="rotate(-18 -0.6 1.72)"/>
+          <ellipse cx="-5.3" cy="1.5" rx="0.3" ry="0.22" fill="#fff" fill-opacity="0.8"/><ellipse cx="4.7" cy="1.5" rx="0.3" ry="0.22" fill="#fff" fill-opacity="0.8"/>
+          <circle cx="0" cy="-13.75" r="1.45" fill="url(#kr-oranje)"/><circle cx="-7.8" cy="-11.25" r="1.1" fill="url(#kr-parel)"/><circle cx="7.8" cy="-11.25" r="1.1" fill="url(#kr-parel)"/>
+        </g>
+      </defs>
+      <symbol id="i-kroon" viewBox="-11.6 -15.6 23.2 20.2"><use href="#kr-achterkant"/><use href="#kr-voorkant"/></symbol>
+      <radialGradient id="bl-a" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffe3b8"/><stop offset="0.4" stop-color="#ffb24a"/><stop offset="1" stop-color="#d9760f"/></radialGradient>
+      <radialGradient id="bl-b" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffd2a3"/><stop offset="0.4" stop-color="#ff8c1a"/><stop offset="1" stop-color="#c04f00"/></radialGradient>
+      <radialGradient id="bl-c" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffc79a"/><stop offset="0.4" stop-color="#ff6b0a"/><stop offset="1" stop-color="#a83a00"/></radialGradient>
+      <symbol id="i-ei" viewBox="0 0 24 24"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
@@ -122,7 +209,7 @@
 
     <header class="bar" id="bar">
       <a class="bar-brand" href="#top" aria-label="Rizona Studio, naar het begin" translate="no">
-        <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg></span>
+        <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg><svg class="logo-oren" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><use href="#i-oren" /></svg><svg class="logo-kroon" viewBox="0 0 23.2 20.2" aria-hidden="true" focusable="false"><use href="#i-kroon" /></svg></span>
         <span class="brand-word"><b>Rizona</b> <span>Studio</span></span>
       </a>
       <nav class="bar-links" aria-label="Hoofdnavigatie">
@@ -181,7 +268,43 @@
         <div class="sneeuw-laag" data-sneeuw="1" aria-hidden="true"></div>
         <div class="slee-laag" aria-hidden="true"><canvas class="slee-stof"></canvas><svg class="slee" viewBox="0 -34 270 84" focusable="false"><use href="#i-slee" /></svg></div>
         <div class="kerst-lichtjes" aria-hidden="true"></div>
+        <!-- Pasen (seizoen.js): een eierslinger onder de balk en een paashaas die over de horizon huppelt. -->
+        <div class="paas-slinger" aria-hidden="true"></div>
+        <div class="haas-laag" aria-hidden="true">
+          <svg class="haas" viewBox="0 0 120 100" focusable="false">
+            <!-- Paashaas met mand, van opzij, kijkt naar links (grond op y 95). De delen met een klasse beweegt seizoen.js tijdens het springen. -->
+            <g class="hs-oor-a"><path d="M42 33C44 18 52 6 60 4 65 3 66 9 62 16 58 23 52 30 48 35Z" fill="#ddd1c2"/><path d="M45 31C47 20 53 11 58 9 61 8 61 12 59 16 56 21 51 28 48 33Z" fill="#e7a7b6" fill-opacity="0.7"/></g>
+            <circle cx="100" cy="63" r="8" fill="url(#hs-vacht)" filter="url(#hs-pluis)"/>
+            <g class="hs-achterpoot"><path d="M60 91C64 87 86 87 92 90 95 92 93 95.5 88 95.5H62C58 95.5 57 93 60 91Z" fill="#efe7dc"/><path d="M88 92.5 91 93.5M85 92.8 87.6 94" stroke="#bfb09c" stroke-width="0.7" stroke-linecap="round"/></g>
+            <path d="M44 70C42 55 52 44 68 43 86 42 102 52 104 68 105 82 95 91 80 92H56C49 92 45 84 44 70Z" fill="url(#hs-vacht)"/><path d="M73 60C85 55 98 63 98 77" stroke="#bfb09c" stroke-opacity="0.55" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="69" rx="7" ry="11" fill="#fff" fill-opacity="0.35"/>
+            <g class="hs-voorpoot"><path d="M46 74C44 82 42 90 40 93 39 95.5 44 96.5 47.5 95.3 50 92 51 84 52.5 76Z" fill="#f4ede3"/></g>
+            <g class="hs-mand"><path d="M65 44C66 31 88 29 91 43" stroke="#8a5a2b" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="42.5" rx="3.6" ry="4.6" fill="#ffb3c7" transform="rotate(-14 72 42.5)"/><ellipse cx="79" cy="40.5" rx="3.6" ry="4.6" fill="#9fe6c8"/><ellipse cx="85.5" cy="42.5" rx="3.6" ry="4.6" fill="#9fd8ff" transform="rotate(14 85.5 42.5)"/><path d="M72.6 39.6 71 41.4 72.8 42.6 71.2 44.3M78.2 38.6H80.4M78 41H80.6M77.9 43.4H80.5" stroke="#fff" stroke-opacity="0.85" stroke-width="0.7" fill="none"/><path d="M64 45H92L88.5 55C84 58.5 72 58.5 67.5 55Z" fill="url(#hs-mand)"/><path d="M65.2 48.4H90.8M66.4 51.7H89.6M70 45.2 71.2 56.6M75 45.2 75.6 57.6M80 45.2V57.8M85 45.2 84.4 57.4" stroke="#5a3412" stroke-opacity="0.45" stroke-width="0.7"/><path d="M64 45H92" stroke="#e0a868" stroke-width="1.3" stroke-linecap="round"/></g>
+            <path d="M24 38C28 28 40 25 48 30 55 35 56 46 51 53 46 60 35 62 27 59 20 57 16 51 17 46 18 42 21 40 24 38Z" fill="url(#hs-vacht)"/>
+            <g class="hs-oor-b"><path d="M40 31C40 15 46 3 53 2 58 2 59 8 56 16 53 24 49 31 46 35Z" fill="url(#hs-vacht)"/><path d="M44 30C44 18 48 8 52 7 55 7 55 11 53 16 51 22 48 28 46.5 32Z" fill="#f2a5b8"/></g>
+            <circle cx="29.5" cy="52" r="3.6" fill="#f5a9bb" fill-opacity="0.38"/><ellipse cx="34" cy="42" rx="2.8" ry="3.3" fill="#2a1d1a"/><circle cx="33" cy="40.8" r="1.05" fill="#fff"/><path d="M18.4 45.4C19.4 44.5 21.5 44.7 21.8 45.9 21.6 47.3 19.6 47.7 18.6 46.8Z" fill="#ee8fa6"/><path d="M20.2 47.4C20.6 49.4 22.6 50 24.2 49" stroke="#b98a90" stroke-width="0.6" fill="none" stroke-linecap="round"/><path d="M22 47.6 10.5 45.6M22.2 48.8 11.5 51.6M23 46.8 14 41.8" stroke="#fff" stroke-opacity="0.55" stroke-width="0.45"/>
+          </svg>
+        </div>
+        <!-- Koningsdag (seizoen.js): oranje vlaggetjes onder de balk en een trosje oranje ballonnen dat af en toe achter de horizon
+             vandaan opstijgt. In de bol komt bij het laden een kroon aanvliegen (zie hero-orb). -->
+        <div class="vlaggenlijn" aria-hidden="true"></div>
+        <div class="ballon-laag" aria-hidden="true">
+          <svg class="ballon" viewBox="0 0 80 150" focusable="false">
+            <g fill="none" stroke="#f3e6d2" stroke-opacity="0.75" stroke-width="0.6" stroke-linecap="round">
+              <path d="M28.2 54.6C24 78 44 100 40 138"/><path d="M52.5 50.7C56 82 38 104 40 138"/><path d="M40.7 77C44 98 36 116 40 138"/>
+            </g>
+            <g transform="translate(24 34) rotate(-12)"><g class="bl-wieg" style="--d:2.9s;--o:-1.2s"><path d="M0-18C9.6-18 15-10.6 15-2.6 15 7.2 7.6 15.2 0 18-7.6 15.2-15 7.2-15-2.6-15-10.6-9.6-18 0-18Z" fill="url(#bl-a)"/><path d="M-1.9 20.6 0 17.6 1.9 20.6Q0 21.5-1.9 20.6Z" fill="#d9760f"/><ellipse cx="-6" cy="-8" rx="2.4" ry="5.2" fill="#fff" fill-opacity="0.45" transform="rotate(28 -6 -8)"/><ellipse cx="-8.3" cy="-11.6" rx="0.85" ry="1.6" fill="#fff" fill-opacity="0.9" transform="rotate(28 -8.3 -11.6)"/><path d="M9.5 6.5Q7.5 12 2.5 15.2" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/></g></g>
+            <g transform="translate(56 30) rotate(10)"><g class="bl-wieg" style="--d:3.4s;--o:-2.6s"><path d="M0-18C9.6-18 15-10.6 15-2.6 15 7.2 7.6 15.2 0 18-7.6 15.2-15 7.2-15-2.6-15-10.6-9.6-18 0-18Z" fill="url(#bl-b)"/><path d="M-1.9 20.6 0 17.6 1.9 20.6Q0 21.5-1.9 20.6Z" fill="#c04f00"/><ellipse cx="-6" cy="-8" rx="2.4" ry="5.2" fill="#fff" fill-opacity="0.45" transform="rotate(28 -6 -8)"/><ellipse cx="-8.3" cy="-11.6" rx="0.85" ry="1.6" fill="#fff" fill-opacity="0.9" transform="rotate(28 -8.3 -11.6)"/><path d="M9.5 6.5Q7.5 12 2.5 15.2" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/></g></g>
+            <g transform="translate(40 56) rotate(-2)"><g class="bl-wieg" style="--d:3.1s;--o:0s"><path d="M0-18C9.6-18 15-10.6 15-2.6 15 7.2 7.6 15.2 0 18-7.6 15.2-15 7.2-15-2.6-15-10.6-9.6-18 0-18Z" fill="url(#bl-c)"/><path d="M-1.9 20.6 0 17.6 1.9 20.6Q0 21.5-1.9 20.6Z" fill="#a83a00"/><ellipse cx="-6" cy="-8" rx="2.4" ry="5.2" fill="#fff" fill-opacity="0.45" transform="rotate(28 -6 -8)"/><ellipse cx="-8.3" cy="-11.6" rx="0.85" ry="1.6" fill="#fff" fill-opacity="0.9" transform="rotate(28 -8.3 -11.6)"/><path d="M9.5 6.5Q7.5 12 2.5 15.2" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/></g></g>
+            <g stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M40 138Q37 143 38.4 148" stroke="#e8404a"/><path d="M40 138Q40.4 143 40.4 149" stroke="#f4f6fa"/><path d="M40 138Q43 142.5 42.6 147.6" stroke="#3b7be8"/></g>
+            <path d="M40 138C36.6 134.6 33.2 136.4 35 139.8 36.4 141.4 38.6 140 40 138ZM40 138C43.4 134.6 46.8 136.4 45 139.8 43.6 141.4 41.4 140 40 138Z" fill="#ff8c1a"/>
+            <circle cx="40" cy="138" r="1.15" fill="#e06c06"/>
+          </svg>
+        </div>
         <div class="hero-orb" id="hero-orb" aria-hidden="true">
+          <!-- Pasen (seizoen.js): Orbit zit in een beschilderd paasei, net uit de schaal gekropen. Eerst de binnenkant achter de bol. -->
+          <svg class="paasei paasei-achter" viewBox="0 0 100 100" focusable="false"><path d="M32.6 51.25L32.8 48.19L33.69 49.81L34.69 46.42L36.81 48.55L38.88 45.42L41.6 47.61L44.18 45.41L47.47 47.11L50.82 44.99L53.73 47.11L56.81 45.37L59.6 47.61L62.08 45.64L64.39 48.55L65.88 46.85L67.51 49.81L68.12 48.71L68.6 51.25L68.6 51L67.99 52.09L66.19 53.1L63.33 53.97L59.6 54.64L55.26 55.06L50.6 55.2L45.94 55.06L41.6 54.64L37.87 53.97L35.01 53.1L33.21 52.09L32.6 51Z" fill="url(#ps-binnen)" /></svg>
+          <!-- Koningsdag (seizoen.js): Orbit krijgt een kroon. Eerst de binnenkant en de achterste punten, achter de bol. -->
+          <svg class="kroon kroon-achter" viewBox="0 0 100 100" focusable="false"><g transform="translate(50.6 49.3) rotate(-14) translate(0 -10.9) scale(1.08)"><g class="kr-val"><g class="kr-draai"><g class="kr-tik"><use href="#kr-achterkant" /></g></g></g></g></svg>
           <canvas class="orb-canvas" id="orb-canvas"></canvas>
           <img class="orb-still" src="./assets/agents/orbit-orb.webp" alt="" width="192" height="192" />
           <!-- Kerst (seizoen.js): Orbit hangt als kerstbal aan een rood lint, met gouden dop, strik en hulst. In procenten van het orb-vak (bol: middelpunt 50,6 / 49,3, straal 15,3). -->
@@ -251,9 +374,63 @@
               <path class="kb-fonkel" d="M55.2 59Q55.4 60.1 56.6 60.3 55.4 60.5 55.2 61.6 55 60.5 53.8 60.3 55 60.1 55.2 59Z" />
             </g>
           </svg>
+          <!-- ...en de voorkant. Bij het laden is het ei nog dicht (het dak erop); het wiebelt, barst en het dak springt eraf.
+               Daarna blijft de onderste helft staan als eierdopje. Het verloop staat in site.css onder "ei-uitkomen". -->
+          <svg class="paasei paasei-voor" viewBox="0 0 100 100" focusable="false">
+            <g class="ps-onder">
+              <path d="M32.6 51C32.6 63.5 40 73.6 50.6 73.6C61.2 73.6 68.6 63.5 68.6 51L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25Z" fill="url(#ps-vol)" />
+              <g clip-path="url(#ps-knip-onder)">
+                <use href="#ps-versiering" />
+                <rect x="28" y="20" width="46" height="58" fill="url(#ps-rand)" />
+                <rect x="28" y="20" width="46" height="58" fill="url(#ps-onderlicht)" />
+                <ellipse cx="40.2" cy="62" rx="2.6" ry="5" fill="url(#ps-glans)" opacity="0.45" transform="rotate(18 40.2 62)" />
+              </g>
+              <path class="ps-rand" d="M68.6 51.25L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25" stroke="#fff6df" stroke-width="0.85" stroke-linejoin="round" fill="none" />
+            </g>
+            <g class="ps-dak">
+              <path d="M32.6 51.25C32.6 36.5 40.4 25.4 50.6 25.4C60.8 25.4 68.6 36.5 68.6 51.25L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25Z" fill="url(#ps-vol)" stroke="url(#ps-vol)" stroke-width="0.3" />
+              <g clip-path="url(#ps-knip-boven)">
+                <use href="#ps-versiering" />
+                <rect x="28" y="20" width="46" height="58" fill="url(#ps-rand)" />
+                <ellipse cx="41.4" cy="35.5" rx="4.6" ry="7.4" fill="url(#ps-glans)" transform="rotate(-26 41.4 35.5)" />
+                <ellipse cx="39.8" cy="33.2" rx="0.9" ry="2.3" fill="#fff" opacity="0.8" transform="rotate(-26 39.8 33.2)" />
+              </g>
+              <g class="ps-barsten" stroke="#6b4a1a" stroke-width="0.42" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path pathLength="1" d="M56.2 40.6 58.4 38.2 57.9 35.9" />
+                <path pathLength="1" d="M56.2 40.6 59.6 41.6 61.4 40.5" />
+                <path pathLength="1" d="M56.2 40.6 54.7 37.6 55.2 35.4" />
+                <path pathLength="1" d="M56.2 40.6 54.3 43 52.3 42.8" />
+              </g>
+            </g>
+            <path class="ps-naad" pathLength="1" d="M68.6 51.25L68.08 49.63L67.51 52.69L65.89 50.63L64.39 53.95L62.08 51.88L59.6 54.89L56.76 53.16L53.73 55.39L50.55 53.43L47.47 55.39L44.16 53.14L41.6 54.89L39.26 52L36.81 53.95L34.82 51.23L33.69 52.69L33.19 49.28L32.6 51.25" stroke="#6b4a1a" stroke-width="0.45" stroke-linejoin="round" fill="none" />
+            <g class="ps-scherven">
+              <path d="M38.5 47.5 41.6 47.6 40 50.4Z" fill="#ffe08a" style="--x:-16px;--y:-14px;--r:-160deg" />
+              <path d="M45 46.2 47.5 47.1 45.8 49.2Z" fill="#ff9fba" style="--x:-6px;--y:-24px;--r:120deg" />
+              <path d="M54 46.4 56.8 45.4 56 48.6Z" fill="#ffe9a6" style="--x:8px;--y:-22px;--r:-130deg" />
+              <path d="M61 46.2 63.6 46.8 62 49.4Z" fill="#ffd36a" style="--x:18px;--y:-12px;--r:170deg" />
+              <path d="M66 48.6 68.3 48.9 67 51Z" fill="#ff9fba" style="--x:22px;--y:2px;--r:-90deg" />
+            </g>
+            <circle class="ps-flits" cx="50.6" cy="49" r="20" fill="url(#ps-flits)" />
+            <g class="ps-confetti"></g>
+          </svg>
+          <!-- ...en de voorkant. Bij het laden valt de kroon tollend uit de ruimte op Orbit, veert even in, en er komt een gouden ring,
+               fonkelingen en oranje confetti vanaf. Het verloop staat in site.css onder "kroning". -->
+          <svg class="kroon kroon-voor" viewBox="0 0 100 100" focusable="false">
+            <g transform="translate(50.6 49.3) rotate(-14) translate(0 -10.9) scale(1.08)">
+              <ellipse class="kr-schaduw" cx="0" cy="3.6" rx="11" ry="3.4" fill="url(#kr-schaduwkleur)" clip-path="url(#kr-bol)" />
+              <circle class="kr-ring" cx="0" cy="10.09" r="14.6" fill="none" stroke="#ffd36b" stroke-width="0.55" />
+              <circle class="kr-flits" cx="0" cy="-4" r="13" fill="url(#kr-flitskleur)" />
+              <g class="kr-val"><g class="kr-draai"><g class="kr-tik">
+                <use href="#kr-voorkant" />
+                <g clip-path="url(#kr-knip)"><g transform="skewX(-22)"><rect class="kr-glans" x="-2.5" y="-16" width="5" height="22" fill="url(#kr-glansband)" /></g></g>
+              </g></g></g>
+              <g class="kr-fonkels" fill="#fff6d8"><path d="M-15 -7.5Q-14.7 -6.3 -13.5 -6Q-14.7 -5.7 -15 -4.5Q-15.3 -5.7 -16.5 -6Q-15.3 -6.3 -15 -7.5Z" style="--v:0s" /><path d="M14 -10.9Q14.38 -9.38 15.9 -9Q14.38 -8.62 14 -7.1Q13.62 -8.62 12.1 -9Q13.62 -9.38 14 -10.9Z" style="--v:0.06s" /><path d="M-7 -18.3Q-6.74 -17.26 -5.7 -17Q-6.74 -16.74 -7 -15.7Q-7.26 -16.74 -8.3 -17Q-7.26 -17.26 -7 -18.3Z" style="--v:0.12s" /><path d="M6.5 -21.1Q6.82 -19.82 8.1 -19.5Q6.82 -19.18 6.5 -17.9Q6.18 -19.18 4.9 -19.5Q6.18 -19.82 6.5 -21.1Z" style="--v:0.04s" /><path d="M18 -0.2Q18.24 0.76 19.2 1Q18.24 1.24 18 2.2Q17.76 1.24 16.8 1Q17.76 0.76 18 -0.2Z" style="--v:0.16s" /><path d="M-18.5 1.1Q-18.22 2.22 -17.1 2.5Q-18.22 2.78 -18.5 3.9Q-18.78 2.78 -19.9 2.5Q-18.78 2.22 -18.5 1.1Z" style="--v:0.1s" /><path d="M1 -23.1Q1.22 -22.22 2.1 -22Q1.22 -21.78 1 -20.9Q0.78 -21.78 -0.1 -22Q0.78 -22.22 1 -23.1Z" style="--v:0.2s" /></g>
+              <g class="kr-confetti"></g>
+            </g>
+          </svg>
         </div>
         <div class="hero-inner">
-          <p class="kerst-groet"><svg aria-hidden="true"><use href="#i-vlok" /></svg><span class="kg-kerst">Fijne feestdagen van Rizona</span><span class="kg-nieuwjaar">Gelukkig nieuwjaar van Rizona</span></p>
+          <p class="kerst-groet"><svg class="kg-vlok" aria-hidden="true"><use href="#i-vlok" /></svg><svg class="kg-ei" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ei-kleur" /></svg><svg class="kg-kroon" viewBox="0 0 23.2 20.2" aria-hidden="true"><use href="#i-kroon" /></svg><span class="kg-kerst">Fijne feestdagen van Rizona</span><span class="kg-nieuwjaar">Gelukkig nieuwjaar van Rizona</span><span class="kg-pasen">Vrolijk Pasen van Rizona</span><span class="kg-koningsdag">Fijne Koningsdag van Rizona</span></p>
           <p class="hero-kicker"><span class="hk-line" aria-hidden="true"></span>Ruimte voor wat jij weet</p>
           <h1 class="hero-title" id="hero-title"><span class="ht-a">Jouw kennis wordt</span> <span class="ht-b">een LinkedIn-post.</span></h1>
           <div class="hero-foot" id="hero-foot">
@@ -496,11 +673,11 @@
       <div class="wrap foot-grid">
         <div class="foot-brand">
           <a class="bar-brand" href="#top" translate="no">
-            <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg></span>
+            <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg><svg class="logo-oren" viewBox="0 0 60 70" aria-hidden="true" focusable="false"><use href="#i-oren" /></svg><svg class="logo-kroon" viewBox="0 0 23.2 20.2" aria-hidden="true" focusable="false"><use href="#i-kroon" /></svg></span>
             <span class="brand-word"><b>Rizona</b> <span>Studio</span></span>
           </a>
           <p>Ruimte voor wat jij weet. Orbit by Rizona Studio.</p>
-          <p class="seizoen-groet"><span class="sg-ster" aria-hidden="true">✦</span> <span class="sg-kerst">Fijne feestdagen en een goed <span data-nieuw-jaar>2027</span>.</span><span class="sg-nieuwjaar">Een gelukkig en gezond <span data-nieuw-jaar>2027</span>.</span></p>
+          <p class="seizoen-groet"><span class="sg-ster" aria-hidden="true">✦</span> <span class="sg-kerst">Fijne feestdagen en een goed <span data-nieuw-jaar>2027</span>.</span><span class="sg-nieuwjaar">Een gelukkig en gezond <span data-nieuw-jaar>2027</span>.</span><span class="sg-pasen">Fijne paasdagen.</span><span class="sg-koningsdag">Fijne Koningsdag.</span></p>
         </div>
         <nav class="foot-col" aria-label="Pagina">
           <h3>Pagina</h3>
