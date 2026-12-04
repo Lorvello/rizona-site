@@ -33,6 +33,81 @@
         <g transform="rotate(-20 20 20)"><path d="M36.5 20 A16.5 6.2 0 0 1 3.5 20" fill="none" stroke="url(#mk-ring)" stroke-width="1.8" /></g>
         <circle cx="34.6" cy="13.6" r="1.6" fill="#ffd078" stroke="none" />
       </symbol>
+      <!-- Kerst (seizoen.js): kerstmuts voor de R (fluweel met pluizig bont), de kerstman op zijn slee met drie rendieren,
+           en een sneeuwvlok (Lucide, ISC). -->
+      <linearGradient id="mu-rood" x1="0.1" y1="0.1" x2="0.9" y2="0.9"><stop offset="0" stop-color="#e8283f"/><stop offset="0.5" stop-color="#b8102a"/><stop offset="1" stop-color="#6a0516"/></linearGradient>
+      <radialGradient id="mu-glans" cx="0.32" cy="0.38" r="0.5"><stop offset="0" stop-color="#ff7f8c" stop-opacity="0.55"/><stop offset="1" stop-color="#ff7f8c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mu-schaduw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a020b" stop-opacity="0"/><stop offset="1" stop-color="#3a020b" stop-opacity="0.6"/></linearGradient>
+      <radialGradient id="mu-bont" cx="0.42" cy="0.28" r="0.9"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f3f6fa"/><stop offset="1" stop-color="#b7c4d3"/></radialGradient>
+      <filter id="mu-pluis" x="-15%" y="-25%" width="130%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="ruis"/>
+        <feDisplacementMap in="SourceGraphic" in2="ruis" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="mu-zacht" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      <linearGradient id="sl-rood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8283f"/><stop offset="1" stop-color="#8e0c1f"/></linearGradient>
+      <linearGradient id="sl-goud" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8862e"/><stop offset="0.5" stop-color="#ffe2a3"/><stop offset="1" stop-color="#c8963c"/></linearGradient>
+      <linearGradient id="sl-bruin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7773a"/><stop offset="1" stop-color="#6b3f17"/></linearGradient>
+      <radialGradient id="sl-huid" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffdcc4"/><stop offset="1" stop-color="#e9a987"/></radialGradient>
+      <symbol id="i-muts" viewBox="0 0 120 110">
+        <path fill="#6e0616" d="M83 48C82 35 95 33 102 48L104.5 60C103 67 101 75 100 86H90C87 72 84 60 84 46Z"/>
+        <path fill="url(#mu-rood)" d="M15 86C15 62 26 37 49 24 64 15 83 13 96 21 106 27 111 39 110 52 109.5 57 107 60 104 59 102 50 98 42 91 38 87 36 84 38 84 43 84 58 90 72 100 86Z"/>
+        <path fill="url(#mu-glans)" d="M15 86C15 62 26 37 49 24 64 15 83 13 96 21 106 27 111 39 110 52 109.5 57 107 60 104 59 102 50 98 42 91 38 87 36 84 38 84 43 84 58 90 72 100 86Z"/>
+        <path fill="#3e020c" fill-opacity="0.55" filter="url(#mu-zacht)" d="M86 42C90 39 96 42 100 50 99 58 98 68 96 78 93 64 89 54 86 48Z"/>
+        <path d="M70 26C84 19 100 25 107 40" stroke="#ff9aa5" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#mu-zacht)"/>
+        <path d="M42 80C46 62 54 46 68 34" stroke="#5a0412" stroke-opacity="0.3" stroke-width="3" fill="none" filter="url(#mu-zacht)"/>
+        <path d="M28 74C32 56 40 42 54 31" stroke="#ff9aa5" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round" fill="none" filter="url(#mu-zacht)"/>
+        <path fill="url(#mu-schaduw)" d="M16 72H99L100 86H15Z"/>
+        <g filter="url(#mu-pluis)">
+          <path fill="url(#mu-bont)" d="M7 86C7 77 12 73 20 73.5 38 70.5 76 70.5 95 73.5 103 73 109 77 109 86 109 95 103 99 95 98.5 76 101.5 38 101.5 20 98.5 12 99 7 95 7 86Z"/>
+          <circle cx="105" cy="64" r="10.5" fill="url(#mu-bont)"/>
+        </g>
+      </symbol>
+      <symbol id="i-rendier" viewBox="-24 -28 50 44">
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 2 13 7 17.5 6.5M-8 2.5-13 7.5-17 7" stroke="#4a2a0e" stroke-width="2.3" fill="none"/>
+          <path d="M15.5-14.5C14.5-19 12.5-21 9.5-23M13.6-18.6 10-18.4M12-21 9-21.5M17.5-15C18.5-19.5 18-22 16-25M18.2-19.5 21-21.5M17.6-22.5 19.6-25.5" stroke="#e8cf9f" stroke-width="1.4" fill="none"/>
+          <path fill="url(#sl-bruin)" d="M-13.5-2C-13.5-6-9.5-7.5-4.5-7.5L7.5-7C9.5-7.5 11.5-9.5 13.5-12.5L15.5-15C16.5-16.3 18.6-16 19.8-14.8L23.2-12.8C24-12.2 23.6-11 22.6-11L18.6-10.6C17-9.8 15.2-6 13.4-2 12.2 1 9 3.2 5 3.6L-6 3.6C-10.5 3.6-13.5 1.2-13.5-2Z"/>
+          <path fill="#e9d3b0" fill-opacity="0.55" d="M-8 2.2C-3 3.4 3 3.4 9 1.6 7 3.2 4 3.6 0 3.6-4 3.6-7 3.2-8 2.2Z"/>
+          <path d="M9.5 2 15.5 6.5 20 5.5M6.5 2.8 11 9 13.5 11.5M-6.5 3-11 9-13.5 11.5M-10 2-16.5 5.5-20.5 4.5" stroke="#7a4a1e" stroke-width="2.3" fill="none"/>
+          <path d="M19.5 5.4 20.6 5.2M13.3 11.3 14 12M-13.3 11.3-14 12M-20.3 4.5-21.3 4.4" stroke="#2a1606" stroke-width="2.4" fill="none"/>
+          <path fill="#8a5424" d="M15.8-14.8 12.5-16.8 14.6-13.4Z"/>
+          <circle cx="19.4" cy="-13.4" r="0.8" fill="#1a0c03"/>
+          <path fill="#e9d6b6" d="M-13-4-15-5.2-14.2-2.8Z"/>
+          <path d="M9.5-6.5C10.5-3 10.5 0 9 2.6M-1-7.4V3.4" stroke="#c8142f" stroke-width="1.6" fill="none"/>
+          <circle cx="9.8" cy="-1.8" r="1.4" fill="url(#sl-goud)"/>
+        </g>
+      </symbol>
+      <symbol id="i-slee" viewBox="0 -34 270 84">
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M58 6C100 12 150 6 236-6" stroke="url(#sl-goud)" stroke-width="0.9" fill="none" stroke-opacity="0.9"/>
+          <path fill="#8a5a2b" d="M7 12C3 2 7-9 16-11 25-12 29-3 27 12Z"/>
+          <path d="M14-11 16-15M18-11 20-15" stroke="#6b4319" stroke-width="1.6" fill="none"/>
+          <rect x="11" y="-18" width="9" height="8" rx="1" fill="#2f9e5b" transform="rotate(-12 15 -14)"/>
+          <path d="M15.5-18.5 14.5-10M10.8-14.6 19.8-13.2" stroke="#ffd078" stroke-width="1.2" fill="none" transform="rotate(-12 15 -14)"/>
+          <path fill="url(#sl-rood)" d="M28 14C26 2 29-8 38-10 47-11.5 52-4 52 6L52 14Z"/>
+          <path d="M29 9H52" stroke="#1d1310" stroke-width="2.8" fill="none"/>
+          <rect x="38" y="7.2" width="4" height="3.6" rx="0.6" fill="none" stroke="#ffd078" stroke-width="1"/>
+          <path d="M44-3C50-2 55 1 58 5" stroke="#c4142d" stroke-width="5" fill="none"/>
+          <path d="M56.5 3.6 58.6 6.2" stroke="#f4f6fa" stroke-width="5.2" fill="none"/>
+          <circle cx="60.2" cy="6.8" r="2.4" fill="#1d1310"/>
+          <path fill="#f4f6fa" d="M37-14C35-8 37-1 43 0 49 1 52-5 51-12 48-9 41-9 37-14Z"/>
+          <circle cx="44.5" cy="-15.5" r="5.6" fill="url(#sl-huid)"/>
+          <path fill="#f4f6fa" d="M41-12.5C43-11 46.5-11 49-12.8 48.5-10.6 46-9.6 44.5-10.4 43-9.6 41.4-10.6 41-12.5Z"/>
+          <circle cx="48.6" cy="-15" r="1.3" fill="#f08a7a"/>
+          <circle cx="46.6" cy="-17" r="0.7" fill="#1d1310"/>
+          <path fill="url(#sl-rood)" d="M38.5-19.5C38.5-27 47-30 51.5-20.5ZM44-26.5C37-29 31.5-28 28.6-23.4 32-24.6 36.5-23.4 40-19.5Z"/>
+          <path d="M38.5-19.5C42-21.5 47-21.5 50.5-19.5" stroke="#f4f6fa" stroke-width="3.6" fill="none"/>
+          <circle cx="28.6" cy="-23.4" r="2.6" fill="#f4f6fa"/>
+          <path fill="url(#sl-rood)" d="M3 13C0 4 3-2 8-3 12-3.5 13 1 10.5 2.5 10 7 12 12 15 13.5H58C62 13.5 64 10 66 6L69 6.5C68 15 62 24 52 24H14C8 24 4 19.5 3 13Z"/>
+          <path d="M8-3C12-3.5 13 1 10.5 2.5M15 13.5H58C62 13.5 64 10 66 6" stroke="url(#sl-goud)" stroke-width="1.6" fill="none"/>
+          <path d="M2 33H60C69 33 72 28 71 24 70 20.5 66.5 20.5 65.5 23" stroke="url(#sl-goud)" stroke-width="2.4" fill="none"/>
+          <path d="M17 24V33M50 24V33" stroke="url(#sl-goud)" stroke-width="2" fill="none"/>
+        </g>
+        <use href="#i-rendier" x="94" y="-4" width="50" height="44"/>
+        <use href="#i-rendier" x="146" y="-11" width="50" height="44"/>
+        <use href="#i-rendier" x="198" y="-18" width="50" height="44"/>
+      </symbol>
+      <symbol id="i-vlok" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m8-6-4-4 4-4M4 8l4 4-4 4m12-12-4 4-4-4M8 20l4-4 4 4" /></symbol>
       <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
@@ -47,7 +122,7 @@
 
     <header class="bar" id="bar">
       <a class="bar-brand" href="#top" aria-label="Rizona Studio, naar het begin" translate="no">
-        <img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" />
+        <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg></span>
         <span class="brand-word"><b>Rizona</b> <span>Studio</span></span>
       </a>
       <nav class="bar-links" aria-label="Hoofdnavigatie">
@@ -103,11 +178,82 @@
         </div>
         <!-- Herziening 71: tekst links, de echte orb rechts boven de horizon (zoals het ontwerp van 27 november). -->
         <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="sneeuw-laag" data-sneeuw="1" aria-hidden="true"></div>
+        <div class="slee-laag" aria-hidden="true"><canvas class="slee-stof"></canvas><svg class="slee" viewBox="0 -34 270 84" focusable="false"><use href="#i-slee" /></svg></div>
+        <div class="kerst-lichtjes" aria-hidden="true"></div>
         <div class="hero-orb" id="hero-orb" aria-hidden="true">
           <canvas class="orb-canvas" id="orb-canvas"></canvas>
           <img class="orb-still" src="./assets/agents/orbit-orb.webp" alt="" width="192" height="192" />
+          <!-- Kerst (seizoen.js): Orbit hangt als kerstbal aan een rood lint, met gouden dop, strik en hulst. In procenten van het orb-vak (bol: middelpunt 50,6 / 49,3, straal 15,3). -->
+          <svg class="kerstbal" viewBox="0 0 100 100" focusable="false">
+            <defs>
+              <linearGradient id="kb-goud" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#6b4210" /><stop offset="0.22" stop-color="#d9a64a" /><stop offset="0.4" stop-color="#fff1c4" />
+                <stop offset="0.55" stop-color="#f2c66a" /><stop offset="0.82" stop-color="#a8741f" /><stop offset="1" stop-color="#5a360c" />
+              </linearGradient>
+              <linearGradient id="kb-lint" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7a0718" /><stop offset="0.35" stop-color="#e8283f" /><stop offset="0.5" stop-color="#ff7d8c" /><stop offset="0.68" stop-color="#d0182f" /><stop offset="1" stop-color="#6a0414" />
+              </linearGradient>
+              <linearGradient id="kb-strik" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff5a6c" /><stop offset="0.45" stop-color="#d8162e" /><stop offset="1" stop-color="#7d0618" />
+              </linearGradient>
+              <linearGradient id="kb-blad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3fae5e" /><stop offset="0.5" stop-color="#1c7a3a" /><stop offset="1" stop-color="#0d4a22" />
+              </linearGradient>
+              <radialGradient id="kb-bes" cx="0.36" cy="0.32" r="0.75">
+                <stop offset="0" stop-color="#ff8f8f" /><stop offset="0.35" stop-color="#e3162c" /><stop offset="1" stop-color="#6e0010" />
+              </radialGradient>
+              <radialGradient id="kb-flits" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#fff" /><stop offset="0.4" stop-color="#ffe9b8" stop-opacity="0.8" /><stop offset="1" stop-color="#ffd27a" stop-opacity="0" />
+              </radialGradient>
+              <filter id="kb-vaag" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.5" /></filter>
+              <linearGradient id="kb-weg" x1="0" y1="11" x2="0" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
+              <mask id="kb-vervaag" maskUnits="userSpaceOnUse" x="40" y="0" width="20" height="30"><rect x="40" y="0" width="20" height="30" fill="url(#kb-weg)" /></mask>
+              <path id="kb-hulstblad" d="M0 0Q.8-1.7 2.3-2.4Q3-1.3 4.9-2.7Q5.7-1.2 7.5-2Q7.9-.7 10.4 0Q7.9.7 7.5 2Q5.7 1.2 4.9 2.7Q3 1.3 2.3 2.4Q.8 1.7 0 0Z" />
+            </defs>
+            <!-- lint omhoog naar het lichtsnoer; op de telefoon een kort stukje dat vervaagt (de tekst staat daar boven de orb) -->
+            <path class="kb-lint" fill="url(#kb-lint)" d="M49.7-400H51.5V27.2H49.7Z" />
+            <path class="kb-lint-kort" fill="url(#kb-lint)" mask="url(#kb-vervaag)" d="M49.7 10H51.5V27.2H49.7Z" />
+            <!-- ophangoog -->
+            <circle cx="50.6" cy="28" r="1.55" fill="none" stroke="#e7b75a" stroke-width="0.55" />
+            <!-- schaduw van de dop op het glas -->
+            <ellipse cx="50.6" cy="35.4" rx="5.4" ry="1.5" fill="#020a16" fill-opacity="0.55" filter="url(#kb-vaag)" />
+            <!-- dop: goud met fijne ribbels en een rand van bloemblaadjes die over de bol grijpt -->
+            <path fill="url(#kb-goud)" d="M47 30C47 29.3 47.7 29 48.4 29H52.8C53.5 29 54.2 29.3 54.2 30L55.3 34.6Q54.6 36.9 53.9 34.4Q53.2 36.5 52.55 34.2Q51.9 36.45 51.25 34.1Q50.6 36.3 49.95 34.1Q49.3 36.45 48.65 34.2Q48 36.5 47.3 34.4Q46.6 36.9 45.9 34.6Z" />
+            <path d="M48.3 30.8 47.7 33.9M49.45 30.8 49.2 33.7M50.6 30.8V33.6M51.75 30.8 52 33.7M52.9 30.8 53.5 33.9" stroke="#5a360c" stroke-opacity="0.28" stroke-width="0.2" />
+            <path d="M46.3 33.9Q50.6 32.7 54.9 33.9" stroke="#7a4d14" stroke-opacity="0.55" stroke-width="0.32" fill="none" />
+            <path d="M46.35 33.55Q50.6 32.35 54.85 33.55" stroke="#fff1c4" stroke-opacity="0.7" stroke-width="0.22" fill="none" />
+            <path d="M47 30.35H54.2" stroke="#6b4210" stroke-opacity="0.55" stroke-width="0.5" />
+            <path d="M47.5 29.6H53.7" stroke="#fff6dc" stroke-opacity="0.95" stroke-width="0.32" stroke-linecap="round" />
+            <!-- strik -->
+            <g>
+              <path fill="#8a0a1c" d="M49.6 26.6 46.2 31.6 47.4 31.3 47.9 32.6 50.3 27.4ZM51.6 26.6 55 31.4 53.8 31.2 53.4 32.5 50.9 27.4Z" />
+              <path fill="url(#kb-strik)" d="M50.6 25.9C48.6 23.4 44.8 21.7 43.6 23.2 42.6 24.5 43.4 27.4 45.6 27.8 47.4 28.1 49.4 27 50.6 25.9Z" />
+              <path fill="url(#kb-strik)" d="M50.6 25.9C52.6 23.4 56.4 21.7 57.6 23.2 58.6 24.5 57.8 27.4 55.6 27.8 53.8 28.1 51.8 27 50.6 25.9Z" />
+              <path fill="#7d0618" fill-opacity="0.6" d="M50.6 25.9C49 24.7 46.6 23.7 45.4 24.2 46.8 24.3 48.8 25.2 50.6 25.9ZM50.6 25.9C52.2 24.7 54.6 23.7 55.8 24.2 54.4 24.3 52.4 25.2 50.6 25.9Z" />
+              <path d="M44.2 23.4C45.4 22.7 47.2 23.4 48.4 24.3M57 23.4C55.8 22.7 54 23.4 52.8 24.3" stroke="#ffb3bc" stroke-opacity="0.7" stroke-width="0.35" stroke-linecap="round" fill="none" />
+              <rect x="49.4" y="24.8" width="2.4" height="2.3" rx="0.8" fill="#c4122a" />
+              <path d="M49.9 25.3H51.3" stroke="#ff8b98" stroke-opacity="0.8" stroke-width="0.3" stroke-linecap="round" />
+            </g>
+            <!-- hulst met drie bessen -->
+            <g transform="translate(47.8 30.4)">
+              <use href="#kb-hulstblad" fill="url(#kb-blad)" transform="rotate(-168) scale(.62)" />
+              <use href="#kb-hulstblad" fill="url(#kb-blad)" transform="rotate(150) scale(.58)" />
+              <path d="M-.4-.3-6.2-1.6M-.3.3-5 2.8" stroke="#a6e3b4" stroke-opacity="0.45" stroke-width="0.18" fill="none" />
+              <circle cx="-.6" cy="-.9" r="1.05" fill="url(#kb-bes)" />
+              <circle cx="-1.7" cy=".5" r="1.05" fill="url(#kb-bes)" />
+              <circle cx=".3" cy=".6" r="1" fill="url(#kb-bes)" />
+            </g>
+            <!-- fonkelingen -->
+            <g fill="url(#kb-flits)">
+              <path class="kb-fonkel" d="M41.6 44.5Q41.9 45.9 43.4 46.2 41.9 46.5 41.6 47.9 41.3 46.5 39.8 46.2 41.3 45.9 41.6 44.5Z" />
+              <path class="kb-fonkel" d="M61.8 41Q62 42 63.1 42.2 62 42.4 61.8 43.4 61.6 42.4 60.5 42.2 61.6 42 61.8 41Z" />
+              <path class="kb-fonkel" d="M55.2 59Q55.4 60.1 56.6 60.3 55.4 60.5 55.2 61.6 55 60.5 53.8 60.3 55 60.1 55.2 59Z" />
+            </g>
+          </svg>
         </div>
         <div class="hero-inner">
+          <p class="kerst-groet"><svg aria-hidden="true"><use href="#i-vlok" /></svg><span class="kg-kerst">Fijne feestdagen van Rizona</span><span class="kg-nieuwjaar">Gelukkig nieuwjaar van Rizona</span></p>
           <p class="hero-kicker"><span class="hk-line" aria-hidden="true"></span>Ruimte voor wat jij weet</p>
           <h1 class="hero-title" id="hero-title"><span class="ht-a">Jouw kennis wordt</span> <span class="ht-b">een LinkedIn-post.</span></h1>
           <div class="hero-foot" id="hero-foot">
@@ -249,6 +395,7 @@
         </div>
         <!-- De afsluiter: eerst staat Orbit (de echte orb) in beeld. Bij het scrollen groeien zijn ringen uit tot een grote
              cirkel en wordt de orb de gloed in het midden, met de uitnodiging erin. Naar het idee van Luciano's site. -->
+        <div class="sneeuw-laag" data-sneeuw="0.8" aria-hidden="true"></div>
         <div class="oc" id="oc">
           <div class="oc-ring" aria-hidden="true">
             <svg class="oc-arcs" viewBox="-300 -300 600 600">
@@ -349,10 +496,11 @@
       <div class="wrap foot-grid">
         <div class="foot-brand">
           <a class="bar-brand" href="#top" translate="no">
-            <img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" />
+            <span class="mark-wrap"><img class="mark mark-r" src="./assets/brand/r-144.png" alt="" width="144" height="148" /><svg class="logo-muts" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><use href="#i-muts" /></svg></span>
             <span class="brand-word"><b>Rizona</b> <span>Studio</span></span>
           </a>
           <p>Ruimte voor wat jij weet. Orbit by Rizona Studio.</p>
+          <p class="seizoen-groet"><span class="sg-ster" aria-hidden="true">✦</span> <span class="sg-kerst">Fijne feestdagen en een goed <span data-nieuw-jaar>2027</span>.</span><span class="sg-nieuwjaar">Een gelukkig en gezond <span data-nieuw-jaar>2027</span>.</span></p>
         </div>
         <nav class="foot-col" aria-label="Pagina">
           <h3>Pagina</h3>
@@ -381,6 +529,7 @@
 
     <script src="./assets/vendor/scrollcraft.js"></script>
     <script type="module" src="./site.js"></script>
+    <script type="module" src="./seizoen.js"></script>
     <script src="./i18n.js" defer></script>
   </body>
 </html>

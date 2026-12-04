@@ -2992,3 +2992,72 @@ cal-modal-box { color-scheme: light; }
   .vid-head .h2 { font-size: clamp(26px, 7.6vw, 34px); }
   .vid-stage { width: calc(100% - 2 * var(--gutter)); }
 }
+
+/* ---------------------------------------- herziening 74-75: duidelijk kerst (seizoen.js zet html.seizoen-kerst van 1 dec t/m 6 jan) --- */
+/* Herziening 75: mooiere muts (fluweel, pluizig bont) en de kerstman op de slee in kleur.
+   Herziening 76: de muts zit op het hoekje links-boven van de R, schuin naar achteren; Orbit hangt als kerstbal aan een rood lint.
+   De R draagt een kerstmuts, bovenin hangt een lichtsnoer, de slee van de kerstman vliegt af en toe van de horizon
+   de ruimte in, er vallen sneeuwvlokken en een groet staat boven de kop. Buiten de kerstdagen is alles hieronder onzichtbaar. */
+.mark-wrap { position: relative; display: inline-flex; flex: none; }
+.logo-muts, .kerstbal, .kerst-groet, .seizoen-groet, .kerst-lichtjes, .slee-laag { display: none; }
+.logo-muts, .kerstbal, .slee { stroke: none; } /* de algemene icoonstijl geeft anders een rand */
+.sneeuw-laag { position: absolute; inset: 0; pointer-events: none; }
+.sneeuw { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.hero .sneeuw-laag { z-index: 1; }
+.slot .sneeuw-laag { z-index: 0; -webkit-mask: linear-gradient(transparent, #000 12% 70%, transparent); mask: linear-gradient(transparent, #000 12% 70%, transparent); }
+
+/* Kerstmuts op het hoekje links-boven van de R, schuin naar achteren (alsof hij op het achterhoofd staat); de punt hangt naar links. */
+.seizoen-kerst .logo-muts { display: block; position: absolute; left: -18%; top: -22%; width: 60%; height: auto; max-width: none; overflow: visible; pointer-events: none;
+  transform: rotate(-36deg) scaleX(-1); transform-origin: 48% 78%; filter: drop-shadow(0 1px 1.5px rgba(3, 9, 18, 0.6)); }
+
+/* Orbit als kerstbal: gouden dop, strik, hulst en fonkelingen op het glas (tekening in index.html, in procenten van het orb-vak).
+   Het lint loopt omhoog tot achter het lichtsnoer; bol en kerstbal wiegen samen om dat ophangpunt. */
+.seizoen-kerst .kerstbal { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+.kb-lint-kort { display: none; }
+.seizoen-kerst .orb-canvas, .seizoen-kerst .kerstbal { transform-origin: 50.6% -40%; animation: kb-wieg 3.6s ease-in-out infinite alternate; }
+@keyframes kb-wieg { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
+.kb-fonkel { opacity: 0; transform-box: fill-box; transform-origin: center; animation: kb-fonkel 3.3s ease-in-out infinite; }
+.kb-fonkel:nth-child(2) { animation-delay: 1.1s; }
+.kb-fonkel:nth-child(3) { animation-delay: 2.2s; }
+@keyframes kb-fonkel { 0%, 100% { opacity: 0; scale: 0.3; } 45%, 60% { opacity: 1; scale: 1; } }
+.orb-lost .kerstbal { display: none; }
+
+/* Groet boven de kop: een glazen pil met een sneeuwvlok. */
+.seizoen-kerst .kerst-groet { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 clamp(14px, 2.6vh, 26px); padding: 8px 16px 8px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px -16px rgba(0, 0, 0, 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--ink); font-size: clamp(13.5px, 0.98vw, 16px); font-weight: 600; letter-spacing: -0.005em; }
+.kerst-groet svg { width: 17px; height: 17px; flex: none; color: var(--cyan); stroke-width: 1.8; }
+
+/* Lichtsnoer: seizoen.js tekent het draadje en de lampjes; ze twinkelen elk in hun eigen tempo. */
+.seizoen-kerst .kerst-lichtjes { display: block; position: absolute; left: 0; right: 0; top: var(--bar-h); height: 90px; z-index: 3; pointer-events: none; }
+.kerst-lichtjes svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; stroke: none; }
+.kl-lamp { animation: kl-twinkel var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+.kl-gloed { animation: kl-gloed var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+@keyframes kl-twinkel { from { opacity: 1; } to { opacity: 0.72; } }
+@keyframes kl-gloed { from { opacity: 0.9; } to { opacity: 0.25; } }
+
+/* De slee: seizoen.js laat hem vliegen; het gouden stof erachter staat op een eigen doek. */
+.seizoen-kerst .slee-laag { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.slee-stof { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.slee { position: absolute; left: 0; top: 0; width: clamp(170px, 16vw, 260px); height: auto; max-width: none; overflow: visible; opacity: 0; will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(255, 214, 150, 0.35)); }
+
+@media (max-width: 760px) {
+  .kb-lint { display: none; }
+  .kb-lint-kort { display: inline; }
+  .seizoen-kerst .kerst-lichtjes { height: 60px; }
+  .seizoen-kerst .hero-inner { padding-top: calc(var(--bar-h) + 52px); }
+  .slee { width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-lamp, .kl-gloed, .seizoen-kerst .orb-canvas, .seizoen-kerst .kerstbal { animation: none; }
+  .kb-fonkel { animation: none; opacity: 0.8; }
+  .seizoen-kerst .slee-laag { display: none; }
+}
+
+.seizoen-kerst .seizoen-groet { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; color: var(--soft); }
+/* Vanaf 1 januari (seizoen.js zet html.seizoen-nieuwjaar): nieuwjaarsgroet in plaats van fijne feestdagen. */
+.kg-nieuwjaar, .sg-nieuwjaar, .seizoen-nieuwjaar .kg-kerst, .seizoen-nieuwjaar .sg-kerst { display: none; }
+.seizoen-nieuwjaar .kg-nieuwjaar, .seizoen-nieuwjaar .sg-nieuwjaar { display: inline; }
+.sg-ster { color: var(--amber); font-size: 0.85em; }
