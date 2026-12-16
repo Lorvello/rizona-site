@@ -11,7 +11,7 @@
     "Vragen": "Questions",
     "Contact": "Contact",
     "Menu": "Menu",
-    "Plan een gesprek": "Book a call",
+    "Mail ons": "Email us",
     "Inloggen": "Log in",
     "Inloggen bij Orbit": "Log in to Orbit",
     "LinkedIn-posts uit wat jij al weet.": "LinkedIn posts from what you already know.",
