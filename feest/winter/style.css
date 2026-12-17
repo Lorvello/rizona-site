@@ -1,0 +1,89 @@
+/* Horizon · winter */
+.hw-svg,.hw-field,.hw-ribbon{position:absolute;display:block;max-width:none;pointer-events:none;stroke:none;fill:none;overflow:visible}
+.hw-field{inset:0;overflow:hidden}
+.hw-mark{position:relative}
+.hw-spark{width:53%;height:auto;left:63%;top:-27%;filter:drop-shadow(0 1px 3px #ff882f80)}
+.hw-hat{width:69%;height:auto;left:-20%;top:-31%;transform-origin:50% 80%;transform:rotate(-28deg);filter:drop-shadow(0 1px 2px #15080980)}
+.hw-cable{position:absolute;inset:var(--bar-h) 0 auto;height:54px}
+.hw-string{width:100%;height:auto}
+.hw-lamp{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 1px 7px currentColor);animation:hw-breathe 2.8s ease-in-out infinite alternate both}
+@keyframes hw-breathe{from{opacity:.52}to{opacity:1}}
+
+/* The cap sits directly on the animated core, leaving the orbital paths intact. */
+.hw-ribbon{width:clamp(2px,.21vw,4px);top:calc(-100svh);bottom:74%;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#7f2516,#e89b6d 36%,#b03923 63%,#752015)}
+.hw-bow{width:29%;height:auto;left:35.5%;top:17.65%;filter:drop-shadow(0 1px 1.5px #1b070c99)}
+.hw-sleigh{width:clamp(115px,14vw,228px);height:auto;left:0;top:0;opacity:0;filter:drop-shadow(0 1px 5px #ffae5d33);animation:hw-flight 32s linear 4s infinite both}
+@keyframes hw-flight{
+  0%{transform:translate3d(-100%,28svh,0) rotate(-8deg) scale(.8);opacity:0}
+  2%{opacity:.9}
+  7%{transform:translate3d(22vw,20svh,0) rotate(-2deg) scale(.87)}
+  12%{opacity:.9}
+  16%,100%{transform:translate3d(55vw,14svh,0) rotate(-9deg) scale(.55);opacity:0}
+}
+.hw-snow{position:absolute;inset:0;mask-image:linear-gradient(90deg,#0005 30%,#000 66%)}
+.hw-snow i{display:block;position:absolute;top:-8px;aspect-ratio:1;border-radius:50%;background:#fffaf0;animation:hw-fall linear infinite both}
+.hw-snow i:nth-child(4n){filter:blur(1.2px)}
+.hw-snow i:nth-child(3n){--hw-drift:-1}
+@keyframes hw-fall{
+  0%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(calc(var(--hw-drift,1) * 12px),30lvh,0)}
+  60%{transform:translate3d(calc(var(--hw-drift,1) * -19px),72lvh,0)}
+  100%{transform:translate3d(calc(var(--hw-drift,1) * 24px),120lvh,0)}
+}
+
+/* Light without screen flashes. The individual trails fade as they drop. */
+.hw-dust{transform:rotate(180deg);mask-image:linear-gradient(90deg,#000 30%,transparent 80%)}
+.hw-dust i{background:#ffbc74;transform:rotate(45deg)}
+.hw-burst{width:min(17vw,26svh);transform:translate(-50%,-50%);height:auto}
+.hw-burst-1{left:54%;top:22%;--hw-delay:-.37s}
+.hw-burst-2{left:90%;top:32%;--hw-delay:-3.24s;width:min(16vw,22svh)}
+.hw-burst-3{left:40%;top:18%;--hw-delay:-5.34s;width:min(9vw,13svh)}
+.hw-burst g{animation:hw-rise 7.6s cubic-bezier(.15,.64,.28,1) var(--hw-delay) infinite both}
+.hw-burst path{animation:hw-trail 7.6s ease-out var(--hw-delay) infinite both;stroke-dasharray:70 120}
+@keyframes hw-rise{
+  0%{opacity:0;transform:scale(.04)}
+  4%{opacity:.97}
+  14%{opacity:.92}
+  24%{transform:scale(.95) translateY(3px);opacity:.79}
+  42%,100%{transform:scale(1) translateY(19px);opacity:0}
+}
+@keyframes hw-trail{
+  0%{stroke-dashoffset:50;opacity:.9}
+  20%{stroke-dashoffset:-57;opacity:.8}
+  40%,100%{stroke-dashoffset:-100;opacity:0}
+}
+.hw-paused *{animation-play-state:paused!important}
+@media(min-width:761px) and (max-height:740px){
+  .hw-burst-1{top:26%;left:55%;width:18svh}
+  .hw-burst-2{top:35%;width:18svh}
+  .hw-burst-3{display:none}
+  .hw-sleigh{top:24px;width:13vw}
+}
+@media(max-width:760px){
+  .hw-cable{height:30px}
+  .hw-snow i:nth-child(even){display:none}
+  .hw-snow{mask-image:linear-gradient(180deg,#0004 46%,#000 64%)}
+  .hw-ribbon{top:-5%;width:2px;mask-image:linear-gradient(transparent,black 70%)}
+  .hw-bow{top:16.5%;width:31%;left:34.5%}
+  .hw-sleigh{width:min(126px,32vw);animation-name:hw-flight-phone;top:auto;bottom:calc(150px + clamp(180px,52vw,240px) - 40px)}
+  .hw-burst{top:auto;bottom:calc(150px + clamp(180px,52vw,240px) - 56px);width:min(26vw,140px);transform:translate(-50%,50%)}
+  .hw-burst-1{left:21%}
+  .hw-burst-2{left:86%;bottom:calc(150px + clamp(180px,52vw,240px) - 27px);width:min(18vw,100px)}
+  .hw-burst-3{left:36%;bottom:calc(150px + clamp(180px,52vw,240px) - 20px);width:min(13vw,74px)}
+}
+@keyframes hw-flight-phone{
+  0%{transform:translate3d(-100%,80px,0) rotate(-9deg) scale(.81);opacity:0}
+  3%{opacity:.87}
+  8%{transform:translate3d(13vw,22px,0) rotate(-12deg) scale(.72)}
+  13%{opacity:.85}
+  17%,100%{transform:translate3d(63vw,0,0) rotate(0) scale(.56);opacity:0}
+}
+@media(max-width:360px){
+  .hw-cable{transform:scaleY(.75);transform-origin:top}
+}
+@media(prefers-reduced-motion: reduce){
+  .hw-field *{animation:none!important}
+  .hw-snow,.hw-sleigh{display:none}
+  .hw-burst g{opacity:.6}
+  .hw-burst path{stroke-dashoffset:-42}
+}

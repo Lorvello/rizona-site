@@ -1,0 +1,66 @@
+/* Koningsdag. De twee kronen liften mee op de bestaande logo- en bolposities. */
+.kd-mark { position:relative }
+.kd-art,.kd-confetti { position:absolute;pointer-events:none;stroke:none;fill:none;overflow:visible;height:auto;max-width:none }
+.kd-crown { z-index:2;filter:drop-shadow(0 2px 2px #190c0280);transform-origin:50% 95% }
+.kd-logo { width:57%;left:-7%;top:-26%;transform:rotate(-17deg) }
+.kd-nova { width:27%;left:31%;top:16.5%;transform:rotate(-12deg) }
+.kd-bunting { inset:var(--bar-h) 0 auto;width:100%;opacity:.94 }
+.kd-balloons { width:clamp(60px,6.5vw,120px);top:22%;right:3.5%;opacity:0 }
+.kd-confetti { inset:0;display:block }
+.kd-confetti i {
+  position:absolute;left:calc(50% + var(--x));top:var(--y);width:1.04%;height:2.6%;
+  background:#ff8c35;border-radius:.5px;opacity:0;
+}
+.kd-confetti i:nth-child(3n){background:#ffdfaa}
+.kd-confetti i:nth-child(4n){background:#ef9c5e;height:1.5%;width:1.5%}
+.kd-confetti i:nth-child(5n){background:#fffaf6}
+@media (max-width:760px) {
+  .kd-balloons { width:clamp(48px,13vw,74px);top:auto;bottom:159px;right:auto;left:8% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .kd-fold { animation:kd-breeze 5s ease-in-out infinite both }
+  .kd-nova { animation:kd-land .86s .13s both }
+  .kd-nova .kd-glint { animation:kd-glint 8s 1.15s ease infinite both;transform-box:fill-box;transform-origin:center }
+  .kd-balloons { animation:kd-rise 22s 2.8s linear infinite both }
+  .kd-confetti i { animation:kd-fall 2.5s var(--delay) both }
+  .kd-paused :is(.kd-fold,.kd-nova,.kd-glint,.kd-balloons,.kd-confetti i) { animation-play-state:paused }
+}
+@keyframes kd-breeze {
+  0%,100% { transform:skewX(-2deg) scaleX(.95) }
+  45% { transform:skewX(6deg) scaleX(1) }
+}
+@keyframes kd-land {
+  0% { opacity:0;transform:translateY(-76%) rotate(9deg);animation-timing-function:cubic-bezier(.44,.05,.72,.48) }
+  35% { opacity:1 }
+  72% { transform:translateY(3%) rotate(-14deg);animation-timing-function:ease-out }
+  86% { transform:translateY(-6%) rotate(-9deg) }
+  100% { transform:rotate(-12deg) }
+}
+@keyframes kd-glint {
+  0%,11%,100% { transform:scale(.05);opacity:0 }
+  5% { transform:scale(1.2);opacity:1 }
+}
+@keyframes kd-fall {
+  0% { opacity:0;transform:translate(-60%,-1200%) rotate(0) }
+  12% { opacity:.9 }
+  40% { transform:translate(260%,-250%) rotate(var(--tilt));opacity:.8 }
+  100% { transform:translate(-250%,1650%) rotate(calc(var(--tilt) + 360deg));opacity:0 }
+}
+@keyframes kd-rise {
+  0% { opacity:0;transform:translate(8%,100%) rotate(6deg) }
+  5% { opacity:.82 }
+  15% { transform:translate(-14%,20%) rotate(-5deg) }
+  28% { transform:translate(2%,-47%) rotate(2deg);opacity:.82 }
+  40%,100% { opacity:0;transform:translate(-10%,-105%) rotate(-4deg) }
+}
+@media (max-width:760px) {
+  .kd-confetti { overflow:hidden }
+  .kd-balloons { bottom:147px;animation-name:kd-rise-small }
+}
+@keyframes kd-rise-small {
+  0% { opacity:0;transform:translate(5%,75%) rotate(5deg) }
+  6% { opacity:.8 }
+  19% { transform:translate(-12%,4%) rotate(-5deg) }
+  30% { opacity:.78 }
+  40%,100% { opacity:0;transform:translate(7%,-64%) rotate(4deg) }
+}

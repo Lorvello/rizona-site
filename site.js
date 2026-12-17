@@ -1,6 +1,128 @@
-// Rizona Studio · variant "vloeibaar". Gewone paginacode bovenop de Scrollcraft-motor (die blijft
-// onveranderd). De voorbeeldposts zijn vooraf geschreven; er wordt niets gegenereerd of geplaatst.
-import { createEarth } from "./gl.js";
+(async () => {
+const VERT = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }`;
+// -------------------------------------------------------------- runtime ---
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error("shader: " + log);
+  }
+  return s;
+}
+function program(gl, frag) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, VERT));
+  gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, frag));
+  gl.bindAttribLocation(p, 0, "aPos");
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link: " + gl.getProgramInfoLog(p));
+  const cache = {};
+  const loc = (n) => (n in cache ? cache[n] : (cache[n] = gl.getUniformLocation(p, n)));
+  return { p, loc };
+}
+function context(canvas, alpha) {
+  const opts = { alpha, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
+  const gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+  if (!gl) return null;
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  return gl;
+}
+function texFrom(gl, source, unit, existing) {
+  const tex = existing || gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return tex;
+}
+function sizeCanvas(canvas, w, h, dpr) {
+  const W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr));
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; return true; }
+  return false;
+}
+// ----------------------------------------------------------------- aarde ---
+// De aardfoto van de Live-pagina, die heel traag draait. Het oppervlak draait om het middelpunt van de
+// planeet (ver onder het beeld); de rand met zijn gloed en de lucht blijven staan, zoals bij een echte
+// planeet die onder de zon door draait.
+const EARTH = `precision highp float;
+uniform vec2 uRes; uniform sampler2D uTex; uniform sampler2D uLight; uniform float uShift;
+const vec2 IMG = vec2(1536.0, 1024.0);
+const vec2 C = vec2(760.0, 3370.0);
+const float R = 2882.0;
+// De foto heeft oppervlak tussen TMIN en TMIN + LOOP + BAND (in radialen om het middelpunt van de planeet).
+// Na LOOP begint het oppervlak opnieuw; in de BAND vloeit het eind zacht over in het begin, zodat er geen naad is.
+const float TMIN = -0.26;
+const float LOOP = 0.40;
+const float BAND = 0.12;
+vec2 at(float th, float r) { return C + r * vec2(sin(th), -cos(th)); }
+vec3 photo(vec2 Q) { vec2 q = clamp(Q / IMG, vec2(0.0), vec2(1.0)); return texture2D(uTex, vec2(q.x, 1.0 - q.y)).rgb; }
+float light(vec2 Q) { vec2 q = clamp(Q / IMG, vec2(0.0), vec2(1.0)); return dot(texture2D(uLight, vec2(q.x, 1.0 - q.y)).rgb, vec3(0.3, 0.59, 0.11)); }
+void main(){
+  vec2 uv = vec2(gl_FragCoord.x / uRes.x, 1.0 - gl_FragCoord.y / uRes.y);
+  vec2 P = uv * IMG;
+  vec2 d = P - C;
+  float r = length(d);
+  float th = atan(d.x, -d.y);
+  float u = mod(th - uShift - TMIN, LOOP);
+  vec2 Q1 = at(TMIN + u, r);
+  vec3 col = photo(Q1);
+  float src = light(Q1);
+  if (u < BAND) {
+    vec2 Q2 = at(TMIN + u + LOOP, r);
+    float w = smoothstep(0.0, 1.0, u / BAND);
+    col = mix(photo(Q2), col, w);
+    src = mix(light(Q2), src, w);
+  }
+  // Het licht blijft staan (de gloed van de opkomende zon), alleen wolken en land schuiven.
+  col *= clamp((light(P) + 0.012) / (src + 0.012), 0.35, 2.6);
+  vec3 base = photo(P);
+  float surface = 1.0 - smoothstep(R - 70.0, R - 18.0, r);
+  gl_FragColor = vec4(mix(base, col, surface), 1.0);
+}`;
+function createEarth(canvas, image) {
+  const gl = context(canvas, false);
+  if (!gl) return null;
+  const P = program(gl, EARTH);
+  const tex = texFrom(gl, image, 0, null);
+  // Een kleine, wazige kopie van de foto is de lichtkaart.
+  const small = document.createElement("canvas");
+  small.width = 48; small.height = 32;
+  const c2 = small.getContext("2d");
+  c2.filter = "blur(1.5px)";
+  c2.drawImage(image, 0, 0, 48, 32);
+  const lightTex = texFrom(gl, small, 1, null);
+  return {
+    gl,
+    render(w, h, dpr, shift) {
+      // Nooit scherper dan de foto zelf; dat scheelt veel rekenwerk op grote schermen.
+      const k = Math.min(dpr, 1536 / Math.max(1, w));
+      sizeCanvas(canvas, w, h, k);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(P.p);
+      gl.uniform2f(P.loc("uRes"), canvas.width, canvas.height);
+      gl.uniform1f(P.loc("uShift"), shift);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(P.loc("uTex"), 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, lightTex);
+      gl.uniform1i(P.loc("uLight"), 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
+}
+
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -23,11 +145,15 @@ function setMenu(open) {
   sheet.hidden = !open;
   menuBtn.querySelector("use").setAttribute("href", open ? "#i-x" : "#i-menu");
 }
+document.addEventListener('pointerdown', e => {
+  if (!sheet.hidden && !sheet.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
+matchMedia('(min-width:901px)').addEventListener('change',()=>setMenu(false));
 menuBtn.addEventListener("click", () => setMenu(sheet.hidden));
 sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { setMenu(false); menuBtn.focus(); } });
 
-// Links binnen de pagina ("Plan een gesprek", het menu) springen in één keer naar hun stuk: het beeld dooft kort uit,
+// Links binnen de pagina in het menu springen in één keer naar hun stuk: het beeld dooft kort uit,
 // de pagina staat meteen op de goede plek en komt weer op. Zo scroll je niet door alle bewegende stukken heen.
 const veil = document.createElement("div");
 veil.className = "veil";
@@ -43,6 +169,8 @@ function jumpTo(id) {
   const go = () => {
     scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - pad), behavior: "instant" });
     history.replaceState(null, "", id);
+    if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+    el.focus({preventScroll:true});
   };
   if (reduce) { go(); return; }
   veil.classList.add("on");
@@ -57,59 +185,6 @@ const spyIO = new IntersectionObserver((entries) => entries.forEach((e) => {
 ["probleem", "werk", "contact", "vragen"].forEach((id) => { const el = document.getElementById(id); if (el) spyIO.observe(el); });
 const heroIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) spyLinks.forEach((a) => a.removeAttribute("aria-current")); }, { rootMargin: "-45% 0px -50% 0px" });
 heroIO.observe($("#top"));
-
-// Herozin: het tweede deel wisselt rustig tussen vijf zinnen over wat we doen (alleen claims uit B-0026).
-// De woorden lossen op naar boven en de nieuwe komen woord voor woord binnen, eerst cyaan, dan wit.
-// Alle zinnen liggen op dezelfde plek, dus de regel springt niet. Stil bij minder beweging en buiten beeld.
-const ROT = {
-  nl: ["gericht op bereik bij je toekomstige klanten.", "uit de kennis die je al in huis hebt.", "gericht op gesprekken met nieuwe klanten.", "onderbouwd met bronnen uit jouw vak.", "die pas online gaan als jij ja zegt."],
-  en: ["aimed at reaching your future clients.", "from the knowledge you already have in-house.", "aimed at conversations with new clients.", "backed by sources from your field.", "that only go live once you say yes."],
-};
-const rotEl = $("#hero-rot");
-if (rotEl && !reduce) {
-  const sr = document.createElement("span");
-  sr.className = "sr-only";
-  sr.textContent = rotEl.textContent;
-  const stack = document.createElement("span");
-  stack.className = "rot-stack";
-  stack.setAttribute("aria-hidden", "true");
-  rotEl.replaceChildren(sr, stack);
-  const R = { i: 0, lines: [], timer: 0, inView: true };
-  const build = () => {
-    const list = ROT[document.documentElement.lang === "en" ? "en" : "nl"];
-    stack.replaceChildren(...list.map((zin, n) => {
-      const line = document.createElement("span");
-      line.className = "rot-line" + (n === R.i ? " is-on is-still" : "");
-      zin.split(" ").forEach((w, k) => {
-        if (k) line.append(" ");
-        const span = document.createElement("span");
-        span.className = "rw";
-        span.style.setProperty("--i", k);
-        span.textContent = w;
-        line.append(span);
-      });
-      return line;
-    }));
-    R.lines = [...stack.children];
-  };
-  const next = () => {
-    const cur = R.lines[R.i];
-    R.i = (R.i + 1) % R.lines.length;
-    const nxt = R.lines[R.i];
-    R.lines.forEach((l) => l.classList.remove("is-out", "is-still"));
-    cur.classList.replace("is-on", "is-out");
-    nxt.classList.add("is-on");
-  };
-  const plan = () => {
-    clearInterval(R.timer);
-    if (R.inView && !document.hidden) R.timer = setInterval(next, 6000);
-  };
-  build();
-  new IntersectionObserver(([e]) => { R.inView = e.isIntersecting; plan(); }).observe(rotEl);
-  document.addEventListener("visibilitychange", plan);
-  // Taalknop: de zinnen meteen in de nieuwe taal, op dezelfde plek in de rij.
-  new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-}
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a || a.classList.contains("skip-link")) return;
@@ -133,6 +208,7 @@ const ptrLive = () => performance.now() - ptr.moved < 2200;
 const cast = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl") || c.getContext("experimental-webgl")); } catch { return false; } })();
 if (!cast) root.classList.add("no-gl");
 
+document.querySelectorAll('[data-earth]').forEach(img=>img.src=window.horizonEarth);
 await document.fonts.ready;
 
 // ----------------------------------------------------------------- hero ---
@@ -147,13 +223,6 @@ const foot = $("#hero-foot");
 const H = { lx: 0, ly: 0, layoutKey: "" };
 const EARTH_APEX = { x: 760 / 1536, y: 488 / 1024 };
 
-if (cast) {
-  import("./orb.js").then(({ createOrbScene }) => {
-    try { createOrbScene($("#orb-canvas"), () => orbBox.classList.add("orb-lost")).setPlaying(!reduce); } catch { orbBox.classList.add("orb-lost"); }
-  }).catch((err) => { console.warn("[rizona] orb niet geladen", err); orbBox.classList.add("orb-lost"); });
-} else {
-  orbBox.classList.add("orb-lost");
-}
 
 // De aarde draait: wolken en land schuiven langzaam naar rechts (van west naar oost), de gloed blijft staan.
 const EARTH_SPIN = 0.4 / 120; // één rondje van de foto in twee minuten
@@ -170,14 +239,13 @@ if (cast && !reduce) {
 function placeEarth() {
   // Herziening 71: de orb staat rechts. De gloed op de horizon van de foto ligt links van de orb en net onder hem,
   // zodat de orb boven de horizon zweeft (zoals het ontwerp van 27 november).
-  const hr = heroEl.getBoundingClientRect();
-  const ob = orbBox.getBoundingClientRect();
+
   const phone = isPhone();
   const w = Math.max(innerWidth * (phone ? 2.6 : 1.55), 1100);
   const h = w * 1024 / 1536;
-  const orbCx = ob.left + ob.width / 2 - hr.left;
+  const orbCx = orbBox.offsetLeft + orbBox.offsetWidth / 2;
   const apexX = orbCx - innerWidth * (phone ? 0.1 : 0.14);
-  const apexY = (ob.top - hr.top) + ob.height * (phone ? 0.82 : 0.8);
+  const apexY = orbBox.offsetTop + orbBox.offsetHeight * (phone ? 0.95 : 0.905);
   earth.style.setProperty("--earth-w", w + "px");
   earth.style.top = (apexY - h * EARTH_APEX.y) + "px";
   earth.style.marginLeft = (apexX - innerWidth / 2 - (EARTH_APEX.x - 0.5) * w) + "px";
@@ -228,7 +296,7 @@ function zichtFrame(T) {
   zichtStage.style.setProperty("--g", g.toFixed(4));
   zichtStage.style.setProperty("--c", c.toFixed(4));
   const phone = isPhone();
-  const rx = (phone ? 0.3 : 0.29) * vw, ry = (phone ? 0.3 : 0.21) * vh, cy = phone ? -0.05 * vh : 0;
+  const rx = phone ? Math.min(vw * .27, vw * .5 - 90) : .29 * vw, ry = (phone ? 0.235 : 0.21) * vh, cy = phone ? -0.032 * vh : 0;
   const spread = 0.45 + g * 0.55;
   // Pas als de woorden weg zijn, komen de kaartjes erbij.
   const fade = clamp((g - 0.55) * 3);
@@ -246,7 +314,7 @@ function zichtFrame(T) {
     const depth = Math.sin(a); // -1 achter het logo, 1 ervoor
     const s = (0.84 + 0.16 * (depth + 1) / 2) * (phone ? 0.8 : 1);
     el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
-    el.style.opacity = (fade * (0.55 + 0.45 * (depth + 1) / 2)).toFixed(3);
+    el.style.opacity = (fade * (0.78 + 0.22 * (depth + 1) / 2)).toFixed(3);
     el.style.zIndex = depth > 0 ? "8" : "2";
   });
 }
@@ -382,89 +450,7 @@ naamQ.addEventListener("toggle", () => {
   requestAnimationFrame(() => requestAnimationFrame(() => naamQ.classList.add("play")));
 });
 
-// ------------------------------------------------------------- de aarde onderaan ---
-// Dezelfde aarde als bovenaan, met een markering waar wij staan.
 const slot = $("#contact");
-const slotEarth = $("#slot-earth");
-const globe = $("#slot-globe");
-const pin = $("#pin");
-const pinCard = $("#pin-card");
-const SL = { layoutKey: "", lx: 0, t: 0, stem: 74 };
-// Onderaan draait de aarde ook, maar heen en terug, zodat het puntje op Nederland blijft en met het land meeschuift.
-const slotCanvas = $("#slot-earth-gl");
-const slotImg = $("#slot-globe img");
-const PIN = { r: 2801.9, th: -0.01303 }; // Nederland op de foto, rond het middelpunt van de planeet
-const SLOT_SWING = 0.016, SLOT_PERIOD = 44;
-let slotGL = null;
-if (cast && !reduce) {
-  const start = () => {
-    try { slotGL = createEarth(slotCanvas, slotImg); if (slotGL) globe.classList.add("is-turning"); } catch (err) { console.warn("[rizona] aarde onderaan draait niet", err); }
-  };
-  if (slotImg.complete && slotImg.naturalWidth) start(); else slotImg.addEventListener("load", start, { once: true });
-}
-function pinAt(shift) {
-  const th = PIN.th + shift;
-  return { x: (760 + PIN.r * Math.sin(th)) / 1536, y: (3370 - PIN.r * Math.cos(th)) / 1024 };
-}
-function placeGlobe() {
-  const sb = slot.getBoundingClientRect();
-  const grid = $(".oc-under").getBoundingClientRect();
-  const phone = isPhone();
-  // De horizon komt een stuk onder het formulier; de foto bedekt het hele stuk, zodat de lucht er al bovenin is.
-  const horizon = (grid.bottom - sb.top) + (phone ? 90 : 120);
-  const w = Math.max(innerWidth * (phone ? 2.8 : 1.35), (sb.height * 1.15) * 1536 / 1024, 1100);
-  const h = w * 1024 / 1536;
-  globe.style.setProperty("--gw", w + "px");
-  globe.style.setProperty("--gy", (horizon - h * (488 / 1024)) + "px");
-  globe.style.marginLeft = ((0.5 - 760 / 1536) * w) + "px";
-  // Meten vanaf de ruststand van het puntje.
-  const rest = pinAt(0);
-  pin.style.left = (rest.x * 100).toFixed(3) + "%";
-  pin.style.top = (rest.y * 100).toFixed(3) + "%";
-  requestAnimationFrame(() => {
-    const pb = pin.getBoundingClientRect();
-    const s2 = slot.getBoundingClientRect();
-    const cw = pinCard.offsetWidth, ch = pinCard.offsetHeight;
-    // De kaart staat links van het puntje; als de aarde naar rechts draait, rekt de lijn mee.
-    let cx = pb.left - s2.left - 84 - cw, cy = pb.top - s2.top - ch / 2;
-    if (phone) { cx = Math.max(16, Math.min(s2.width - cw - 16, pb.left - s2.left - cw / 2)); cy = pb.top - s2.top + 30; }
-    cx = Math.max(16, cx);
-    pinCard.style.setProperty("--cx", cx + "px");
-    pinCard.style.setProperty("--cy", cy + "px");
-    SL.stem = phone ? 0 : Math.max(0, pb.left - s2.left - cx - cw - 10);
-    SL.gw = globe.offsetWidth;
-    pin.style.setProperty("--stem", SL.stem + "px");
-  });
-}
-const seenIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { slot.classList.add("is-seen"); seenIO.disconnect(); } });
-}, { threshold: 0.35 });
-seenIO.observe(slotEarth);
-function slotFrame(dt) {
-  const sb = slot.getBoundingClientRect();
-  if (sb.bottom < 0 || sb.top > innerHeight) return;
-  const key = [innerWidth, innerHeight].join(",");
-  if (key !== SL.layoutKey) { SL.layoutKey = key; placeGlobe(); }
-  if (reduce) return;
-  const k = 1 - Math.pow(0.001, dt);
-  SL.lx = lerp(SL.lx, ptrLive() ? (ptr.x / innerWidth - 0.5) : 0, k * 0.25);
-  const eb = slotEarth.getBoundingClientRect();
-  const rel = clamp((innerHeight - eb.top) / (innerHeight + eb.height));
-  globe.style.setProperty("--gp", ((0.5 - rel) * 60).toFixed(1) + "px");
-  globe.style.transform = `translate3d(calc(-50% + ${(SL.lx * -10).toFixed(1)}px), var(--gp), 0)`;
-  pinCard.style.transform = `translate3d(${(SL.lx * -10).toFixed(1)}px,${((0.5 - rel) * 60).toFixed(1)}px,0)`;
-  if (slotGL) {
-    SL.t += dt;
-    const shift = SLOT_SWING * (1 - Math.cos((SL.t / SLOT_PERIOD) * Math.PI * 2));
-    slotGL.render(globe.offsetWidth, globe.offsetHeight, Math.min(devicePixelRatio || 1, 1.25), shift);
-    const p = pinAt(shift), p0 = pinAt(0);
-    pin.style.left = (p.x * 100).toFixed(3) + "%";
-    pin.style.top = (p.y * 100).toFixed(3) + "%";
-    if (SL.stem) pin.style.setProperty("--stem", (SL.stem + (p.x - p0.x) * (SL.gw || globe.offsetWidth)).toFixed(1) + "px");
-  }
-}
-
-// ------------------------------------------------------------ gesprek plannen ---
 $$(".copy-mail").forEach((btn) => btn.addEventListener("click", async () => {
   const label = btn.querySelector("span");
   const en = root.lang === "en";
@@ -509,36 +495,25 @@ function deepFrame() {
   deepOrbits.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
 }
 
-// -------------------------------------------------------------- Orbit-cirkel ---
-// Bij Contact start de cirkel vanzelf zodra hij goed in beeld komt: de bogen tekenen zich, daarna komt de
-// uitnodiging op. Eén keer per bezoek, los van de scrollsnelheid. Bij minder beweging staat hij meteen af.
+// De uitnodiging komt één keer op, in hetzelfde ritme als de oorspronkelijke afsluiting.
 const oc = $("#oc");
-const ocUnder = $(".oc-under");
-const OC = { t0: 0, done: false };
-const span01 = (x, a, b) => clamp((x - a) / (b - a));
-const easeOut = (x) => 1 - Math.pow(1 - x, 3);
-function ocSet(a, t, u) {
-  const set = (k, v) => oc.style.setProperty(k, v.toFixed(4));
-  set("--p", a); set("--a", a); set("--t", t);
-  ocUnder.style.setProperty("--t", u.toFixed(4));
-}
-if (reduce) { ocSet(1, 1, 1); OC.done = true; } else ocSet(0, 0, 0);
-function ocFrame() {
-  if (OC.done) return;
-  if (!OC.t0) {
-    const r = oc.getBoundingClientRect();
-    if (r.top + r.height * 0.5 > innerHeight * 0.9 || r.bottom < 0) return;
-    OC.t0 = performance.now();
-  }
-  const s = (performance.now() - OC.t0) / 1000;
-  ocSet(easeOut(span01(s, 0, 1.4)), smooth(span01(s, 0.5, 1.3)), smooth(span01(s, 0.85, 1.6)));
-  if (s > 1.6) OC.done = true;
+if (reduce) oc.style.setProperty("--t", 1);
+else {
+  const invite = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    invite.disconnect();
+    oc.style.setProperty("--t", 1);
+    $(".oc-in").animate([
+      { opacity: 0, transform: "translateY(24px)" },
+      { opacity: 1, transform: "none" }
+    ], { duration: 800, easing: "cubic-bezier(.23,1,.32,1)", fill: "backwards" });
+  }, { threshold: 0.18 });
+  invite.observe(oc);
 }
 
-// ---------------------------------------------------------------- lus -----
-function relayout() {
-  requestAnimationFrame(() => { H.layoutKey = ""; SL.layoutKey = ""; });
-}
+function relayout() { H.layoutKey = ""; }
+new ResizeObserver(relayout).observe(heroEl);
+new MutationObserver(relayout).observe(root,{attributes:true,attributeFilter:["lang"]});
 relayout();
 let rt = 0;
 addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
@@ -555,9 +530,9 @@ function frame(now) {
   painFrame();
   deepFrame();
   vidReveal();
-  ocFrame();
-  slotFrame(dt);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 root.classList.add("is-ready");
+
+})();
