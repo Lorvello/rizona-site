@@ -9,126 +9,251 @@
     node.innerHTML = content;
     return node;
   };
-  const hat = () => svg("hw-hat","0 0 52 42", `
-    <defs>
-      <linearGradient id="hw-cloth" x2=".75" y2="1">
-        <stop stop-color="#ff7960"/><stop offset=".34" stop-color="#cf392a"/><stop offset=".83" stop-color="#851a1a"/><stop offset="1" stop-color="#50151a"/>
-      </linearGradient>
-      <linearGradient id="hw-fur" x2="0" y2="1">
-        <stop stop-color="#fff"/><stop offset=".6" stop-color="#fff6e2"/><stop offset="1" stop-color="#cebca7"/>
-      </linearGradient>
-    </defs>
-    <path d="M5 22C2 4 25-2 36 7Q47 15 49 34H14Q14 24 20 15Q9 11 5 22" fill="url(#hw-cloth)"/>
-    <path d="M6 17Q12 8 21 12L19 17Q9 13 6 22" fill="#6a1313"/>
-    <path d="M20 21Q26 10 16 8Q28 9 20 21" fill="#7f1614"/>
-    <path d="M12 9Q22 1 32 8" stroke="#ff9e7b" stroke-width="1.25" opacity=".8"/>
-    <g fill="url(#hw-fur)">
-      <path d="M14 30Q31 26 48 30Q53 31 51 37Q50 41 45 40Q30 38 14 40Q9 40 9 35Q9 30 14 30"/>
-      <circle cx="6" cy="23" r="6"/>
-    </g>`);
-
-  // The actual Flux core sits at 50%, with its upper rim at ~32.5% of the canvas.
-  const bow = () => svg("hw-bow","0 0 120 68",`
-    <defs>
-      <linearGradient id="hw-brass">
-        <stop stop-color="#6f3a19"/><stop offset=".18" stop-color="#efac66"/>
-        <stop offset=".35" stop-color="#fff4cc"/><stop offset=".66" stop-color="#dc8a42"/>
-        <stop offset=".87" stop-color="#914815"/><stop offset="1" stop-color="#ffcc86"/>
-      </linearGradient>
-      <linearGradient id="hw-satin" x1="0" y1="0" x2=".3" y2="1">
-        <stop stop-color="#ff8f5d"/><stop offset=".18" stop-color="#e44826"/>
-        <stop offset=".55" stop-color="#a42017"/><stop offset=".76" stop-color="#751814"/>
-        <stop offset=".92" stop-color="#d4462a"/><stop offset="1" stop-color="#ff8956"/>
-      </linearGradient>
-      <g id="hw-half">
-        <path d="M60 26C41 29 38 53 12 51L19 43L12 37C31 42 39 22 58 22Z" fill="url(#hw-satin)"/>
-        <path d="M59 20Q20-11 14 8C8 24 5 34 21 33Q38 32 59 25Z" fill="url(#hw-satin)"/>
-        <path d="M52 25Q13 17 15 27Q17 35 52 25" fill="#510f11"/>
-        <path d="M55 20Q24-3 17 5M36 21L53 24" stroke="#ffc38b" opacity=".63" stroke-width="1"/>
-      </g>
-    </defs>
-    <path d="M46 63L49 42Q60 39 71 42L74 63Q60 59 46 63Z" fill="url(#hw-brass)"/>
-    <path d="M50 47L48 60M54 46L53 59M58 46V59M62 46V59M66 46L67 59M70 47L72 60" stroke="#773911" stroke-width="1.3" opacity=".6"/>
-    <path d="M46 62Q60 58 74 62M49 43H71" stroke="url(#hw-brass)" stroke-width="4"/>
-    <path d="M47 61Q60 57 73 61" stroke="#ffdfae" stroke-width=".8"/>
-    <circle cx="60" cy="34" r="7" stroke="url(#hw-brass)" stroke-width="2.6"/>
-    <use href="#hw-half"/><use href="#hw-half" transform="translate(120 0) scale(-1 1)"/>
-    <rect x="52.5" y="15" width="15" height="15" rx="5" fill="url(#hw-satin)"/>
-    <circle cx="60" cy="22" r="3.2" fill="url(#hw-brass)"/>`);
-
-  function lights(w) {
-    const small = w<=760, runs = Math.max(2,Math.round(w/(small?206:392)));
-    const step = w/runs, sag = small?8:Math.min(26,step*.065);
-    const count = small?5:7;
-    let art = "";
-    for(let i=0;i<runs;i++){
-      art+=`<path d="M${step*i} 0 q${step/2} ${sag*2} ${step} 0" stroke="#e6b07f" stroke-opacity=".5" stroke-width=".8"/>`;
-      for(let j=0;j<count;j++){
-        const f=(j+.5)/count;
-        const x=step*(i+f),y=sag*4*f*(1-f);
-        const color = ["#ffb469","#ffe5b6","#ed7745","#fff3d4"][(j+2*i)%4];
-        const star=j===(count-1)/2;
-        art+=`<g transform="translate(${x} ${y}) scale(${small?.69:1})" color="${color}">
-          <path d="M0 0v${star?9:4}" stroke="#bd9165" stroke-width="1"/>
-          <g class="hw-lamp" style="animation-delay:-${(j*1.35+i*.7)%4}s">
-          ${star?'<path d="M0 6L2 12.5L7 14L2 15.5L0 22L-2 15.5L-7 14L-2 12.5Z" fill="#ffe5b8"/><circle cy="14" r="1.8" fill="#fff"/>':'<ellipse cy="6" rx="2.6" ry="3.5" fill="currentColor"/><ellipse cy="6" rx="1.5" ry="2.2" fill="#fff6df"/>'}
+  // Twee ragfijne koperdraden met warmwitte lampjes. Het licht zit op de
+  // draad, de dennetakken liggen ervoor. Alleen opnieuw bouwen bij een resize.
+  function lights(width) {
+    const phone = width <= 760;
+    const runs = Math.max(2, Math.round(width / (phone ? 246 : 480)));
+    const step = width / runs;
+    const sag = Math.min(phone ? 10 : 30, step * .068);
+    const count = phone ? 7 : 13;
+    let art = '';
+    for (let i = 0; i < runs; i++) {
+      const start = step * i;
+      art += `<path d="M${start} -4 q${step/2} ${sag*2} ${step} 0" stroke="#f8c083" stroke-opacity=".55" stroke-width=".76"/>
+        <path d="M${start} -4 q${step*.53} ${sag*1.72} ${step} 0" stroke="#c27f4a" stroke-opacity=".44" stroke-width=".61"/>`;
+      for (let j = 0; j < count; j++) {
+        const f = (j + .5) / count;
+        const x = step * (i + f), y = sag * 4 * f * (1-f) - 4;
+        const star = j === (count - 1) / 2;
+        const length = star ? 10 : 2 + (3*j + i) % 6;
+        const color = ['#ffc073','#ffe9b6','#ffab58','#ffe1aa'][(j+i)%4];
+        art += `<g transform="translate(${x} ${y}) scale(${phone ? .61 : 1})" color="${color}">
+          <path d="M0 0v${length}" stroke="#c69554" stroke-width=".9"/>
+          <g transform="translate(0 ${length+3})">
+            <g class="hw-lamp" style="animation-delay:-${(j*1.35+i*.7)%5}s">
+              <circle r="${star ? 31 : 21}" fill="url(#hw-glow)"/>
+              ${star ? '<path d="M0 -5Q1 3 7 4Q1 5 0 15Q-1 5 -7 4Q-1 3 0 -5" fill="#ffdfa1"/><circle cy="4" r="2" fill="#fffdf3"/>'
+                   : '<rect x="-1.7" y="-4" width="3.4" height="3" rx=".7" fill="#9c6834"/><ellipse cy="1" rx="2.25" ry="3.6" fill="currentColor"/><ellipse cy=".7" rx="1.25" ry="2.2" fill="#fffade"/>'}
+            </g>
           </g></g>`;
       }
     }
-    return svg('hw-string', '0 0 '+w+' 54',art);
+    const glow = '<defs><radialGradient id="hw-glow"><stop stop-color="#ffcf77" stop-opacity=".85"/><stop offset=".24" stop-color="#ffb056" stop-opacity=".29"/><stop offset="1" stop-color="#ff9636" stop-opacity="0"/></radialGradient></defs>';
+    return svg('hw-string', '0 0 ' + width + ' 64', glow + art);
   }
 
-  // Original Rizona sleigh, with warm copper runners and garnet fabric.
-  const sleigh=()=>svg("hw-sleigh","-50 -54 310 96",`
-      <linearGradient id="hw-sl-rood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eb5a34"/><stop offset="1" stop-color="#7d1b14"/></linearGradient>
-      <linearGradient id="hw-sl-goud" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ba6d30"/><stop offset="0.5" stop-color="#ffdeb5"/><stop offset="1" stop-color="#c8963c"/></linearGradient>
-      <linearGradient id="hw-sl-bruin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c49061"/><stop offset="1" stop-color="#643e27"/></linearGradient>
-      <radialGradient id="hw-sl-huid" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffdcc4"/><stop offset="1" stop-color="#e9a987"/></radialGradient>
-      <symbol id="hw-deer" viewBox="-24 -28 50 44">
-        <g stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 2 13 7 17.5 6.5M-8 2.5-13 7.5-17 7" stroke="#4a2a0e" stroke-width="2.3" fill="none"/>
-          <path d="M15.5-14.5C14.5-19 12.5-21 9.5-23M13.6-18.6 10-18.4M12-21 9-21.5M17.5-15C18.5-19.5 18-22 16-25M18.2-19.5 21-21.5M17.6-22.5 19.6-25.5" stroke="#e8cf9f" stroke-width="1.4" fill="none"/>
-          <path fill="url(#hw-sl-bruin)" d="M-13.5-2C-13.5-6-9.5-7.5-4.5-7.5L7.5-7C9.5-7.5 11.5-9.5 13.5-12.5L15.5-15C16.5-16.3 18.6-16 19.8-14.8L23.2-12.8C24-12.2 23.6-11 22.6-11L18.6-10.6C17-9.8 15.2-6 13.4-2 12.2 1 9 3.2 5 3.6L-6 3.6C-10.5 3.6-13.5 1.2-13.5-2Z"/>
-          <path fill="#e9d3b0" fill-opacity="0.55" d="M-8 2.2C-3 3.4 3 3.4 9 1.6 7 3.2 4 3.6 0 3.6-4 3.6-7 3.2-8 2.2Z"/>
-          <path d="M9.5 2 15.5 6.5 20 5.5M6.5 2.8 11 9 13.5 11.5M-6.5 3-11 9-13.5 11.5M-10 2-16.5 5.5-20.5 4.5" stroke="#7a4a1e" stroke-width="2.3" fill="none"/>
-          <path d="M19.5 5.4 20.6 5.2M13.3 11.3 14 12M-13.3 11.3-14 12M-20.3 4.5-21.3 4.4" stroke="#2a1606" stroke-width="2.4" fill="none"/>
-          <path fill="#8a5424" d="M15.8-14.8 12.5-16.8 14.6-13.4Z"/>
-          <circle cx="19.4" cy="-13.4" r="0.8" fill="#1a0c03"/>
-          <path fill="#e9d6b6" d="M-13-4-15-5.2-14.2-2.8Z"/>
-          <path d="M9.5-6.5C10.5-3 10.5 0 9 2.6M-1-7.4V3.4" stroke="#c8142f" stroke-width="1.6" fill="none"/>
-          <circle cx="9.8" cy="-1.8" r="1.4" fill="url(#hw-sl-goud)"/>
-        </g>
-      </symbol>
-        <g stroke-linecap="round" stroke-linejoin="round">
-          <path d="M58 6C100 12 150 6 236-6" stroke="url(#hw-sl-goud)" stroke-width="0.9" fill="none" stroke-opacity="0.9"/>
-          <path fill="#8a5a2b" d="M7 12C3 2 7-9 16-11 25-12 29-3 27 12Z"/>
-          <path d="M14-11 16-15M18-11 20-15" stroke="#6b4319" stroke-width="1.6" fill="none"/>
-          <rect x="11" y="-18" width="9" height="8" rx="1" fill="#2f9e5b" transform="rotate(-12 15 -14)"/>
-          <path d="M15.5-18.5 14.5-10M10.8-14.6 19.8-13.2" stroke="#ffd078" stroke-width="1.2" fill="none" transform="rotate(-12 15 -14)"/>
-          <path fill="url(#hw-sl-rood)" d="M28 14C26 2 29-8 38-10 47-11.5 52-4 52 6L52 14Z"/>
-          <path d="M29 9H52" stroke="#1d1310" stroke-width="2.8" fill="none"/>
-          <rect x="38" y="7.2" width="4" height="3.6" rx="0.6" fill="none" stroke="#ffd078" stroke-width="1"/>
-          <path d="M44-3C50-2 55 1 58 5" stroke="#c4142d" stroke-width="5" fill="none"/>
-          <path d="M56.5 3.6 58.6 6.2" stroke="#f4f6fa" stroke-width="5.2" fill="none"/>
-          <circle cx="60.2" cy="6.8" r="2.4" fill="#1d1310"/>
-          <path fill="#f4f6fa" d="M37-14C35-8 37-1 43 0 49 1 52-5 51-12 48-9 41-9 37-14Z"/>
-          <circle cx="44.5" cy="-15.5" r="5.6" fill="url(#hw-sl-huid)"/>
-          <path fill="#f4f6fa" d="M41-12.5C43-11 46.5-11 49-12.8 48.5-10.6 46-9.6 44.5-10.4 43-9.6 41.4-10.6 41-12.5Z"/>
-          <circle cx="48.6" cy="-15" r="1.3" fill="#f08a7a"/>
-          <circle cx="46.6" cy="-17" r="0.7" fill="#1d1310"/>
-          <path fill="url(#hw-sl-rood)" d="M38.5-19.5C38.5-27 47-30 51.5-20.5ZM44-26.5C37-29 31.5-28 28.6-23.4 32-24.6 36.5-23.4 40-19.5Z"/>
-          <path d="M38.5-19.5C42-21.5 47-21.5 50.5-19.5" stroke="#f4f6fa" stroke-width="3.6" fill="none"/>
-          <circle cx="28.6" cy="-23.4" r="2.6" fill="#f4f6fa"/>
-          <path fill="url(#hw-sl-rood)" d="M3 13C0 4 3-2 8-3 12-3.5 13 1 10.5 2.5 10 7 12 12 15 13.5H58C62 13.5 64 10 66 6L69 6.5C68 15 62 24 52 24H14C8 24 4 19.5 3 13Z"/>
-          <path d="M8-3C12-3.5 13 1 10.5 2.5M15 13.5H58C62 13.5 64 10 66 6" stroke="url(#hw-sl-goud)" stroke-width="1.6" fill="none"/>
-          <path d="M2 33H60C69 33 72 28 71 24 70 20.5 66.5 20.5 65.5 23" stroke="url(#hw-sl-goud)" stroke-width="2.4" fill="none"/>
-          <path d="M17 24V33M50 24V33" stroke="url(#hw-sl-goud)" stroke-width="2" fill="none"/>
-        </g>
-        <use href="#hw-deer" x="94" y="-4" width="50" height="44"/>
-        <use href="#hw-deer" x="146" y="-11" width="50" height="44"/>
-        <use href="#hw-deer" x="198" y="-18" width="50" height="44"/>
-      <path d="M-50 47Q-18 25 6 32M-21 27Q-7 21 0 22" stroke="#efaf6f" opacity=".5" stroke-width="1.1"/>
-      <g fill="#ffd7a3"><circle cx="-16" cy="31" r="2"/><circle cx="-24" cy="40" r="1"/><circle cx="-38" cy="34" r="1.2"/></g>`);
+  // De originele 3D-modellen zijn vooraf gerenderd. Per rendier één cyclus
+  // van 24 beelden, de kerstman zwaait heen en terug door 9 standen.
+  function flight({hero, bar, orb, field, signal}) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.className = 'hw-flight';
+    field.append(canvas);
+    const greeting = hero.querySelector('.feest-groet');
+    const sleigh = new Image(), deer = new Image();
+    const tau = 2 * Math.PI;
+    let width, phone, middle, size, duration;
+    let loaded = false, inView = false, paused = false;
+    let last = 0, elapsed = 0, frame, timeout;
+
+    function measure() {
+      width = hero.clientWidth;
+      phone = width <= 760;
+      const barHeight = bar.offsetHeight;
+      const gap = greeting.offsetTop - barHeight;
+      // Op kleine schermen ligt de vrije ruimte tussen de knoppen en de bol.
+      size = phone
+        ? Math.min(width * .2, 89)
+        : Math.min(width * .10, 161, Math.max(54, (gap - 38) * .842));
+      const center = phone ? orb.offsetTop + orb.offsetWidth * .084 : barHeight + gap * .668;
+      const height = Math.ceil(2.4 * size);
+      middle = height / 2;
+      const progress = duration ? elapsed / duration : 0;
+      duration = phone ? 7.4 : 9.6;
+      elapsed = progress * duration;
+      const ratio = Math.min(2, devicePixelRatio || 1, 4096 / width);
+      canvas.style.top = (center - middle) + 'px';
+      canvas.style.height = height + 'px';
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (loaded && !timeout && !motion.matches) draw(elapsed);
+    }
+
+    // De slee komt naar voren en duikt vervolgens achter de ophanging.
+    function position(t) {
+      const f = t / duration;
+      const x = (width + size * 2.4) * f - size * 1.57;
+      const peak = phone ? .31 : .43;
+      const approach = Math.exp(-(((f - peak) / .265) ** 2));
+      const scale = size * (.43 + .57 * approach);
+      const arc = tau * (phone ? 1.15 * f + .242 : 1.26 * f - .26);
+      const dip = (phone ? .15 : .082) * Math.sin(arc);
+      const angle = (phone ? .057 : .053) * Math.cos(arc) - .024;
+      // Draai om het midden van het span zodat het voorste gewei bij
+      // het stijgen vrij blijft van de lampjes (of de mobiele knoppen).
+      const y = middle + size * (dip + .019 * Math.cos(t * 3.1)) - scale * angle;
+      return {x, y, scale, angle};
+    }
+
+    function sprite(image, index, columns, w, h, x, y, span) {
+      const height = span * h / w;
+      ctx.drawImage(image, (index % columns)*w, Math.floor(index / columns)*h, w, h,
+        x - span/2, y - height/2, span, height);
+    }
+
+    // Iedere vonk blijft even achter op het punt waar de glijder hem losliet.
+    const stars = Array.from({length: 182}, (_, i) => ({
+      phase: (i * .618034) % 1, drift: Math.sin(i * 42.12), speed: .85 + .31 * Math.cos(i * 6.7),
+      radius: i % 11 ? .42 + (i % 5) * .17 : 1.65
+    }));
+    function trail(t) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      // Het diffuse licht verdwijnt eerder dan de losse gouddeeltjes.
+      for (let i = 0; i < 22; i++) {
+        const p = position(t - i * .041);
+        const x = p.x - p.scale * .38, y = p.y + p.scale * (.303 - p.angle * .38);
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, p.scale * (.125 + i * .003));
+        halo.addColorStop(0, 'rgba(255,154,47,.27)');
+        halo.addColorStop(1, 'rgba(255,107,0,0)');
+        ctx.globalAlpha = (1 - i/22) ** 2;
+        ctx.fillStyle = halo;
+        ctx.fillRect(x - p.scale/4, y - p.scale/4, p.scale/2, p.scale/2);
+      }
+      for (const star of stars) {
+        const age = (star.phase + t * star.speed) % 1;
+        const p = position(t - age * (phone ? 1.23 : 1.54));
+        const x = p.x - p.scale * (.385 + age * .28);
+        const y = p.y + p.scale * (.30 - p.angle * .38 + age * (.19 + star.drift * .205));
+        const r = star.radius * (1 - age * .65) * Math.min(1.2, size / 103);
+        ctx.globalAlpha = (1 - age) ** 1.5;
+        ctx.fillStyle = star.drift > .2 ? '#ffdb87' : '#ffae4e';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, tau);
+        ctx.fill();
+        if (r > 1.36) {
+          ctx.fillStyle = '#fff3bc';
+          ctx.fillRect(x - .42, y - r*3, .84, r*6);
+          ctx.fillRect(x - r*2.7, y - .42, r*5.4, .84);
+        }
+        if (r > .88) {
+          ctx.globalAlpha *= .13;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 2.75, 0, tau);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, width + 1, middle * 2 + 1);
+      if (t > duration + 2) return;
+      trail(t);
+      const {x, y, angle, scale} = position(t);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+      const stride = t * 1.27;
+      const team = [0, 1].map(i => {
+        const phase = stride + .31 * i;
+        return {x: 1.007 + .867 * i, y: -.018 - .026 * i + .041 * Math.sin(tau * phase),
+          index: Math.floor((phase % 1) * 24)};
+      });
+      // De teugels volgen de borst van elk dier. De tweede lijn hangt lager.
+      for (let line = 0; line < 2; line++) {
+        ctx.beginPath();
+        ctx.moveTo(.255, .026);
+        for (const d of team) {
+          ctx.quadraticCurveTo(d.x - .339, .16 + .061 * line, d.x + .124, d.y + .023);
+        }
+        ctx.lineWidth = .008;
+        ctx.strokeStyle = line ? '#f49a42' : '#ffe4a3';
+        ctx.stroke();
+      }
+      for (const d of team) sprite(deer, d.index, 6, 232, 232, d.x, d.y, 1.013);
+      const wave = Math.round((1 - Math.cos(t * 5.3)) * 4);
+      sprite(sleigh, wave, 3, 324, 252, 0, 0, 1);
+      ctx.restore();
+    }
+
+    function running() {
+      return loaded && !paused && inView && !document.hidden && !motion.matches && !signal.aborted;
+    }
+    function tick(now) {
+      if (!running()) return;
+      if (last) elapsed += Math.min(.09, (now - last) / 1000);
+      last = now;
+      draw(elapsed);
+      if (elapsed < duration + 2) frame = requestAnimationFrame(tick);
+      else {
+        last = elapsed = 0;
+        timeout = setTimeout(sync, 7500);
+      }
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      timeout = 0;
+      last = 0;
+      if (signal.aborted) return;
+      if (inView && !paused && !document.hidden && !motion.matches && !sleigh.src) {
+        sleigh.src = './feest/winter/slee.webp';
+        deer.src = './feest/winter/rendier.webp';
+        Promise.all([sleigh.decode(), deer.decode()]).then(() => {
+          loaded = true;
+          sync();
+        }).catch(() => {
+          visible.disconnect();
+          canvas.remove();
+        });
+      }
+      if (running()) frame = requestAnimationFrame(tick);
+    }
+    const resize = new ResizeObserver(measure);
+    [hero, orb, greeting, hero.querySelector('.hero-inner')].forEach(node => resize.observe(node));
+    const visible = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    visible.observe(canvas);
+
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'hw-control';
+    hero.append(control);
+    function label() {
+      const en = document.documentElement.lang === 'en';
+      control.title = en
+        ? (paused ? 'Resume Christmas animation' : 'Pause Christmas animation')
+        : (paused ? 'Kerstanimatie hervatten' : 'Kerstanimatie pauzeren');
+      control.setAttribute('aria-label', control.title);
+    }
+    label();
+    const language = new MutationObserver(label);
+    language.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    control.addEventListener('click', () => {
+      paused = !paused;
+      control.classList.toggle('hw-resume', paused);
+      field.classList.toggle('hw-rest', paused);
+      window.pauseFlux?.(paused);
+      label();
+      sync();
+    }, {signal});
+    motion.addEventListener('change', sync, {signal});
+    document.addEventListener('visibilitychange', sync, {signal});
+    signal.addEventListener('abort', () => {
+      resize.disconnect();
+      visible.disconnect();
+      language.disconnect();
+      control.remove();
+      if (paused) window.pauseFlux?.(false);
+      sync();
+    }, {once:true});
+    measure();
+  }
 
   function burst(i){
     let rays="";
@@ -144,7 +269,7 @@
   }
 
   window.HorizonDecor=window.HorizonDecor||{};
-  window.HorizonDecor.winter=({kind,hero,orb,mark,layer,signal})=>{
+  window.HorizonDecor.winter=({kind,hero,orb,mark,bar,layer,signal})=>{
     if(signal.aborted)return;
     const created=[];
     const append=(el,child)=>{
@@ -158,7 +283,7 @@
     let resize;
     mark.classList.add('hw-mark');
     if(kind==='kerst'){
-      append(mark,hat());
+      append(mark,document.createElement('span')).className='hw-hat';
       const string=append(field,document.createElement('div'));
       string.className='hw-cable';
       let width=0;
@@ -172,8 +297,8 @@
       resize=new ResizeObserver(redraw);
       resize.observe(hero);
       append(orb,document.createElement('span')).className='hw-ribbon';
-      append(orb,bow());
-      field.append(sleigh());
+      append(orb,document.createElement('span')).className='hw-bow';
+      flight({hero, bar, orb, field, signal});
     }else{
       append(mark,svg("hw-spark","0 0 30 28",`
         <path d="M12 0Q12 11 22 13Q12 14 12 26Q11 14 1 13Q11 11 12 0" fill="#ffca81"/>
@@ -184,7 +309,7 @@
 
     const dust=document.createElement('div');
     dust.className= kind==='kerst'?'hw-snow':'hw-snow hw-dust';
-    const flakes=kind==='kerst'?80:36;
+    const flakes=kind==='kerst'?104:36;
     for(let j=0;j<flakes;j++){
       const dot=document.createElement('i');
       const d=(j*31)%5;
@@ -192,7 +317,10 @@
       dust.append(dot);
     }
     field.append(dust);
-    const observer=new IntersectionObserver(([e])=>field.classList.toggle('hw-paused',!e.isIntersecting));
+    let inView=false;
+    const pause=()=>field.classList.toggle('hw-paused',!inView || document.hidden);
+    document.addEventListener('visibilitychange',pause,{signal});
+    const observer=new IntersectionObserver(([e])=>{inView=e.isIntersecting;pause();});
     observer.observe(hero);
     signal.addEventListener('abort',()=>{
       observer.disconnect();

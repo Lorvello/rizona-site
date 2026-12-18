@@ -104,9 +104,10 @@
     // Alleen het actieve ontwerp ophalen, en pas starten zodra beide bestanden klaar zijn.
     const style=document.createElement('link');
     style.rel='stylesheet';
-    style.href='./feest/'+group+'/style.css?v='+(group==='pasen' ? '82' : '81');
+    const version=group==='winter' ? '83-kerst' : '81';
+    style.href='./feest/'+group+'/style.css?v='+(group==='pasen' ? '82' : version);
     const script=document.createElement('script');
-    script.src='./feest/'+group+'/decor.js?v=81';
+    script.src='./feest/'+group+'/decor.js?v='+version;
     signal.addEventListener('abort',()=>{
       layer.remove();greeting.remove();footer.remove();kicker.hidden=false;
       style.remove();script.remove();
