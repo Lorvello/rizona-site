@@ -99,38 +99,7 @@
         <path fill="#998045" stroke="#ecb266" stroke-width=".45" d="M-3-15Q0-25-5-27L0-28Q5-25 3-16Z"/>
         ${[-12,12,-6,6,0].map((x,i)=>`<ellipse fill="url(#fx-squash)" cx="${x}" rx="${i===4?8:11}" ry="${i<2?17:19}"/>`).join('')}
         <path fill="#1e0a09" stroke="#ffb72b" stroke-width=".35" d="M-16-11L-3-5Q-11 4-16-11M16-11L3-5Q11 4 16-11M0-3L3 1H-3ZM-17 1Q-13 5-9 5V8H-5V6Q3 7 11 4V7L14 5V3L17 1Q12 11 4 12V9H0V13Q-13 12-17 1Z"/>
-        </g></g>
-        <defs>
-          <radialGradient id="fx-ember"><stop stop-color="#ffefac"/><stop offset=".18" stop-color="#ff8035"/><stop offset="1" stop-color="#ff3500" stop-opacity="0"/></radialGradient>
-          <linearGradient id="fx-bone" x1="0" x2="1" y2=".26"><stop stop-color="#975845"/><stop offset=".1" stop-color="#e8b584"/><stop offset=".28" stop-color="#fff5ca"/><stop offset=".49" stop-color="#ffeed6"/><stop offset=".63" stop-color="#c5b9ab"/><stop offset=".9" stop-color="#66575a"/><stop offset="1" stop-color="#fb9045"/></linearGradient>
-          <linearGradient id="fx-cloak" x2=".96" y2=".42"><stop stop-color="#71332b"/><stop offset=".15" stop-color="#211920"/><stop offset=".45" stop-color="#08070c"/><stop offset=".82" stop-color="#18131c"/><stop offset="1" stop-color="#9f4521"/></linearGradient>
-          <radialGradient id="fx-hollow"><stop stop-color="#040308"/><stop offset=".73" stop-color="#100b10"/><stop offset=".91" stop-color="#443232"/><stop offset="1" stop-color="#946347"/></radialGradient>
-        </defs>
-        <g transform="translate(50 48)">
-          <g class="fx-phantom">
-            <circle r="42" fill="url(#fx-ember)" opacity=".8"/>
-            <path fill="url(#fx-cloak)" stroke="#f77e32" stroke-width=".28" d="M-32 19Q-27 17-28 9C-36-14-17-33-4-34C9-36 25-26 27-9C28 3 35 13 30 25L24 15L25 29L15 23L11 33L3 28L-4 35L-6 28L-22 31L-18 17L-31 28Z"/>
-            <path fill="#06060b" d="M-24-9Q-14-33 8-29Q21-25 23-5L18 17L0 32L-23 16Z"/>
-            <path fill="url(#fx-bone)" d="M-20-10C-22-21-9-27 1-27Q23-25 20-8L18-1L19 4L13 9L11 18L4 25L0 28L-6 24L-12 16L-13 9L-19 4L-18-1Z"/>
-            <path fill="#67372a" opacity=".53" d="M-18 1L-10 5L-7 19L-13 9L-19 4ZM19 1L8 4L7 21L13 9L19 4Z"/>
-            ${[1,-1].map(s=>`<g transform="scale(${s} 1)">
-              <path fill="#634439" opacity=".55" d="M.8-6L12-13L17-17L15-12L18-10L11 2L8 7L6 0Z"/>
-              <path fill="#09080d" d="M1.5-6Q8-13 17-12Q16-2 10-1L8 3L7-1Q2-1 1.5-6"/>
-              <path fill="#fff3cd" opacity=".71" d="M1-7Q8-15 17-14Q12-14 1-7"/>
-              <ellipse cx="9" cy="-6.6" rx="8" ry="5" fill="url(#fx-ember)" opacity=".7"/>
-              <path fill="#ff862e" d="M4-5L14-10Q11-3 4-5Z"/><path fill="#fffec8" d="M6-5L12-8L9-5Z"/>
-              <path fill="#362221" d="M.1 2L1-2L3.2 3Z"/>
-              <path stroke="#6e4537" stroke-width=".39" d="M17-15L13-17L14-19L10-21M13-17L9-17M16 1L11 2L12 5L10 6"/>
-            </g>`).join('')}
-            <path fill="url(#fx-hollow)" d="M-11 5Q-4 7 0 5Q6 7 11 4Q8 10 7 16Q0 29-7 16Z"/>
-            ${[-7,-4,-1,2,5].map((x,i)=>place('<path fill="url(#fx-bone)" d="M0 0L1.7 4L2.9 0ZM0 10L1.7 7L2.8 10Z"/>',x,5.9,1,0)).join('')}
-            <path fill="#fff5da" d="M-18-16Q-13-25-3-25Q-12-22-18-16"/>
-            <path d="M-5-26L-2-21L-4-18L1-13L-1-9M-4-18L-9-19L-11-17M-3-17L-3-14L-5-13M-7 21L-4 20L-2 24L1 23" stroke="#6e4937" stroke-width=".5"/>
-            <path d="M-1-26Q5-20 1-16L5-12L3-6" stroke="#ff8e35" stroke-width=".34"/>
-          </g>
-          ${Array.from({length:18},(_,i)=>place(`<path class="fx-shard" style="--lift:${30+i%5*4}px;--wait:${(i%4)*40}ms" fill="${i%2?'#ff8b38':'#ffedcd'}" d="M-1 0L0-6L1-2Z"/>`,0,0,1,20*i)).join('')}
-        </g>
-        `};
+        </g></g>`};
     },
     ondernemer(){
       const nib=`<path fill="url(#fx-gold)" d="M0 0L-8-15L-5-24H5L8-15Z"/><path fill="#332328" d="M0-1L-.48-12A1.5 1.5 0 1 1 .48-12Z"/><path fill="#fff2cf" d="M-7-15L-4-23H-3L-5-14L-1-3Z"/>`;

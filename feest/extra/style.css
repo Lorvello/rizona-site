@@ -2,8 +2,15 @@
 .fx-nova { inset:0; width:100%; z-index:2; }
 .mark-wrap:has(> .fx-badge) { position:relative }
 .fx-badge { width:54%; top:-24%; left:-9%; z-index:1; filter:drop-shadow(0 1px 2px #100a07) }
+/* Laat de rand op de linkerbovenhoek rusten. De punt van de mijter helt zelf al 13 graden. */
+[data-seizoen="halloween"] .fx-badge { width:65%; top:-39%; left:-12%; transform-origin:50% 80%; transform:rotate(-22deg) }
+[data-seizoen="sinterklaas"] .fx-badge { width:57%; top:-36%; left:-12%; transform-origin:57% 90%; transform:rotate(-15deg) }
+[data-seizoen="pinksteren"] .fx-badge { top:-32%; left:-16% }
+[data-seizoen="hemelvaart"] .fx-badge { top:-33%; left:-11% }
+[data-seizoen="bevrijdingsdag"] .fx-badge { top:-29%; left:-12%; transform:rotate(-13deg) }
+[data-seizoen="ondernemer"] .fx-badge { top:-29%; left:-13% }
 .fx-stars { width:36%; left:54%; top:13%; opacity:.72 }
-.fx-pumpkin,.fx-phantom,.fx-shard { opacity:0 }
+.fx-pumpkin { opacity:0 }
 @media (max-width:760px) {
   .fx-stars { width:75%; left:18%; top:auto; bottom:130px }
 }
@@ -16,9 +23,7 @@
   .fx-rise { animation:fx-lift 10s ease-in-out infinite alternate }
   .fx-wing { transform-origin:100% 100%; animation:fx-wing 3.6s ease-in-out infinite alternate }
   .fx-flap { animation:fx-wing 1.2s ease-in-out infinite alternate }
-  .fx-pumpkin { animation:fx-appear 1.86s ease-in-out both }
-  .fx-phantom { animation:fx-scare 3.94s linear both }
-  .fx-shard { animation:fx-ashes .76s calc(2.84s + var(--wait)) cubic-bezier(.15,.55,.3,1) both }
+  .fx-pumpkin { animation:fx-appear 4.6s ease-in-out both }
   .fx-wingbeat { animation:fx-beat 3.5s ease-in-out infinite alternate both }
   .fx-feather { animation:fx-open .7s var(--delay) cubic-bezier(.23,1,.32,1) both }
   .fx-arrow { animation:fx-shot .64s 1.05s cubic-bezier(.16,.88,.22,1) both }
@@ -35,7 +40,7 @@
 @keyframes fx-wing { from { transform:scaleY(.66) } to { transform:scaleY(1.03) } }
 @keyframes fx-appear {
   0%,100% { opacity:0; transform:scale(.82) }
-  30%,78% { opacity:1; transform:scale(1) }
+  21%,70% { opacity:1; transform:scale(1) }
 }
 @keyframes fx-ink { from { stroke-dashoffset:-1 } to { stroke-dashoffset:0 } }
 @keyframes fx-open {
@@ -47,18 +52,4 @@
   from { opacity:0; transform:translateX(-84px) }
   46% { opacity:1; transform:translateX(4px) }
   to { opacity:1; transform:none }
-}
-@keyframes fx-scare {
-  0%,43% { opacity:0; transform:scale(.3) rotate(-17deg) }
-  46% { opacity:.67; transform:scale(.59) rotate(-12deg) }
-  50% { opacity:1; transform:scale(1.37) rotate(6deg); animation-timing-function:cubic-bezier(.23,1,.32,1) }
-  59% { opacity:1; transform:scale(1.13) rotate(-6deg) }
-  71% { opacity:1; transform:scale(1.18) rotate(-3deg) }
-  83% { opacity:0; transform:scale(.56) rotate(8deg) }
-  100% { opacity:0; transform:scale(.3) }
-}
-@keyframes fx-ashes {
-  from { opacity:0; transform:translateY(-13px) }
-  20% { opacity:.92 }
-  to { opacity:0; transform:translateY(calc(-1 * var(--lift))) scale(.16) }
 }
