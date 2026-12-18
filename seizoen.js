@@ -104,7 +104,7 @@
     // Alleen het actieve ontwerp ophalen, en pas starten zodra beide bestanden klaar zijn.
     const style=document.createElement('link');
     style.rel='stylesheet';
-    style.href='./feest/'+group+'/style.css?v=81';
+    style.href='./feest/'+group+'/style.css?v='+(group==='pasen' ? '82' : '81');
     const script=document.createElement('script');
     script.src='./feest/'+group+'/decor.js?v=81';
     signal.addEventListener('abort',()=>{
