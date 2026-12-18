@@ -45,7 +45,7 @@
 
   // De originele 3D-modellen zijn vooraf gerenderd. Per rendier één cyclus
   // van 24 beelden, de kerstman zwaait heen en terug door 9 standen.
-  function flight({hero, bar, orb, field, signal}) {
+  function flight({hero, bar, orb, field, signal, control, setAction}) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -220,26 +220,11 @@
     const visible = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
     visible.observe(canvas);
 
-    const control = document.createElement('button');
-    control.type = 'button';
-    control.className = 'hw-control';
-    hero.append(control);
-    function label() {
-      const en = document.documentElement.lang === 'en';
-      control.title = en
-        ? (paused ? 'Resume Christmas animation' : 'Pause Christmas animation')
-        : (paused ? 'Kerstanimatie hervatten' : 'Kerstanimatie pauzeren');
-      control.setAttribute('aria-label', control.title);
-    }
-    label();
-    const language = new MutationObserver(label);
-    language.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    setAction('pause');
     control.addEventListener('click', () => {
       paused = !paused;
-      control.classList.toggle('hw-resume', paused);
       field.classList.toggle('hw-rest', paused);
-      window.pauseFlux?.(paused);
-      label();
+      setAction(paused ? 'resume' : 'pause');
       sync();
     }, {signal});
     motion.addEventListener('change', sync, {signal});
@@ -247,9 +232,6 @@
     signal.addEventListener('abort', () => {
       resize.disconnect();
       visible.disconnect();
-      language.disconnect();
-      control.remove();
-      if (paused) window.pauseFlux?.(false);
       sync();
     }, {once:true});
     measure();
@@ -269,7 +251,7 @@
   }
 
   window.HorizonDecor=window.HorizonDecor||{};
-  window.HorizonDecor.winter=({kind,hero,orb,mark,bar,layer,signal})=>{
+  window.HorizonDecor.winter=({kind,hero,orb,mark,bar,layer,signal,control,setAction})=>{
     if(signal.aborted)return;
     const created=[];
     const append=(el,child)=>{
@@ -298,7 +280,7 @@
       resize.observe(hero);
       append(orb,document.createElement('span')).className='hw-ribbon';
       append(orb,document.createElement('span')).className='hw-bow';
-      flight({hero, bar, orb, field, signal});
+      flight({hero, bar, orb, field, signal, control, setAction});
     }else{
       append(mark,svg("hw-spark","0 0 30 28",`
         <path d="M12 0Q12 11 22 13Q12 14 12 26Q11 14 1 13Q11 11 12 0" fill="#ffca81"/>

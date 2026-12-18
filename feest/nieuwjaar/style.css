@@ -1,0 +1,68 @@
+/* Rizona Studio · vuurwerk boven de horizon */
+[data-seizoen=nieuwjaar] .feest-laag {
+  background:radial-gradient(ellipse at 68% 23%,#3557832e,transparent 58%),
+    linear-gradient(to bottom,#0e1e3c2b,transparent 61%);
+}
+.ny-sky {
+  position:absolute;
+  pointer-events:none;
+  max-width:none;
+  mix-blend-mode:screen;
+}
+[data-seizoen=nieuwjaar] #bar .mark-wrap { position:relative }
+.ny-jewel {
+  position:absolute;
+  width:74%;
+  aspect-ratio:1;
+  left:-29%;
+  top:-37%;
+  transform:rotate(-17deg);
+  background:url(./ster.webp) center/contain no-repeat;
+  filter:brightness(1.16) drop-shadow(0 1.5px 1.2px #190802ed) drop-shadow(0 0 4px #ffac4452);
+  pointer-events:none;
+}
+[data-seizoen=nieuwjaar] .hero-kicker.feest-groet {
+  color:#ffe0af;
+  letter-spacing:.006em;
+}
+[data-seizoen=nieuwjaar] .feest-groet .hk-line {
+  position:relative;
+  margin-right:4px;
+  opacity:1;
+  background:linear-gradient(90deg,transparent,#f3aa50 74%,#fff6d8);
+}
+[data-seizoen=nieuwjaar] .feest-groet .hk-line::after {
+  content:"";
+  position:absolute;
+  right:-10px;
+  top:-10px;
+  width:21px;
+  aspect-ratio:1;
+  background:radial-gradient(closest-side,#fff 5%,#ffda82 10%,#fc9e4066 28%,transparent),
+    radial-gradient(closest-side,#fff9e2,transparent) center/2px 75% no-repeat,
+    radial-gradient(closest-side,#fff9e2,transparent) center/88% 2px no-repeat;
+}
+@supports (background-clip:text) {
+  @media screen and (forced-colors:none) {
+    [data-seizoen=nieuwjaar] .hero-title .ht-b {
+      background:linear-gradient(170deg,#fafcff 6%,#d1d6e5 64%,#f0d7b6);
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:none;
+    }
+  }
+}
+@media (max-width:760px) {
+  [data-seizoen=nieuwjaar] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 173px);
+  }
+  [data-seizoen=nieuwjaar] .feest-laag {
+    background:radial-gradient(ellipse at 48% 60%,#37588f24,transparent 55%);
+  }
+}
+@media(min-width:761px) {
+  .ny-sky {
+    mask-image:linear-gradient(to right,transparent var(--ny-edge),black calc(var(--ny-edge) + 32px)),
+      linear-gradient(black calc(var(--ny-ceiling) - 48px),transparent var(--ny-ceiling));
+  }
+}

@@ -8,9 +8,9 @@
   });
   const DAY = 86400000;
   const themes = new Map([
-    ['kerst','winter'], ['nieuwjaar','winter'], ['pasen','pasen'], ['koningsdag','koningsdag'],
-    ['valentijn','extra'], ['bevrijdingsdag','extra'], ['hemelvaart','extra'],
-    ['pinksteren','extra'], ['halloween','extra'], ['ondernemer','extra'], ['sinterklaas','extra']
+    ['kerst','winter'], ['nieuwjaar','nieuwjaar'], ['pasen','pasen'], ['koningsdag','koningsdag'],
+    ['valentijn','valentijn'], ['bevrijdingsdag','bevrijdingsdag'], ['hemelvaart','hemelvaart'],
+    ['pinksteren','pinksteren'], ['halloween','halloween'], ['ondernemer','ondernemer'], ['sinterklaas','sinterklaas']
   ]);
   function dutchTime(instant) {
     const parts = {};
@@ -74,6 +74,34 @@
   greeting.classList.add('feest-groet');
   const footer=document.createElement('p');
   footer.className='feest-wens';
+  // Eén bediening onder de feestwens. De animatie zelf bepaalt wanneer herhalen kan.
+  const control=document.createElement('button');
+  control.type='button';
+  control.className='feest-bediening';
+  control.hidden=true;
+  const labels={
+    pause:['Animatie pauzeren','Pause animation'],
+    resume:['Animatie hervatten','Resume animation'],
+    replay:['Animatie opnieuw afspelen','Replay animation']
+  };
+  function labelControl() {
+    control.textContent=labels[control.dataset.action]?.[root.lang==='en' ? 1 : 0] || '';
+  }
+  function updateControl(action) {
+    if (action===control.dataset.action) return;
+    const paused=action==='resume';
+    if (paused!==(control.dataset.action==='resume')) window.pauseFlux?.(paused);
+    control.dataset.action=action;
+    control.hidden=!action;
+    labelControl();
+  }
+  control.addEventListener('click',()=>{
+    if (control.dataset.action!=='replay') return;
+    // Geef de eerste beelden pas vrij als de bezoeker ze ook kan zien.
+    window.scrollTo({top:0,behavior:'instant'});
+    hero.tabIndex=-1;
+    hero.focus({preventScroll:true});
+  });
   const registry=window.HorizonDecor=Object.create(null);
   let current, active, timer, year;
 
@@ -97,6 +125,7 @@
     };
     greeting.lastChild.textContent=wishes[current][0];
     footer.textContent=wishes[current][1];
+    labelControl();
   }
 
   function apply(kind) {
@@ -114,19 +143,20 @@
     orb.before(layer);
     kicker.hidden=true;
     kicker.after(greeting);
-    document.querySelector('.foot-brand').append(footer);
+    document.querySelector('.foot-brand').append(footer,control);
     root.dataset.seizoen=kind;
     translate();
 
     // Alleen het actieve ontwerp ophalen, en pas starten zodra beide bestanden klaar zijn.
     const style=document.createElement('link');
     style.rel='stylesheet';
-    const version=group==='winter' ? '85' : group==='extra' ? '84' : '81';
-    style.href='./feest/'+group+'/style.css?v='+(group==='pasen' ? '82' : version);
+    const version='86';
+    style.href='./feest/'+group+'/style.css?v='+version;
     const script=document.createElement('script');
     script.src='./feest/'+group+'/decor.js?v='+version;
     signal.addEventListener('abort',()=>{
-      layer.remove();greeting.remove();footer.remove();kicker.hidden=false;
+      updateControl('');
+      control.remove();layer.remove();greeting.remove();footer.remove();kicker.hidden=false;
       style.remove();script.remove();
     },{once:true});
     const load=node=>new Promise((resolve,reject)=>{
@@ -135,7 +165,11 @@
       document.head.append(node);
     });
     Promise.all([load(style),load(script)]).then(()=>{
-      if (!signal.aborted) registry[group]({kind,root,hero,orb,bar,mark,layer,signal});
+      if (signal.aborted) return;
+      registry[group]({
+        kind, root, hero, orb, bar, mark, layer, signal, control,
+        setAction(action) { if (!signal.aborted) updateControl(action); }
+      });
     }).catch(error=>{
       if (!signal.aborted) {
         console.warn('[Horizon]',error);

@@ -1,50 +1,185 @@
-/* Pasen · porselein, koper en salie */
-.hpe-mark{position:relative;isolation:isolate}
-.hpe-ears,.hpe-shell,.hpe-hare,.hpe-pendants{position:absolute;display:block;max-width:none;overflow:visible;pointer-events:none;stroke:none}
-.hpe-ears{width:53%;height:auto;left:2%;bottom:83%;transform-origin:50% 100%;transform:rotate(-11deg);z-index:-1}
-.hpe-shell{inset:0;width:100%;height:100%;z-index:2;transform-origin:50% 80%}
-.hpe-lid{opacity:0;transform-origin:50% 57%}
-.hpe-pendants{top:var(--bar-h);right:6%;width:clamp(155px,15vw,260px);height:auto}
-.hpe-hare{width:clamp(62px,5.1vw,90px);height:auto;top:0;left:0;transform-origin:50% 95%;opacity:0;filter:drop-shadow(0 3px 4px #66301966)}
-.hpe-bloom{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 4%,black 20%,black 61%,transparent 91%);pointer-events:none}
-.hpe-petal{position:absolute;top:-3%;width:var(--size);height:calc(var(--size)*1.6);border-radius:68% 32% 76% 24%;background:linear-gradient(130deg,#fff1db,#df958a 80%);opacity:.69}
-.hpe-petal:nth-child(3n){filter:blur(.9px);opacity:.45}
-.hpe-petal:nth-child(3n+1){background:linear-gradient(130deg,#fff9e9,#f0ba86)}
-@media(max-width:760px){
- .hpe-pendants{width:94px;right:3%}
- .hpe-hare{width:46px}
- .hpe-ears{width:47%;bottom:85%}
- .hpe-bloom{mask-image:linear-gradient(to bottom,transparent 48%,black 68%,transparent 96%)}
- .hpe-petal:nth-child(odd){display:none}
+/* Pasen · wilgenkatjes, emaille en goud. */
+.pe-mark { position:relative }
+.pe-ears {
+  position:absolute;
+  pointer-events:none;
+  width:74%;
+  aspect-ratio:138/123;
+  left:-22%;
+  top:-34%;
+  transform:rotate(-25deg);
+  background:url(oren.webp) center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px #15080999);
 }
-@media(max-width:360px){.hpe-pendants{width:min(82px,22vw);right:2%}}
-@media(prefers-reduced-motion:no-preference){
- .hpe-orb>img,.hpe-orb>canvas{animation:hpe-rise 1.96s ease-in-out .98s backwards}
- .hpe-shell{animation:hpe-shake 1s ease-in-out both,hpe-release .64s ease-in 1.95s forwards}
- .hpe-lid{animation:hpe-pop .97s cubic-bezier(.19,.72,.24,1) .98s both}
- .hpe-fracture{stroke-dasharray:1;animation:hpe-crack .44s ease-out .55s both}
- .hpe-swing{animation:hpe-sway var(--s) ease-in-out var(--lag) infinite alternate both}
- .hpe-petal{animation:hpe-fall var(--drop) linear var(--lag) infinite both}
+.pe-shell {
+  display:block;
+  position:absolute;
+  width:186%;
+  height:186%;
+  max-width:none;
+  inset:-43%;
+  pointer-events:none;
+  z-index:2;
 }
-@media(prefers-reduced-motion:reduce){.hpe-shell,.hpe-bloom,.hpe-hare{display:none}}
-@keyframes hpe-shake{0%,30%,55%,100%{rotate:0deg}38%,80%{rotate:3deg}46%,68%,90%{rotate:-2deg}}
-@keyframes hpe-crack{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-/* Na het openen zakt de schaal weg. Nova komt terug op haar gewone plek. */
-@keyframes hpe-rise{
- 0%{scale:.39;translate:0 6%;visibility:hidden;animation-timing-function:cubic-bezier(.22,.94,.33,1.12)}
- 1%{visibility:visible}
- 41%,56%{scale:1;translate:0 -8%}
- 100%{scale:1;translate:none}
+.pe-birth > :is(img,canvas:not(.pe-shell)) {
+  transform:translateY(var(--pe-lift,2%)) scale(var(--pe-size,.39));
 }
-@keyframes hpe-release{
- from{opacity:1;transform:none}
- to{opacity:0;transform:translateY(12%) scale(.82);visibility:hidden}
+.pe-sky {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 70% 22%,#2888781e,transparent 52%),
+             radial-gradient(ellipse at 24% 14%,#ed976508,transparent 35%);
 }
-@keyframes hpe-pop{0%{opacity:1;transform:none}48%{opacity:1}100%{opacity:0;transform:translate(31%,-58%) rotate(98deg) scale(.43)}}
-@keyframes hpe-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes hpe-fall{
- 0%{transform:translate3d(0,0,0) rotate(25deg)}
- 30%{transform:translate3d(var(--drift),30vh,0) rotate(140deg) rotateY(140deg)}
- 60%{transform:translate3d(0,60vh,0) rotate(225deg) rotateY(225deg)}
- 100%{transform:translate3d(var(--drift),110vh,0) rotate(440deg) rotateY(540deg)}
+.pe-tree,.pe-nest {
+  --pe-wide:min(28vw,40svh,478px);
+  position:absolute;
+  top:calc(var(--bar-h) - 13px);
+  width:var(--pe-wide);
+  aspect-ratio:8/3;
+}
+.pe-tree {left:-2vw}
+.pe-nest {right:-1vw;--pe-wide:min(26vw,40svh,475px)}
+.pe-tree::after,.pe-nest::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(links.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 6px 7px #0007);
+}
+.pe-nest::after {background-image:url(rechts.webp);transform:scaleX(-1)}
+.pe-drop {
+  position:absolute;
+  top:30%;
+  transform-origin:50% 0;
+  transform:rotate(var(--pe-bias,0deg));
+  width:var(--pe-w);
+  padding-top:var(--pe-wire);
+}
+.pe-drop::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  width:1.6px;
+  height:calc(var(--pe-wire) + 6%);
+  transform:translateX(-50%);
+  background:repeating-linear-gradient(142deg,transparent 0 2px,#7f4016ad 2px,#ffdb8d 3px),
+             linear-gradient(90deg,#9e602a,#ffe399 40%,#c77d33 70%,#96501c);
+  box-shadow:0 0 5px #ffb95e55;
+}
+.pe-drop::after {
+  content:"";
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:158/222;
+  background:url(hangers.webp) var(--pe-pos) 50% / 300% 100% no-repeat;
+  filter:drop-shadow(0 4px 5px #08070888);
+}
+.pe-rose {left:32%;--pe-w:14.8%;--pe-wire:calc(var(--pe-wide)*.13);--pe-pos:0%;--pe-bias:-3deg;--pe-time:2.23s}
+.pe-mint {left:62%;--pe-w:11%;--pe-wire:calc(var(--pe-wide)*.06);--pe-pos:50%;--pe-bias:3deg;--pe-time:1.95s}
+.pe-cream {right:58%;--pe-w:13%;--pe-wire:calc(var(--pe-wide)*.10);--pe-pos:100%;--pe-bias:-2deg;--pe-time:2.08s}
+.pe-hare {right:14%;--pe-w:33%;--pe-wire:calc(var(--pe-wide)*.13);--pe-time:2.29s;--pe-bias:2deg}
+.pe-hare::after {
+  aspect-ratio:294/388;
+  background:url(mand.webp) center/contain no-repeat;
+}
+.pe-pollen {
+  position:absolute;
+  width:var(--pe-d);
+  aspect-ratio:1;
+  background:#ffdf9a;
+  border-radius:50%;
+  box-shadow:0 0 7px 1px #ffb43673;
+  opacity:.53;
+  mask-image:radial-gradient(#000 18%,#0007 65%,transparent);
+}
+.pe-pollen:nth-child(3n){filter:blur(.9px);opacity:.37}
+.pe-pollen:nth-child(even){background:#fffaf0;width:2px}
+.pe-pollen:nth-child(4n){display:none}
+[data-seizoen=pasen] .hero-kicker.feest-groet {color:#ffe0b0;letter-spacing:.01em}
+[data-seizoen=pasen] .feest-groet .hk-line {
+  background:linear-gradient(90deg,transparent,#ffc785);
+  position:relative;
+  margin-right:4px;
+}
+[data-seizoen=pasen] .feest-groet .hk-line::after {
+  content:"";
+  position:absolute;
+  width:11px;
+  aspect-ratio:158/222;
+  right:-4px;
+  top:-8px;
+  background:url(hangers.webp) 50% 50%/300% 100%;
+  transform:rotate(21deg);
+}
+@media(min-width:761px) and (min-aspect-ratio:17/10) {
+  .pe-tree {--pe-wide:min(27vw,32svh,410px)}
+  .pe-nest {--pe-wide:min(25vw,37svh,440px)}
+}
+@media(min-width:761px) and (max-height:800px), (min-width:761px) and (min-aspect-ratio:21/10) {
+  .pe-tree {--pe-wide:min(27vw,29svh)}
+  .pe-tree .pe-drop {--pe-wire:calc(var(--pe-wide)*.08);}
+  [data-seizoen=pasen] .hero-inner {padding-top:calc(var(--bar-h) + 74px)}
+  [data-seizoen=pasen] .hero {min-height:max(670px,min(796px,46vw))}
+}
+@media(min-width:761px) and (max-width:1100px) {
+  .pe-nest {--pe-wide:24vw}
+}
+@media(max-width:760px) {
+  .pe-tree {
+    --pe-wide:min(41vw,214px);
+    left:auto;
+    right:-3vw;
+    top:calc(var(--bar-h) - 6px);
+  }
+  .pe-tree::after {transform:scaleX(-1)}
+  .pe-mint {left:68%;--pe-w:23%;--pe-wire:calc(var(--pe-wide)*.10);}
+  .pe-rose {left:33%;--pe-w:16%;--pe-wire:calc(var(--pe-wide)*.05);}
+  .pe-nest {
+    --pe-wide:min(37vw,189px);
+    top:auto;
+    left:-5vw;
+    right:auto;
+    bottom:calc(147px + clamp(180px,52vw,240px) - var(--pe-wide)*.47);
+  }
+  .pe-nest::after {transform:rotate(5deg);mask-image:linear-gradient(transparent,#000 15%)}
+  .pe-hare {right:auto;left:25%;--pe-w:51%;--pe-wire:calc(var(--pe-wide)*.16);}
+  .pe-cream {display:none}
+  .pe-pollen {top:auto!important;bottom:calc(116px + var(--pe-d)*46)}
+  .pe-pollen:nth-child(even) {display:none}
+  [data-seizoen=pasen] .hero-inner {
+    padding-top:calc(var(--bar-h) + 42px);
+    padding-bottom:calc(clamp(180px,52vw,240px) + 184px);
+  }
+}
+@media(max-width:365px) {
+  .pe-rose {display:none}
+  .pe-tree {--pe-wide:37vw}
+  .pe-mint {left:62%}
+  [data-seizoen=pasen] .hero-inner {padding-top:calc(var(--bar-h) + 31px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pe-playing .pe-drop {animation:pe-swing var(--pe-time) cubic-bezier(.39,0,.58,1) 2 both}
+  .pe-playing .pe-pollen {animation:pe-drift 3.28s cubic-bezier(.3,.08,.54,.88) var(--pe-delay) both}
+  .pe-hold * {animation-play-state:paused!important}
+}
+@keyframes pe-swing {
+  0%,100% {transform:rotate(var(--pe-bias))}
+  25% {transform:rotate(calc(var(--pe-bias)*-1.6))}
+  50% {transform:rotate(var(--pe-bias))}
+  75% {transform:rotate(calc(var(--pe-bias)*-1.03))}
+}
+@keyframes pe-drift {
+  0% {transform:translate(0,0)}
+  34% {transform:translate(-23px,20px);opacity:.8}
+  82% {transform:translate(18px,68px);opacity:0}
+  84% {transform:translate(0,0);opacity:0}
+  100% {transform:translate(0,0)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .pe-shell {display:none!important}
+  .pe-birth > :is(img,canvas:not(.pe-shell)) {transform:none}
 }

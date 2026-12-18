@@ -1,0 +1,235 @@
+/* Hemelvaart. De sterrenhemel, de rand van de aarde en Nova blijven van Horizon. */
+[data-seizoen=hemelvaart] #bar .mark-wrap { position:relative }
+.vaart-speld {
+  position:absolute;
+  pointer-events:none;
+  width:56%;
+  aspect-ratio:2/3;
+  left:-23%;
+  top:-39%;
+  transform:rotate(-30deg);
+  background:url(./koper.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 2px 2px #190d0cb3);
+}
+[data-seizoen=hemelvaart] .feest-groet { color:#ffdab1 }
+[data-seizoen=hemelvaart] .feest-groet .hk-line {
+  background:linear-gradient(90deg,transparent,#ffb464);
+  position:relative;
+  margin-right:4px;
+}
+[data-seizoen=hemelvaart] .feest-groet .hk-line::after {
+  content:"";
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  width:17px;
+  height:17px;
+  background:radial-gradient(circle,#fffbe9,#ffc47d 53%,#ffd1a6);
+  clip-path:polygon(50% 0,58% 34%,76% 24%,66% 42%,100% 50%,66% 58%,76% 76%,58% 66%,50% 100%,42% 66%,24% 76%,34% 58%,0 50%,34% 42%,24% 24%,42% 34%);
+}
+.vaart-lucht {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  --vaart-hoog:calc(var(--vaart-as) - var(--bar-h));
+  background:
+    radial-gradient(ellipse 50% 48% at 75% calc(var(--vaart-as) - var(--vaart-straal)*.48),#3f79b037,transparent),
+    radial-gradient(ellipse 42% 31% at 69% calc(var(--vaart-as) + var(--vaart-straal)*.7),#ff975a15,transparent);
+}
+.vaart-lucht > span, .vaart-ballon, .vaart-vlam {
+  display:block;
+  position:absolute;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.vaart-lucht > span { transform:translate(-50%,-50%) }
+.vaart-west,.vaart-nevel {
+  aspect-ratio:864/264;
+  background-image:url(./west.webp);
+}
+.vaart-oost,.vaart-sliert,.vaart-ver {
+  aspect-ratio:864/264;
+  background-image:url(./oost.webp);
+}
+.vaart-nevel {
+  top:calc(var(--vaart-as) + var(--vaart-straal)*.36);
+  left:94%;
+  width:min(43vw,880px);
+  aspect-ratio:4.7;
+  opacity:.36;
+}
+.vaart-ver {
+  top:calc(var(--bar-h) + var(--vaart-ruimte)*.52);
+  left:29%;
+  width:min(30vw,555px);
+  aspect-ratio:5.5;
+  opacity:.22;
+}
+.vaart-west {
+  top:calc(var(--vaart-as) - var(--vaart-straal)*.68);
+  left:48%;
+  width:min(31vw,630px);
+  opacity:.48;
+  transform-origin:center;
+  mask-image:linear-gradient(90deg,#0002,#000 45%);
+}
+.vaart-oost {
+  top:calc(var(--vaart-as) - .73*var(--vaart-straal));
+  left:98%;
+  width:min(39vw,780px);
+  opacity:.7;
+}
+.vaart-sliert {
+  top:calc(var(--vaart-as) + var(--vaart-straal)*.47);
+  left:57.5%;
+  width:min(14vw,320px);
+  opacity:.35;
+  aspect-ratio:5;
+  mask-image:linear-gradient(90deg,transparent,#000 31%);
+}
+.vaart-koper,.vaart-blauw,.vaart-zon { aspect-ratio:2/3 }
+.vaart-koper {
+  left:88.5%;
+  width:min(12.9vw,var(--vaart-hoog)*.63,248px);
+  top:calc(var(--vaart-as) - var(--vaart-hoog)*.24);
+}
+.vaart-blauw {
+  left:55.5%;
+  width:min(6.9vw,var(--vaart-hoog)*.344,137px);
+  top:calc(var(--vaart-as) - var(--vaart-hoog)*.36);
+}
+.vaart-zon {
+  left:41.5%;
+  top:calc(var(--bar-h) + var(--vaart-ruimte)*.46);
+  width:min(3.2vw,var(--vaart-ruimte)*.26,67px);
+  opacity:.85;
+}
+.vaart-ballon { inset:0; transform-origin:50% 32% }
+.vaart-koper .vaart-ballon { background-image:url(./koper.webp); transform:rotate(5deg) }
+.vaart-blauw .vaart-ballon { background-image:url(./blauw.webp); transform:rotate(-4deg) }
+.vaart-zon .vaart-ballon { background-image:url(./zon.webp) }
+.vaart-koper .vaart-ballon::before {
+  content:"";
+  position:absolute;
+  inset:40% 0 0;
+  background:url(./gloed.webp) center/100% 100% no-repeat;
+  opacity:.64;
+}
+.vaart-vlam {
+  width:61%;
+  aspect-ratio:1;
+  left:19.5%;
+  top:58.3%;
+  background:
+    radial-gradient(ellipse 6% 11% at 50% 52%,#fffcea 4%,#ffb11aab 45%,transparent 99%),
+    radial-gradient(ellipse 38% 46% at 50% 45%,#ffea9d97,#ff710c66 30%,#ff630322 58%,transparent 95%);
+  opacity:.82;
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .vaart-koper { left:92%; width:min(11.9vw,var(--vaart-hoog)*.58) }
+  .vaart-blauw { left:57% }
+  .vaart-west { left:49%; width:36vw }
+  .vaart-sliert { left:58% }
+}
+@media (min-width:761px) {
+  /* De eerste Engelse regel is breder dan de Nederlandse. */
+  [lang=en] .vaart-blauw {
+    left:59.65%;
+    width:min(5.68vw,var(--vaart-hoog)*.316,128px);
+  }
+  [lang=en] .vaart-sliert { left:61%; opacity:.26 }
+  .vaart-krap :is(.vaart-zon,.vaart-ver) { display:none }
+}
+@media (max-width:760px) {
+  [data-seizoen=hemelvaart] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 182px);
+  }
+  .vaart-lucht {
+    background:radial-gradient(ellipse 92% 30% at 46% var(--vaart-as),#465f9d3b,transparent);
+  }
+  .vaart-koper {
+    left:20.8%;
+    width:min(29vw,var(--vaart-straal)*1.12);
+    top:calc(var(--vaart-as) - var(--vaart-straal)*.07);
+  }
+  .vaart-blauw {
+    left:89%;
+    top:calc(var(--vaart-as) - var(--vaart-straal)*.79);
+    width:min(13.2vw,64px);
+  }
+  .vaart-zon {
+    left:42.5%;
+    top:calc(var(--vaart-as) - var(--vaart-straal)*.66);
+    width:min(6.5vw,36px);
+  }
+  .vaart-nevel { width:82%; top:calc(var(--vaart-as) + .4*var(--vaart-straal)); left:97% }
+  .vaart-oost { width:69%; top:calc(var(--vaart-as) - .53*var(--vaart-straal)); left:107% }
+  .vaart-west {
+    width:min(73%,367px);
+    top:calc(var(--vaart-as) - .43*var(--vaart-straal));
+    left:17%;
+    opacity:.61;
+  }
+  .vaart-ver { left:100%; width:50%; top:calc(var(--bar-h) + 19px); opacity:.49 }
+  .vaart-sliert { left:14%; width:52%; top:calc(var(--vaart-as) + .5*var(--vaart-straal)); opacity:.64 }
+}
+@media (min-width:421px) and (max-width:760px) {
+  .vaart-blauw { top:calc(var(--vaart-as) - var(--vaart-straal)*.66) }
+  .vaart-koper { top:var(--vaart-as) }
+  [data-seizoen=hemelvaart] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 188px);
+  }
+}
+/* Het gas licht op vóór de stijging. De gondel slingert om het zwaartepunt
+   van de ballon. Verder weg zijn de bewegingen kleiner en trager. */
+@media (prefers-reduced-motion:no-preference) {
+  .vaart-koper { animation:vaart-op 24s -3s infinite cubic-bezier(.44,0,.42,1) }
+  .vaart-koper .vaart-ballon { animation:vaart-helling 10.4s -2s infinite ease-in-out }
+  .vaart-koper .vaart-ballon::before { animation:vaart-gloed 12s -2s ease-in-out infinite }
+  .vaart-vlam { animation:vaart-brander 12s -2s ease-in-out infinite }
+  .vaart-blauw .vaart-vlam { animation-delay:-6.3s }
+  .vaart-blauw { animation:vaart-op 31s -11s infinite ease-in-out }
+  .vaart-blauw .vaart-ballon { animation:vaart-helling 13s -7.5s infinite ease-in-out }
+  .vaart-zon { animation:vaart-ver 29s -14s infinite ease-in-out }
+  .vaart-lucht :is(.vaart-oost,.vaart-nevel,.vaart-west,.vaart-ver,.vaart-sliert) {
+    animation:vaart-wind 36s infinite alternate ease-in-out;
+  }
+  .vaart-lucht .vaart-nevel { animation-duration:45s; animation-delay:-29s }
+  .vaart-lucht .vaart-west { animation-duration:26s; animation-delay:-15s }
+  .vaart-lucht .vaart-sliert { animation-duration:23s; animation-delay:-10s }
+  .vaart-lucht .vaart-ver { animation-duration:49s; animation-delay:-32s }
+  .vaart-stil *, .vaart-stil .vaart-ballon::before { animation-play-state:paused!important }
+}
+@keyframes vaart-op {
+  0%,100% { transform:translate(-54%,-31%) scale(.91) }
+  41% { transform:translate(-44%,-69%) scale(1.02) }
+  58% { transform:translate(-49%,-66%) scale(1) }
+  77% { transform:translate(-57%,-51%) scale(.95) }
+}
+@keyframes vaart-helling {
+  0%,100% { transform:rotate(-3deg) }
+  56% { transform:rotate(4.5deg) }
+}
+@keyframes vaart-gloed {
+  0%,47%,100% { opacity:0 }
+  13%,17% { opacity:.9 }
+  15%,21% { opacity:.77 }
+  69% { opacity:.53 }
+  79% { opacity:.16 }
+}
+@keyframes vaart-brander {
+  0%,47%,100% { opacity:.27; transform:scale(.69) }
+  12%,17% { opacity:1; transform:scale(1.12) }
+  15%,21% { opacity:.87; transform:scale(1.04) }
+  69% { opacity:.68; transform:scale(.86) }
+  79% { opacity:.35; transform:scale(.73) }
+}
+@keyframes vaart-ver {
+  0%,100% { transform:translate(-85%,-14%) scale(.77); opacity:.54 }
+  62% { transform:translate(-24%,-85%) scale(1.08); opacity:.92 }
+}
+@keyframes vaart-wind {
+  from { transform:translate(-58%,-50%) }
+  to { transform:translate(-43%,-46%) }
+}

@@ -1,0 +1,77 @@
+/* Vijf mei · het licht van de horizon valt ook op de onderkant van de veren. */
+[data-seizoen=bevrijdingsdag] .feest-laag {
+  background:radial-gradient(ellipse at 74% 21%,#3e6ba82b,transparent 51%),
+             radial-gradient(ellipse at 91% 30%,#e6944a15,transparent 19%);
+}
+[data-seizoen=bevrijdingsdag] .mark-wrap { position:relative }
+.bev-speld {
+  position:absolute;
+  pointer-events:none;
+  width:78%;
+  aspect-ratio:4/3;
+  left:-15%;
+  top:-29%;
+  transform:rotate(-22deg);
+  transform-origin:33% 83%;
+  background:url(./speld.webp) center/contain no-repeat;
+  filter:drop-shadow(0 1px 1.4px #0e0507cc);
+}
+.bev-vlucht {
+  position:absolute;
+  max-width:none;
+  pointer-events:none;
+  display:block;
+}
+[data-seizoen=bevrijdingsdag] .hero-kicker.feest-groet { color:#ffe1bc }
+[data-seizoen=bevrijdingsdag] .hk-line {
+  background:linear-gradient(90deg,transparent,#ffb362);
+  position:relative;
+  margin-right:4px;
+}
+[data-seizoen=bevrijdingsdag] .hk-line::after {
+  content:"";
+  width:4px;
+  height:4px;
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translate(50%,-50%) rotate(45deg);
+  background:#ffdfac;
+  box-shadow:0 0 7px 1px #ffae58b3;
+}
+@media (max-width:760px) {
+  [data-seizoen=bevrijdingsdag] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 198px);
+  }
+  [data-seizoen=bevrijdingsdag] .feest-laag {
+    background:radial-gradient(ellipse at 84% 61%,#487cb533,transparent 46%),
+               radial-gradient(ellipse at 76% 57%,#ed9f5021,transparent 19%);
+  }
+}
+/* Bij knoppen naast elkaar kan de duif pas onder de hele rij beginnen. */
+@media (min-width:421px) and (max-width:760px) {
+  [data-seizoen=bevrijdingsdag] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 268px);
+  }
+}
+.bev-veer {
+  position:absolute;
+  aspect-ratio:340/148;
+  background:url(./veer.webp) center/contain no-repeat;
+  transform:translate(-50%,-50%) rotate(var(--hoek));
+  opacity:.75;
+  filter:drop-shadow(0 1px 5px #ffcd9224);
+}
+.bev-veer:last-child { opacity:.62 }
+@media (prefers-reduced-motion:no-preference) {
+  .bev-veer {
+    animation:bev-zweef 6s ease-in-out infinite alternate both paused;
+  }
+  .bev-veer:last-child { animation-delay:-4s; animation-duration:7s }
+  .bev-beweegt .bev-veer { animation-play-state:running }
+}
+@keyframes bev-zweef {
+  0% { transform:translate(-70%,-100%) rotate(calc(var(--hoek) - 13deg)) rotateX(-15deg) }
+  45% { transform:translate(-25%,-60%) rotate(calc(var(--hoek) + 10deg)) rotateX(46deg) }
+  100% { transform:translate(-53%,26%) rotate(var(--hoek)) rotateX(-9deg) }
+}

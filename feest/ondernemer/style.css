@@ -1,0 +1,71 @@
+/* Dag van de Ondernemer · Horizon */
+[data-seizoen=ondernemer] .mark-wrap:has(> .ho-nib) { position:relative }
+.ho-nib {
+  pointer-events:none;
+  position:absolute;
+  width:55%;
+  aspect-ratio:104/160;
+  top:-44%;
+  left:-15%;
+  transform:rotate(46deg);
+  background:url(./penpunt.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 2px 1.5px #090606ba);
+}
+/* De bestaande site bestuurt de parallax van Nova. Het schrijfvlak reist mee. */
+.ho-letter {
+  display:block;
+  position:absolute;
+  max-width:none;
+  pointer-events:none;
+  z-index:2;
+}
+[data-seizoen=ondernemer] .feest-laag {
+  background:radial-gradient(ellipse at 79% 22%, #1b385836, transparent 47%),
+             radial-gradient(ellipse at 77% 51%, #ffad4914, transparent 31%);
+}
+[data-seizoen=ondernemer] .hero-kicker.feest-groet {
+  color:#ffdda0;
+  letter-spacing:.008em;
+}
+[data-seizoen=ondernemer] .feest-groet .hk-line {
+  position:relative;
+  background:linear-gradient(90deg,transparent,#f7af54 65%,#ffe8b1);
+  opacity:1;
+}
+[data-seizoen=ondernemer] .feest-groet .hk-line::after {
+  content:"";
+  position:absolute;
+  right:-2px;
+  top:-3px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  box-shadow:0 0 8px #f4a44966;
+  background:radial-gradient(circle at 35% 18%,#fff4d8 10%,#ffbe5c 35%,#8d451a 65%,#ffc564 84%);
+}
+[data-seizoen=ondernemer] .hero-title .ht-b {
+  color:#e4d7bf;
+}
+@supports (background-clip:text) {
+  [data-seizoen=ondernemer] .hero-title .ht-b {
+    background:linear-gradient(175deg,#fff8eb 16%, #f5e4ca 52%,#eac58c 98%);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;
+  }
+}
+@media print, (forced-colors:active) {
+  [data-seizoen=ondernemer] .hero-title .ht-b { -webkit-text-fill-color:currentColor }
+}
+@media (min-width:1101px) {
+  /* De langere Engelse bovenregel houdt de aanzet van de pen vrij. */
+  html[lang=en][data-seizoen=ondernemer] .hero-title { font-size:min(4.2vw,92px) }
+}
+@media (max-width:760px) {
+  [data-seizoen=ondernemer] .hero-inner {
+    padding-bottom:calc(clamp(180px,52vw,240px) + 171px);
+  }
+  [data-seizoen=ondernemer] .feest-laag {
+    background:radial-gradient(ellipse at 54% 60%,#1b38582e,transparent 46%);
+  }
+}

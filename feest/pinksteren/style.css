@@ -1,0 +1,135 @@
+/* Horizon · Cardamine pratensis */
+.hp-garden,
+.hp-garden *,
+.hp-pin {
+  display:block;
+  position:absolute;
+  pointer-events:none;
+  max-width:none;
+}
+.hp-garden {
+  inset:0;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 71% 21%,#965eba1a,transparent 52%),
+             radial-gradient(ellipse at 5% 9%,#f796c10b,transparent 30%);
+}
+[data-seizoen=pinksteren] .bar .mark-wrap { position:relative }
+.hp-pin {
+  width:98%;
+  aspect-ratio:3/2;
+  left:-29%;
+  top:-35%;
+  transform:rotate(-21deg);
+  filter:drop-shadow(0 1px 1.5px #1c0c19cc);
+  background:url(./speld.webp) center/contain no-repeat;
+}
+[data-seizoen=pinksteren] .hero-kicker.feest-groet { color:#ffe2eb }
+[data-seizoen=pinksteren] .hk-line {
+  background:linear-gradient(90deg, transparent, #ffae79);
+  position:relative;
+  margin-right:6px;
+  opacity:1;
+}
+[data-seizoen=pinksteren] .hk-line::after {
+  content:"";
+  position:absolute;
+  right:-10px;
+  top:-10px;
+  width:21px;
+  height:21px;
+  background:url(./bloem.webp) center/contain no-repeat;
+  transform:rotate(-46deg);
+}
+@supports (background-clip:text) {
+  [data-seizoen=pinksteren] .hero-title .ht-b {
+    background:linear-gradient(160deg,#fcf8ff 6%,#ded7ed 62%,#f3d9d4);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+}
+@media print, (forced-colors:active) {
+  [data-seizoen=pinksteren] .hero-title .ht-b { -webkit-text-fill-color:currentColor }
+}
+.hp-crown::before, .hp-bough::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  filter:drop-shadow(2px 6px 6px #16091285);
+}
+.hp-crown {
+  top:calc(var(--bar-h) - 6px);
+  left:-1.6vw;
+  aspect-ratio:5/2;
+  transform-origin:0 12%;
+}
+.hp-crown::before { background:url(./lente.webp) center/contain no-repeat }
+.hp-bough {
+  width:min(32.3vw, max(375px,60svh));
+  right:-1.6vw;
+  aspect-ratio:1;
+  transform-origin:100% 90%;
+}
+.hp-bough::before { background:url(./krans.webp) center/contain no-repeat }
+.hp-head {
+  aspect-ratio:1;
+  background:url(./bloem.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 4px 4px #2910206e);
+}
+.hp-head:nth-child(2) { filter:drop-shadow(-1px 3px 4px #29102080) hue-rotate(-14deg) }
+.hp-flower { inset:0; width:100%; height:100% }
+.hp-petal { top:0; left:0; height:auto }
+.hp-petal:nth-of-type(3n+1) { filter:blur(.56px) }
+.hp-petal:nth-of-type(3n) { filter:drop-shadow(0 2px 2px #1d0f2240) }
+.hp-loaded .hp-head { background:none }
+.hp-garden:not(.hp-loaded) :is(.hp-flower,.hp-petal) { display:none }
+.hp-pollen {
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#ffdf92;
+  box-shadow:0 0 6px 1px #ffc054a3;
+  opacity:.64;
+}
+.hp-pollen:nth-of-type(4n) { background:#fff0eb; box-shadow:0 0 7px 2px #ee9baf78 }
+.hp-pollen:nth-of-type(5n) { filter:blur(1.3px) }
+.hp-dew {
+  width:4.7%;
+  aspect-ratio:1;
+  opacity:.45;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#fff 3%,#fff5b99c 13%,#ffc07724 37%,transparent 68%),
+             radial-gradient(ellipse 52% 4%,#fffad3,transparent),
+             radial-gradient(ellipse 4% 48%,#fff,transparent);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hp-pollen { animation:hp-air 5.2s cubic-bezier(.39,.05,.54,.97) alternate infinite both }
+  .hp-dew { animation:hp-shine 8.6s cubic-bezier(.25,.5,.5,1) infinite both }
+  .hp-rest :is(.hp-pollen,.hp-dew) { animation-play-state:paused }
+}
+@keyframes hp-shine {
+  0%,32%,100% { opacity:.06; transform:translate(-50%,-50%) scale(.48) rotate(-23deg) }
+  15% { opacity:1; transform:translate(-50%,-50%) scale(1.16) rotate(7deg) }
+}
+@keyframes hp-air {
+  0% { opacity:.13; transform:translate3d(-12px,12px,0) }
+  62% { opacity:.86 }
+  100% { opacity:.32; transform:translate3d(21px,-17px,0) }
+}
+@media(min-width:761px) and (max-width:1100px) {
+  .hp-bough { width:28.2vw }
+}
+@media(max-width:760px) {
+  .hp-garden { background:radial-gradient(ellipse at 84% 58%, #b967bd16, transparent 46%) }
+  .hp-crown {
+    top:calc(var(--bar-h) - 3px);
+    left:auto;
+    right:-3.1vw;
+    transform-origin:50% 12%;
+  }
+  .hp-bough { left:-3.5vw; right:auto; transform-origin:50% 90% }
+  .hp-pin { top:-29% }
+  .hp-petal:nth-of-type(2),.hp-petal:nth-of-type(5),.hp-petal:nth-of-type(7),
+  .hp-pollen:nth-of-type(even) { display:none }
+}
+@media(max-width:360px) {
+  .hp-crown { right:-7vw }
+}

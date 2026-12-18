@@ -1,0 +1,191 @@
+/* Halloween boven de horizon. Blijf af van de transform van Flux en ScrollCraft. */
+[data-seizoen=halloween] .bar .mark-wrap { position:relative }
+.okt-hoed {
+  display:block;
+  position:absolute;
+  width:98%;
+  max-width:none;
+  top:-46%;
+  left:-30%;
+  transform:rotate(-25deg);
+  transform-origin:50% 80%;
+  filter:drop-shadow(0 1px 1.4px #0f0508d9);
+  pointer-events:none;
+}
+.okt-nacht {
+  position:absolute;
+  inset:var(--bar-h) 0 0;
+  background:radial-gradient(ellipse at 74% 16%, #64448b30,transparent 52%),
+    linear-gradient(#24172a35,transparent 52%);
+}
+.okt-nacht::before, .okt-nacht::after {
+  content:"";
+  position:absolute;
+  top:-1px;
+  right:0;
+  width:min(27vw,43svh,468px);
+  aspect-ratio:368 / 198;
+  background:url(./spindraad.webp) right top/contain no-repeat;
+}
+.okt-nacht::after {
+  left:0;
+  right:auto;
+  width:min(18vw,26svh,311px);
+  transform:scaleX(-1);
+  opacity:.75;
+}
+[data-seizoen=halloween] .feest-groet .hk-line {
+  position:relative;
+  margin-right:4px;
+  background:linear-gradient(90deg,transparent 0%, #ffb067 69%,transparent 80%);
+}
+[data-seizoen=halloween] .feest-groet .hk-line::after {
+  content:"";
+  position:absolute;
+  right:-4px;
+  top:-8px;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:radial-gradient(circle at 27% 82%, #fff8cc, #ffa552 49%, #ffdbc1 70%, #ff862d);
+  mask:radial-gradient(circle at 72% 31%, transparent 46%, black 50%);
+  box-shadow:0 0 10px 1px #ff98396b;
+}
+.okt-toneel, .okt-toneel span, .okt-toneel img {
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  max-width:none;
+}
+.okt-toneel { inset:0; z-index:2; }
+.okt-pompoen {
+  left:19%;
+  top:11.2%;
+  width:62%;
+  aspect-ratio:8 / 9;
+  transform-origin:50% 56%;
+  transform:rotate(-5deg);
+}
+.okt-schil,.okt-deksel { width:100%; height:100%; inset:0; }
+.okt-deksel { transform-origin:51% 31% }
+.okt-pompoen::before, .okt-pompoen::after {
+  content:"";
+  position:absolute;
+  inset:-11%;
+  background:radial-gradient(ellipse at 50% 55%,#ff69227a 23%,#fd65241f 49%,transparent 67%);
+}
+.okt-pompoen::after {
+  inset:13% -6% 48%;
+  opacity:0;
+  background:radial-gradient(ellipse,#ffe69fba,#ff981d52 36%,transparent 68%);
+}
+.okt-vonken { inset:0 }
+.okt-vonk { inset:0; opacity:0 }
+.okt-vonk::before {
+  content:"";
+  position:absolute;
+  left:49%;
+  top:34%;
+  width:clamp(1.6px,.22vw,3px);
+  aspect-ratio:.86;
+  border-radius:58% 42% 60% 41%;
+  background:#fff1b7;
+  box-shadow:0 0 4px 1px #ff982c,0 0 12px 2px #fb581c80;
+}
+.okt-links, .okt-rechts, .okt-hoog { inset:0; }
+.okt-links { --grootte:26%; transform:translate(-57%,-26%) rotate(-18deg) }
+.okt-rechts { --grootte:20%; transform:translate(56%,-18%) rotate(16deg) }
+.okt-hoog { --grootte:15%; transform:translate(30%,-53%) rotate(14deg) }
+.okt-vlerk {
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:var(--grootte);
+  aspect-ratio:198/166;
+  overflow:hidden;
+}
+.okt-slag { inset:0 auto auto 0; width:1600%; height:100%; transform:translateX(-12.5%) }
+.okt-hoog .okt-slag { transform:translateX(-43.75%) }
+@media(prefers-reduced-motion:no-preference) {
+  .okt-pompoen { animation:okt-komen 4.25s cubic-bezier(.36,0,.37,1) both }
+  .okt-deksel { animation:okt-open 4.25s cubic-bezier(.37,0,.52,1) both }
+  .okt-pompoen::after { animation:okt-gloed 4.25s cubic-bezier(.4,0,.3,1) both }
+  .okt-vonk { animation:okt-gloedpunt 1.16s cubic-bezier(.21,.49,.39,1) both }
+  .okt-links { animation:okt-bocht 8.8s cubic-bezier(.42,0,.48,1) -.56s infinite both }
+  .okt-rechts { animation:okt-glij 7.6s cubic-bezier(.42,0,.48,1) -2.05s infinite both }
+  .okt-hoog { animation:okt-over 10.1s cubic-bezier(.42,0,.48,1) -1.27s infinite both }
+  .okt-slag { animation:okt-sla .62s steps(16) infinite both }
+  .okt-hoog .okt-slag { animation-duration:.48s; animation-delay:-.21s }
+  .okt-rechts .okt-slag { animation-duration:.56s; animation-delay:-.32s }
+}
+.okt-stil *, .okt-stil *::after { animation-play-state:paused!important }
+@keyframes okt-komen {
+  0% { opacity:0; transform:translateY(17%) rotate(-12deg) scale(.8) }
+  20% { opacity:1; transform:translateY(-1.5%) rotate(-5deg) scale(1.02) }
+  42% { opacity:1; transform:translateY(1.5%) rotate(-3deg) }
+  61% { opacity:1; transform:translateY(-1.4%) rotate(-6deg) }
+  73% { opacity:1; transform:translateY(3%) rotate(-4deg) }
+  91%,100% { opacity:0; transform:translateY(16%) rotate(4deg) scale(.85) }
+}
+@keyframes okt-open {
+  0%,52% { transform:none }
+  58% { transform:translate(-.3%,-1.7%) rotate(-2deg) }
+  62% { transform:none }
+  79% { transform:translate(6%,-23%) rotate(16deg) }
+  100% { transform:translate(15%,-44%) rotate(28deg) }
+}
+@keyframes okt-gloed {
+  0%,58%,100% { opacity:0 }
+  74% { opacity:1 }
+}
+@keyframes okt-gloedpunt {
+  0% { transform:translate(0,0) scale(.78); opacity:0 }
+  27% { opacity:.9 }
+  100% { transform:translate(var(--dx),var(--dy)); opacity:0 }
+}
+@keyframes okt-sla { from { transform:translateX(0) } to { transform:translateX(-100%) } }
+@keyframes okt-bocht {
+  0%,100% { transform:translate(-52%,-16%) rotate(-22deg) scale(.86) }
+  26% { transform:translate(-61%,-37%) rotate(11deg) scale(1.05) }
+  47% { transform:translate(-43%,-48%) rotate(20deg) scale(.76) }
+  72% { transform:translate(-39%,-32%) rotate(-13deg) scale(.59) }
+}
+@keyframes okt-glij {
+  0%,100% { transform:translate(39%,-29%) rotate(-14deg) scale(.82) }
+  32% { transform:translate(50%,-39%) rotate(17deg) scale(.66) }
+  53% { transform:translate(61%,-18%) rotate(22deg) }
+  81% { transform:translate(49%,3%) rotate(-20deg) scale(.95) }
+}
+@keyframes okt-over {
+  0%,100% { transform:translate(14%,-49%) rotate(17deg) }
+  35% { transform:translate(31%,-58%) rotate(9deg) scale(.86) }
+  62% { transform:translate(36%,-46%) rotate(-19deg) scale(.68) }
+  80% { transform:translate(25%,-43%) rotate(-12deg) scale(.91) }
+}
+@media (max-width:760px) {
+  .okt-hoed { width:90%; top:-39%; left:-27% }
+  .okt-nacht { background:radial-gradient(ellipse at 69% 59%,#64448b30,transparent 48%) }
+  .okt-nacht::before { width:min(38vw,180px) }
+  .okt-nacht::after { display:none }
+  .okt-hoog { display:none!important }
+  .okt-rechts { transform:translate(49%,-33%) rotate(14deg); animation-name:okt-glij-sm }
+  .okt-links { --grootte:29%; transform:translate(-66%,-22%) rotate(-15deg); animation-name:okt-bocht-sm }
+  .okt-pompoen { width:69%; left:15.5%; top:6.7% }
+  .okt-vonken { transform:scaleY(.75); transform-origin:50% 34% }
+}
+@keyframes okt-bocht-sm {
+  0%,100% { transform:translate(-48%,-7%) rotate(-22deg) scale(.86) }
+  26% { transform:translate(-71%,-26%) rotate(-9deg) scale(1.05) }
+  47% { transform:translate(-54%,-38%) rotate(16deg) scale(.78) }
+  72% { transform:translate(-41%,-29%) rotate(-13deg) scale(.69) }
+}
+@keyframes okt-glij-sm {
+  0%,100% { transform:translate(39%,-29%) rotate(-14deg) scale(.82) }
+  32% { transform:translate(43%,-38%) rotate(17deg) scale(.74) }
+  53% { transform:translate(50%,-20%) rotate(22deg) }
+  81% { transform:translate(47%,3%) rotate(-20deg) scale(.95) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .okt-pompoen { width:33%; left:66%; top:51%; transform:rotate(8deg) }
+  .okt-vonken { display:none!important }
+}

@@ -1,0 +1,205 @@
+/* Cupido bij zonsopkomst • alleen actief op 14 februari. */
+[data-seizoen=valentijn] .mark-wrap { position:relative }
+.av-pin {
+  position:absolute;
+  pointer-events:none;
+  width:87%;
+  aspect-ratio:3/2;
+  left:-25%;
+  top:-30%;
+  transform:rotate(-25deg);
+  background:url(./pin.webp) center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px #1e0a07);
+}
+[data-seizoen=valentijn] .hero-kicker.feest-groet { color:#ffd8b9;letter-spacing:.01em }
+[data-seizoen=valentijn] .hk-line {
+  position:relative;
+  margin-right:4px;
+  background:linear-gradient(90deg,transparent,#ffc585);
+}
+[data-seizoen=valentijn] .hk-line::after {
+  content:"";
+  position:absolute;
+  background:url(./gem.webp) center/contain no-repeat;
+  right:-6px;
+  top:-7px;
+  width:15px;
+  height:15px;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 0 6px #ff5b4852);
+}
+@supports (background-clip:text) {
+  [data-seizoen=valentijn] .hero-title .ht-b {
+    background:linear-gradient(173deg,#fff8f4 14%,#ebddd9 51%,#e0c3ba 90%);
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+}
+.av-field,.av-field span,.av-sky,.av-sky span,.av-cupid,.av-cupid span,.av-aim,.av-aim span,.av-trails canvas {
+  display:block;
+  position:absolute;
+  pointer-events:none;
+  max-width:none;
+}
+.av-field {
+  inset:0;
+  background:radial-gradient(ellipse at 74% 36%,#bd35511c,transparent 37%),
+    radial-gradient(ellipse at 64% -25%,#98314224,transparent 60%);
+}
+.av-spray {
+  top:calc(var(--bar-h) - min(2.2vw,3.8svh,40px));
+  z-index:1;
+  width:min(23vw,38svh,422px);
+  aspect-ratio:2;
+  background:url(./spray.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 5px 6px #0805108c);
+}
+.av-west { left:-1.6% }
+.av-east { right:-1.6%;transform:scaleX(-1) }
+.av-petals {
+  inset:var(--bar-h) 0 auto;
+  height:83%;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,#000 0%,#0004 19%,#0001 43%,#0009 60%,#000 85%);
+}
+.av-fall { top:-26px;width:var(--av-width);aspect-ratio:1 }
+.av-petal {
+  inset:0;
+  background:url(./petal.webp) center/contain no-repeat;
+  filter:drop-shadow(1px 2px 3px #37040938);
+}
+.av-fall:nth-child(3n) .av-petal { filter:blur(1.2px) }
+.av-cupid,.av-sky,.av-left,.av-right,.av-joint,.av-feathers,.av-heart { inset:0 }
+.av-cupid { z-index:-2 }
+.av-left { transform:scaleX(-1) }
+.av-wing,.av-joint,.av-feathers { transform-origin:12.5% 68.182% }
+.av-wing {
+  left:54.2%;
+  top:10%;
+  width:64%;
+  aspect-ratio:12/11;
+}
+.av-feathers { background:center/contain no-repeat }
+.av-outer { --av-delay:330ms;--av-fold:63deg;--av-span:.39;--av-rise:-1.6deg;--av-dip:6deg }
+.av-inner { --av-delay:230ms;--av-fold:45deg;--av-span:.52;--av-rise:-1.7deg;--av-dip:3deg }
+.av-mantle { --av-delay:130ms;--av-fold:34deg;--av-span:.63;--av-rise:-1.4deg;--av-dip:1.6deg }
+.av-shoulder { --av-delay:30ms;--av-fold:20deg;--av-span:.71;--av-rise:-.5deg;--av-dip:.35deg }
+.av-outer .av-feathers { background-image:url(./plume-outer.webp) }
+.av-inner .av-feathers { background-image:url(./plume-inner.webp) }
+.av-mantle .av-feathers { background-image:url(./plume-mantle.webp) }
+.av-shoulder .av-feathers { background-image:url(./plume-shoulder.webp) }
+.av-trails { width:150%;left:-25%;top:53%;aspect-ratio:150/44 }
+.av-trails canvas { inset:0;width:100%;height:100% }
+/* De pijl glijdt achter de bol langs, voor de veren. */
+.av-aim {
+  z-index:2;
+  inset:-50%;
+  transform:rotate(-47deg);
+  mask-image:radial-gradient(circle closest-side,transparent 18.13%,#000 18.74%);
+}
+.av-arrow {
+  width:74%;
+  aspect-ratio:1216/224;
+  left:15.15%;
+  top:43.184%;
+  background:url(./amor.webp) center/contain no-repeat;
+  filter:drop-shadow(0 3px 4px #48091d9e);
+}
+.av-jewel { left:86.7%;top:4.6%;width:4.3% }
+.av-sky { z-index:3 }
+.av-star,.av-jewel {
+  aspect-ratio:1;
+  background:radial-gradient(circle,#fffbe9 4%,#ffe4a2ab 9%,#ff962e42 25%,#ff396100 70%);
+}
+.av-star::after,.av-jewel::after {
+  content:"";
+  display:block;
+  height:100%;
+  clip-path:polygon(50% 0,54% 37%,60% 45%,92% 50%,60% 55%,54% 63%,50% 100%,46% 63%,40% 55%,8% 50%,40% 45%,46% 37%);
+  background:#fff6d8;
+}
+.av-floating { aspect-ratio:1 }
+.av-heart {
+  background:url(./gem.webp) center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px #62031685);
+}
+@media(max-width:760px) {
+  [data-seizoen=valentijn] .hero-inner { padding-bottom:calc(clamp(180px,52vw,240px) + 169px) }
+  [data-seizoen=valentijn] .hero-orb { left:calc(55% - var(--orb) / 2) }
+  .av-field { background:radial-gradient(ellipse at 60% 72%,#cc285725,transparent 39%) }
+  .av-west { display:none!important }
+  .av-east { width:min(35vw,176px);right:-2.8%;top:calc(var(--bar-h) - min(2.4vw,14px)) }
+  .av-petals { mask-image:linear-gradient(#0003 0%,#0002 50%,#000b 72%,#000 85%) }
+  .av-fall:nth-child(odd) { display:none }
+  .av-fall { width:calc(var(--av-width)*.72) }
+}
+@media(min-width:761px) and (max-height:700px) {
+  .av-spray { width:min(21vw,31svh);top:calc(var(--bar-h) - 3.2svh) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .av-joint { animation:av-unfold .91s cubic-bezier(.23,1,.32,1) var(--av-delay) backwards }
+  .av-wing { animation:av-stroke 5.2s cubic-bezier(.39,.03,.35,1) 1.15s infinite both }
+  .av-feathers { animation:av-flex 5.2s cubic-bezier(.39,.03,.35,1) calc(1.15s + var(--av-delay)*.63) infinite both }
+  .av-arrow { animation:av-shot .77s cubic-bezier(.16,.88,.22,1) .8s backwards }
+  .av-sky,.av-trails { animation:av-bloom .7s cubic-bezier(.23,1,.32,1) .92s backwards }
+  .av-star,.av-jewel { animation:av-flare 4.1s cubic-bezier(.29,.03,.47,1) var(--av-phase,1s) infinite both }
+  .av-heart { animation:av-hover 5.55s cubic-bezier(.38,.02,.59,1) var(--av-phase) infinite alternate both }
+  .av-fall { animation:av-drop var(--av-time) linear var(--av-phase) infinite both }
+  .av-petal { animation:av-turn 3.29s cubic-bezier(.34,0,.62,1) var(--av-phase) infinite alternate both }
+  .av-still :is(.av-cupid,.av-sky,.av-aim,.av-field),.av-still :is(.av-cupid,.av-sky,.av-aim,.av-field) * { animation-play-state:paused }
+}
+@keyframes av-unfold {
+  from { opacity:0;transform:rotate(var(--av-fold)) scale(var(--av-span),.61) }
+  63% { opacity:1;transform:rotate(-4deg) scale(1.014) }
+  to { opacity:1;transform:none }
+}
+@keyframes av-stroke {
+  0%,100% { transform:none }
+  17% { transform:rotate(-5deg) scaleX(.986) }
+  39% { transform:rotate(8.7deg) scaleX(.95) }
+  60% { transform:rotate(-4deg) scaleX(1.006) }
+  82% { transform:rotate(3deg) scaleX(.988) }
+}
+@keyframes av-flex {
+  0%,100% { transform:none }
+  17% { transform:rotate(var(--av-rise)) }
+  39% { transform:rotate(var(--av-dip)) }
+  60% { transform:rotate(var(--av-rise)) }
+  82% { transform:rotate(calc(.4 * var(--av-dip))) }
+}
+@keyframes av-shot {
+  from { opacity:0;transform:translateX(-73%) }
+  45% { opacity:1;transform:translateX(3.2%) }
+  77% { transform:translateX(-.6%) }
+  to { transform:none }
+}
+@keyframes av-bloom { from { opacity:0;transform:translateY(7%) scale(.91) } to { opacity:1;transform:none } }
+@keyframes av-flare {
+  0%,72%,100% { opacity:.29;transform:scale(.62) rotate(-12deg) }
+  84% { opacity:1;transform:scale(1.35) rotate(10deg) }
+}
+@keyframes av-hover {
+  from { transform:translateY(-28%) rotate(-12deg) }
+  to { transform:translateY(45%) rotate(9deg) }
+}
+@keyframes av-drop {
+  0% { opacity:0; transform:translate3d(0,0,0) }
+  8% { opacity:.84 }
+  31% { transform:translate3d(calc(var(--av-sway)*3vw),27svh,0) }
+  52% { transform:translate3d(calc(var(--av-sway)*.3vw),39svh,0) }
+  69% { transform:translate3d(calc(var(--av-sway)*-2.7vw),54svh,0) }
+  74% { opacity:.77 }
+  91%,100% { opacity:0; transform:translate3d(calc(var(--av-sway)*1.8vw),75svh,0) }
+}
+@keyframes av-turn {
+  0% { transform:rotate(12deg) rotateY(-46deg) rotateX(47deg) }
+  41% { transform:rotate(114deg) rotateY(44deg) rotateX(23deg) }
+  75% { transform:rotate(154deg) rotateY(122deg) rotateX(-27deg) }
+  100% { transform:rotate(223deg) rotateY(214deg) rotateX(-32deg) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .av-field .av-petals { display:none }
+}
+@media print,(forced-colors:active) {
+  [data-seizoen=valentijn] .hero-title .ht-b { -webkit-text-fill-color:currentColor }
+}
