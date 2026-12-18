@@ -121,7 +121,7 @@
     // Alleen het actieve ontwerp ophalen, en pas starten zodra beide bestanden klaar zijn.
     const style=document.createElement('link');
     style.rel='stylesheet';
-    const version=group==='extra' ? '84' : '81';
+    const version=group==='winter' ? '85' : group==='extra' ? '84' : '81';
     style.href='./feest/'+group+'/style.css?v='+(group==='pasen' ? '82' : version);
     const script=document.createElement('script');
     script.src='./feest/'+group+'/decor.js?v='+version;
