@@ -8,7 +8,9 @@
   });
   const DAY = 86400000;
   const themes = new Map([
-    ['kerst','winter'], ['nieuwjaar','winter'], ['pasen','pasen'], ['koningsdag','koningsdag']
+    ['kerst','winter'], ['nieuwjaar','winter'], ['pasen','pasen'], ['koningsdag','koningsdag'],
+    ['valentijn','extra'], ['bevrijdingsdag','extra'], ['hemelvaart','extra'],
+    ['pinksteren','extra'], ['halloween','extra'], ['ondernemer','extra'], ['sinterklaas','extra']
   ]);
   function dutchTime(instant) {
     const parts = {};
@@ -28,11 +30,19 @@
   }
 
   function themeFor({year,month,day}) {
+    if (month===12 && day===5) return 'sinterklaas';
     if (month===12) return 'kerst';
     if (month===1 && day<=6) return 'nieuwjaar';
-    if (month!==3 && month!==4) return 'geen';
+    if (month===2 && day===14) return 'valentijn';
+    if (month===10 && day===31) return 'halloween';
+    if (month===5 && day===4) return 'geen';
+    if (month===5 && day===5) return 'bevrijdingsdag';
     const date=Date.UTC(year,month-1,day);
+    if (month===11 && day>=15 && day<=21 && new Date(date).getUTCDay()===5) return 'ondernemer';
+    if (month<3 || month>6) return 'geen';
     const sunday=easter(year);
+    if (date===sunday+39*DAY) return 'hemelvaart';
+    if (date===sunday+49*DAY || date===sunday+50*DAY) return 'pinksteren';
     if (date>=sunday-7*DAY && date<=sunday+DAY) return 'pasen';
     const april27=Date.UTC(year,3,27);
     const kingsDay=april27-(new Date(april27).getUTCDay()===0 ? DAY : 0);
@@ -71,6 +81,13 @@
     if (!active) return;
     const en=root.lang==='en';
     const wishes={
+      valentijn: en ? ["Happy Valentine’s Day","Made with love at Rizona."] : ['Fijne Valentijnsdag','Met liefde gemaakt door Rizona.'],
+      bevrijdingsdag: en ? ['Celebrating freedom','Happy Liberation Day.'] : ['Vandaag vieren we vrijheid','Fijne Bevrijdingsdag.'],
+      hemelvaart: en ? ['Happy Ascension Day','Enjoy Ascension Day.'] : ['Fijne Hemelvaartsdag','Geniet van Hemelvaartsdag.'],
+      pinksteren: en ? ['Happy Pentecost','Enjoy the long weekend.'] : ['Fijne pinksterdagen','Geniet van het lange weekend.'],
+      halloween: ['Happy Halloween',en ? 'Happy Halloween from Rizona.' : 'Happy Halloween van Rizona.'],
+      ondernemer: en ? ['Entrepreneurs’ Day','Here’s to everyone building a business.'] : ['Dag van de Ondernemer','Voor iedereen die bouwt aan een eigen bedrijf.'],
+      sinterklaas: en ? ['Happy Sinterklaas','Enjoy Sinterklaas evening.'] : ['Fijne pakjesavond','Fijne Sinterklaas van Rizona.'],
       kerst: en ? ['Happy holidays from Rizona','Happy holidays and all the best for '+(year+1)+'.']
                 : ['Fijne feestdagen van Rizona','Fijne feestdagen en een mooi '+(year+1)+'.'],
       nieuwjaar: en ? ['Happy New Year from Rizona','Wishing you a happy and healthy '+year+'.']

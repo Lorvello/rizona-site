@@ -1,0 +1,64 @@
+.fx-art { position:absolute; pointer-events:none; overflow:visible; stroke:none; fill:none; height:auto; max-width:none; }
+.fx-nova { inset:0; width:100%; z-index:2; }
+.mark-wrap:has(> .fx-badge) { position:relative }
+.fx-badge { width:54%; top:-24%; left:-9%; z-index:1; filter:drop-shadow(0 1px 2px #100a07) }
+.fx-stars { width:36%; left:54%; top:13%; opacity:.72 }
+.fx-pumpkin,.fx-phantom,.fx-shard { opacity:0 }
+@media (max-width:760px) {
+  .fx-stars { width:75%; left:18%; top:auto; bottom:130px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fx-float { animation:fx-drift 5.5s ease-in-out infinite alternate }
+  .fx-sway,.fx-flap,.fx-wing,.fx-spark { transform-box:fill-box; transform-origin:center }
+  .fx-sway { animation:fx-sway 4.5s ease-in-out infinite alternate }
+  .fx-spark { animation:fx-glint 3.8s ease-in-out infinite }
+  .fx-orbit { animation:fx-circuit 6s linear infinite }
+  .fx-rise { animation:fx-lift 10s ease-in-out infinite alternate }
+  .fx-wing { transform-origin:100% 100%; animation:fx-wing 3.6s ease-in-out infinite alternate }
+  .fx-flap { animation:fx-wing 1.2s ease-in-out infinite alternate }
+  .fx-pumpkin { animation:fx-appear 1.86s ease-in-out both }
+  .fx-phantom { animation:fx-scare 3.94s linear both }
+  .fx-shard { animation:fx-ashes .76s calc(2.84s + var(--wait)) cubic-bezier(.15,.55,.3,1) both }
+  .fx-wingbeat { animation:fx-beat 3.5s ease-in-out infinite alternate both }
+  .fx-feather { animation:fx-open .7s var(--delay) cubic-bezier(.23,1,.32,1) both }
+  .fx-arrow { animation:fx-shot .64s 1.05s cubic-bezier(.16,.88,.22,1) both }
+  .fx-write { stroke-dasharray:1; animation:fx-ink 2s .15s ease-out both }
+  .fx-art > g:nth-child(odd) > :is(.fx-rise,.fx-float,.fx-spark,.fx-flap,.fx-sway) { animation-delay:-2.8s }
+  .fx-badge * { animation:none }
+  .fx-paused .fx-art * { animation-play-state:paused }
+}
+@keyframes fx-drift { from { transform:translateY(-1px) } to { transform:translateY(2px) } }
+@keyframes fx-sway { from { transform:rotate(-6deg) } to { transform:rotate(8deg) } }
+@keyframes fx-glint { 0%,100% { opacity:.4; transform:scale(.6) } 60% { opacity:1; transform:scale(1.2) } }
+@keyframes fx-circuit { to { stroke-dashoffset:-100 } }
+@keyframes fx-lift { from { transform:translateY(10px) } to { transform:translateY(-4px) } }
+@keyframes fx-wing { from { transform:scaleY(.66) } to { transform:scaleY(1.03) } }
+@keyframes fx-appear {
+  0%,100% { opacity:0; transform:scale(.82) }
+  30%,78% { opacity:1; transform:scale(1) }
+}
+@keyframes fx-ink { from { stroke-dashoffset:-1 } to { stroke-dashoffset:0 } }
+@keyframes fx-open {
+  from { opacity:0; transform:rotate(36deg) scaleX(.24) }
+  to { opacity:1; transform:none }
+}
+@keyframes fx-beat { from { transform:rotate(2deg) } to { transform:rotate(-9deg) } }
+@keyframes fx-shot {
+  from { opacity:0; transform:translateX(-84px) }
+  46% { opacity:1; transform:translateX(4px) }
+  to { opacity:1; transform:none }
+}
+@keyframes fx-scare {
+  0%,43% { opacity:0; transform:scale(.3) rotate(-17deg) }
+  46% { opacity:.67; transform:scale(.59) rotate(-12deg) }
+  50% { opacity:1; transform:scale(1.37) rotate(6deg); animation-timing-function:cubic-bezier(.23,1,.32,1) }
+  59% { opacity:1; transform:scale(1.13) rotate(-6deg) }
+  71% { opacity:1; transform:scale(1.18) rotate(-3deg) }
+  83% { opacity:0; transform:scale(.56) rotate(8deg) }
+  100% { opacity:0; transform:scale(.3) }
+}
+@keyframes fx-ashes {
+  from { opacity:0; transform:translateY(-13px) }
+  20% { opacity:.92 }
+  to { opacity:0; transform:translateY(calc(-1 * var(--lift))) scale(.16) }
+}
