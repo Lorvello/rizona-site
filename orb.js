@@ -1,4 +1,4 @@
-// De levende orb van Orbit, letterlijk overgenomen uit lucianovix/orbit-scribe-76
+// De levende orb van Rizona, letterlijk overgenomen uit de Rizona-productrepository
 // (src/components/research/studio/orb-scene.ts, orb-energy.ts en orb-frame-clock.ts op main f249c00e),
 // met esbuild omgezet naar gewoon JavaScript. Toegevoegd voor de website: setAlign() laat de twee
 // ringen uitlijnen bij het akkoord. Bij align 0 is de orb identiek aan die in de app.

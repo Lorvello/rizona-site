@@ -42,7 +42,7 @@ float sdSeg(vec2 p, vec2 a, vec2 b){
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
   return length(pa - ba * h);
 }
-// Een donkere studio in Orbit-licht: een koele witte softbox linksboven, een cyaan strip rechts,
+// Een donkere studio in Rizona-licht: een koele witte softbox linksboven, een cyaan strip rechts,
 // een lange lichtstreep en hooguit een vleug amber.
 vec3 studio(vec3 R, float key, float cool){
   vec3 c = vec3(0.008, 0.014, 0.026);
@@ -133,7 +133,7 @@ void main(){
     }
   }
 
-  // De echte orb van Orbit, onveranderd, als beeld uit zijn eigen render.
+  // De echte orb van Rizona, onveranderd, als beeld uit zijn eigen render.
   vec2 ou = (fc - uOrb.xy) / uOrb.zw;
   if (uOrbOn > 0.5 && ou.x > 0.0 && ou.x < 1.0 && ou.y > 0.0 && ou.y < 1.0) {
     vec4 o = texture2D(uOrbTex, ou);

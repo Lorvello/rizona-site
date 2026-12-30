@@ -19,7 +19,7 @@
   .fx-sway,.fx-flap,.fx-wing,.fx-spark { transform-box:fill-box; transform-origin:center }
   .fx-sway { animation:fx-sway 4.5s ease-in-out infinite alternate }
   .fx-spark { animation:fx-glint 3.8s ease-in-out infinite }
-  .fx-orbit { animation:fx-circuit 6s linear infinite }
+  .fx-ring { animation:fx-circuit 6s linear infinite }
   .fx-rise { animation:fx-lift 10s ease-in-out infinite alternate }
   .fx-wing { transform-origin:100% 100%; animation:fx-wing 3.6s ease-in-out infinite alternate }
   .fx-flap { animation:fx-wing 1.2s ease-in-out infinite alternate }

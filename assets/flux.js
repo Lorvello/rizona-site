@@ -13,8 +13,8 @@
    const active=!motion.matches&&inView&&!document.hidden&&!stop&&!lost;
    if(active&&!scene){
      try{
-       if(!window.Orbit3D||!c.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))return fallback();
-       scene=Orbit3D.createOrbScene(c,fallback,null,1);img.style.opacity='0';
+       if(!window.Rizona3D||!c.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))return fallback();
+       scene=Rizona3D.createOrbScene(c,fallback,null,1);img.style.opacity='0';
      }catch{return fallback()}
    }
    if(scene&&active!==playing){playing=active;scene.setPlaying(active)}
