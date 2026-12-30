@@ -282,7 +282,7 @@ const zicht = $("#staan");
 const zichtStage = $(".zicht-stage");
 // De kaartjes draaien als satellieten in een baan om het logo: achter het logo kleiner en zachter, ervoor groter.
 const zfCards = $$(".zf-card");
-const ORBIT_START = [-2.55, -0.75, 0.95, 2.45];
+const RING_START = [-2.55, -0.75, 0.95, 2.45];
 function zichtFrame(T) {
   const r = zicht.getBoundingClientRect();
   const vh = innerHeight, vw = innerWidth;
@@ -306,7 +306,7 @@ function zichtFrame(T) {
     const k = shown.indexOf(i);
     el.style.display = k < 0 ? "none" : "";
     if (k < 0) return;
-    const start = phone ? -2.4 + k * (Math.PI * 2 / 3) : ORBIT_START[i];
+    const start = phone ? -2.4 + k * (Math.PI * 2 / 3) : RING_START[i];
     const a = start + (reduce ? 0 : T * 0.11);
     const wob = 1 + (reduce ? 0 : 0.05 * Math.sin(T * 0.6 + i * 1.7));
     const x = Math.cos(a) * rx * spread * wob;
@@ -465,7 +465,7 @@ $$(".copy-mail").forEach((btn) => btn.addEventListener("click", async () => {
 // gloed erachter en de ring eromheen. Voor het contactblok komen de sterren terug.
 const deep = $("#deep");
 const deepStars = $("#deep-stars");
-const deepOrbits = $("#deep-orbits");
+const deepRings = $("#deep-rings");
 function deepFrame() {
   const vh = innerHeight, vw = innerWidth;
   const pr = pain.getBoundingClientRect(), wr = werk.getBoundingClientRect(), sr = slot.getBoundingClientRect();
@@ -492,7 +492,7 @@ function deepFrame() {
   const ax = phone ? vw / 2 : pv.left + pv.width / 2, ay = vh * 0.52;
   const ox = lerp(ax, bx, hIn), oy = lerp(ay, by, hIn);
   const sc = lerp(phone ? 0.55 : 1, (vf.width * (phone ? 1.5 : 1.32)) / 1120, hIn);
-  deepOrbits.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+  deepRings.style.transform = `translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
 }
 
 // De uitnodiging komt één keer op, in hetzelfde ritme als de oorspronkelijke afsluiting.

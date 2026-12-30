@@ -33,7 +33,7 @@
       </g>`;
       const trail=(d,c)=>`<path d="${d}" stroke="${c}" stroke-width="1.9" opacity=".31" style="filter:blur(1px)"/>
         <path d="${d}" stroke="${c}" stroke-width=".4"/>
-        <path d="${d}" stroke="#fff3da" class="fx-orbit" pathLength="100" stroke-width=".74" stroke-dasharray="3 97"/>`;
+        <path d="${d}" stroke="#fff3da" class="fx-ring" pathLength="100" stroke-width=".74" stroke-dasharray="3 97"/>`;
       return {
         badge:place(`<path fill="url(#fx-rose)" d="${heart}"/>`,50,53,7,-12),
         art:`<defs>
